@@ -171,7 +171,7 @@ video{width:100%;display:block;background:#000;aspect-ratio:16/9}
   <header class="qz-hero">
     <div class="qz-eye">L'Autre Récit · Cours 3 · M3</div>
     <h1>L'école et la cage</h1>
-    <p class="sub">4 questions. Réponds, puis vérifie le « pourquoi ».</p>
+    <p class="sub">4 questions. Répondez, puis vérifiez le « pourquoi ».</p>
     <div class="qz-scorebar">
       <div class="qz-prog"><i id="prog"></i></div>
       <div class="qz-score">Score <b id="score">0</b> / <span id="total">0</span></div>
@@ -329,10 +329,10 @@ const QZ = (()=>{
     const off=465-(465*pct/100);
     setTimeout(()=>document.getElementById('ringc').style.strokeDashoffset=off,80);
     let tier,msg;
-    if(pct>=100){tier='Sans <em>faute</em>';msg="Tu maîtrises. Tu peux avancer.";}
-    else if(pct>=67){tier='Solide <em>maîtrise</em>';msg="Presque parfait. Revois le « pourquoi » de ce que tu as raté.";}
-    else if(pct>=40){tier='En <em>progrès</em>';msg="La base est là. Relis le module, puis retente.";}
-    else{tier='À <em>revoir</em>';msg="Repasse le module tranquillement, le quiz t'attend.";}
+    if(pct>=100){tier='Sans <em>faute</em>';msg="Vous maîtrisez. Vous pouvez avancer.";}
+    else if(pct>=67){tier='Solide <em>maîtrise</em>';msg="Presque parfait. Revoyez le « pourquoi » de ce que vous avez manqué.";}
+    else if(pct>=40){tier='En <em>progrès</em>';msg="La base est là. Relisez le module, puis retentez.";}
+    else{tier='À <em>revoir</em>';msg="Reprenez le module tranquillement, le quiz vous attend.";}
     document.getElementById('rtier').innerHTML=tier;document.getElementById('rmsg').textContent=msg;
   }
   build();
