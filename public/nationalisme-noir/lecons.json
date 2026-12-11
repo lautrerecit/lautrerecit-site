@@ -1,0 +1,392 @@
+[
+ {
+  "cid": "intro",
+  "ctitre": "Introduction",
+  "mid": "m1",
+  "dossier": "intro",
+  "fichier": "intro-m1-question.html",
+  "titre": "La question que vous n'osiez pas poser",
+  "video": true,
+  "url": "/nationalisme-noir/intro/m1/"
+ },
+ {
+  "cid": "intro",
+  "ctitre": "Introduction",
+  "mid": "m2",
+  "dossier": "intro",
+  "fichier": "intro-m2-france.html",
+  "titre": "Pourquoi cette histoire est mal connue en France",
+  "video": true,
+  "url": "/nationalisme-noir/intro/m2/"
+ },
+ {
+  "cid": "intro",
+  "ctitre": "Introduction",
+  "mid": "m3",
+  "dossier": "intro",
+  "fichier": "intro-m3-race.html",
+  "titre": "Race et racisme",
+  "video": true,
+  "url": "/nationalisme-noir/intro/m3/"
+ },
+ {
+  "cid": "intro",
+  "ctitre": "Introduction",
+  "mid": "m4",
+  "dossier": "intro",
+  "fichier": "intro-m4-domination.html",
+  "titre": "La domination en pratique",
+  "video": true,
+  "url": "/nationalisme-noir/intro/m4/"
+ },
+ {
+  "cid": "intro",
+  "ctitre": "Introduction",
+  "mid": "m5",
+  "dossier": "intro",
+  "fichier": "intro-m5-boussole.html",
+  "titre": "La boussole analytique",
+  "video": true,
+  "url": "/nationalisme-noir/intro/m5/"
+ },
+ {
+  "cid": "intro",
+  "ctitre": "Introduction",
+  "mid": "m6",
+  "dossier": "intro",
+  "fichier": "intro-m6-tensions.html",
+  "titre": "Les cinq tensions",
+  "video": true,
+  "url": "/nationalisme-noir/intro/m6/"
+ },
+ {
+  "cid": "c1",
+  "ctitre": "Cours 1 · Aux origines",
+  "mid": "m1",
+  "dossier": "c1-origines",
+  "fichier": "C1_M1_Promesse.html",
+  "titre": "La promesse non tenue",
+  "video": true,
+  "url": "/nationalisme-noir/c1/m1/"
+ },
+ {
+  "cid": "c1",
+  "ctitre": "Cours 1 · Aux origines",
+  "mid": "m2",
+  "dossier": "c1-origines",
+  "fichier": "C1_M2_JimCrow.html",
+  "titre": "Jim Crow : chiffres, corps, terreur",
+  "video": true,
+  "url": "/nationalisme-noir/c1/m2/"
+ },
+ {
+  "cid": "c1",
+  "ctitre": "Cours 1 · Aux origines",
+  "mid": "m3",
+  "dossier": "c1-origines",
+  "fichier": "C1_M3_Nord.html",
+  "titre": "Le Nord n'est pas mieux",
+  "video": true,
+  "url": "/nationalisme-noir/c1/m3/"
+ },
+ {
+  "cid": "c1",
+  "ctitre": "Cours 1 · Aux origines",
+  "mid": "m4",
+  "dossier": "c1-origines",
+  "fichier": "C1_M4_DoubleConscience.html",
+  "titre": "Du Bois et la double conscience",
+  "video": true,
+  "url": "/nationalisme-noir/c1/m4/"
+ },
+ {
+  "cid": "c1",
+  "ctitre": "Cours 1 · Aux origines",
+  "mid": "m5",
+  "dossier": "c1-origines",
+  "fichier": "C1_M5_Garvey.html",
+  "titre": "Garvey et la mobilisation de masse",
+  "video": true,
+  "url": "/nationalisme-noir/c1/m5/"
+ },
+ {
+  "cid": "c1",
+  "ctitre": "Cours 1 · Aux origines",
+  "mid": "m6",
+  "dossier": "c1-origines",
+  "fichier": "C1_M6_Dilemme.html",
+  "titre": "Le débat fondateur",
+  "video": true,
+  "url": "/nationalisme-noir/c1/m6/"
+ },
+ {
+  "cid": "c2",
+  "ctitre": "Cours 2 · Nation of Islam",
+  "mid": "m1",
+  "dossier": "c2-noi",
+  "fichier": "C2_M1_Sacre_PREMIUM.html",
+  "titre": "Pourquoi le sacré ?",
+  "video": true,
+  "url": "/nationalisme-noir/c2/m1/"
+ },
+ {
+  "cid": "c2",
+  "ctitre": "Cours 2 · Nation of Islam",
+  "mid": "m2",
+  "dossier": "c2-noi",
+  "fichier": "C2_M2_Machine.html",
+  "titre": "M2 — La machine contre-société",
+  "video": true,
+  "url": "/nationalisme-noir/c2/m2/"
+ },
+ {
+  "cid": "c2",
+  "ctitre": "Cours 2 · Nation of Islam",
+  "mid": "m3",
+  "dossier": "c2-noi",
+  "fichier": "C2_M3_Doctrine.html",
+  "titre": "M3 — La doctrine comme arme politique",
+  "video": true,
+  "url": "/nationalisme-noir/c2/m3/"
+ },
+ {
+  "cid": "c2",
+  "ctitre": "Cours 2 · Nation of Islam",
+  "mid": "m4",
+  "dossier": "c2-noi",
+  "fichier": "C2_M4_Visibilite.html",
+  "titre": "M4 — Le prix de la visibilité",
+  "video": true,
+  "url": "/nationalisme-noir/c2/m4/"
+ },
+ {
+  "cid": "c2",
+  "ctitre": "Cours 2 · Nation of Islam",
+  "mid": "m5",
+  "dossier": "c2-noi",
+  "fichier": "C2_M5_Genre.html",
+  "titre": "M5 — Femmes de la NOI · le silence comme architecture",
+  "video": true,
+  "url": "/nationalisme-noir/c2/m5/"
+ },
+ {
+  "cid": "c2",
+  "ctitre": "Cours 2 · Nation of Islam",
+  "mid": "m6",
+  "dossier": "c2-noi",
+  "fichier": "C2_M6_Proteger.html",
+  "titre": "M6 — Protéger sans gouverner ?",
+  "video": true,
+  "url": "/nationalisme-noir/c2/m6/"
+ },
+ {
+  "cid": "c3",
+  "ctitre": "Cours 3 · Malcolm X",
+  "mid": "m1",
+  "dossier": "c3-malcolm",
+  "fichier": "C3_M1_Trajectoire.html",
+  "titre": "M1 — Lire Malcolm comme trajectoire",
+  "video": true,
+  "url": "/nationalisme-noir/c3/m1/"
+ },
+ {
+  "cid": "c3",
+  "ctitre": "Cours 3 · Malcolm X",
+  "mid": "m2",
+  "dossier": "c3-malcolm",
+  "fichier": "C3_M2_Harlem.html",
+  "titre": "M2 — Apprendre l'État par le corps",
+  "video": true,
+  "url": "/nationalisme-noir/c3/m2/"
+ },
+ {
+  "cid": "c3",
+  "ctitre": "Cours 3 · Malcolm X",
+  "mid": "m3",
+  "dossier": "c3-malcolm",
+  "fichier": "C3_M3_NoiCage.html",
+  "titre": "M3 — La NOI comme école et cage",
+  "video": true,
+  "url": "/nationalisme-noir/c3/m3/"
+ },
+ {
+  "cid": "c3",
+  "ctitre": "Cours 3 · Malcolm X",
+  "mid": "m4",
+  "dossier": "c3-malcolm",
+  "fichier": "C3_M4_Desaffiliation.html",
+  "titre": "M4 — Désaffiliation stratégique",
+  "video": true,
+  "url": "/nationalisme-noir/c3/m4/"
+ },
+ {
+  "cid": "c3",
+  "ctitre": "Cours 3 · Malcolm X",
+  "mid": "m5",
+  "dossier": "c3-malcolm",
+  "fichier": "C3_M5_HumanRights.html",
+  "titre": "M5 — Civil rights vs Human rights",
+  "video": true,
+  "url": "/nationalisme-noir/c3/m5/"
+ },
+ {
+  "cid": "c3",
+  "ctitre": "Cours 3 · Malcolm X",
+  "mid": "m6",
+  "dossier": "c3-malcolm",
+  "fichier": "C3_M6_Heritage.html",
+  "titre": "M6 — L'héritage stratégique",
+  "video": true,
+  "url": "/nationalisme-noir/c3/m6/"
+ },
+ {
+  "cid": "c4",
+  "ctitre": "Cours 4 · King stratège",
+  "mid": "m1",
+  "dossier": "c4-king",
+  "fichier": "C4_M1_Hypothese.html",
+  "titre": "L'hypothèse de pouvoir",
+  "video": true,
+  "url": "/nationalisme-noir/c4/m1/"
+ },
+ {
+  "cid": "c4",
+  "ctitre": "Cours 4 · King stratège",
+  "mid": "m2",
+  "dossier": "c4-king",
+  "fichier": "C4_M2_Integration.html",
+  "titre": "L'intégration conflictuelle",
+  "video": true,
+  "url": "/nationalisme-noir/c4/m2/"
+ },
+ {
+  "cid": "c4",
+  "ctitre": "Cours 4 · King stratège",
+  "mid": "m3",
+  "dossier": "c4-king",
+  "fichier": "C4_M3_Selma.html",
+  "titre": "Montgomery, Birmingham, Selma",
+  "video": true,
+  "url": "/nationalisme-noir/c4/m3/"
+ },
+ {
+  "cid": "c4",
+  "ctitre": "Cours 4 · King stratège",
+  "mid": "m4",
+  "dossier": "c4-king",
+  "fichier": "C4_M4_Chicago.html",
+  "titre": "Chicago, la stratégie grippée",
+  "video": true,
+  "url": "/nationalisme-noir/c4/m4/"
+ },
+ {
+  "cid": "c4",
+  "ctitre": "Cours 4 · King stratège",
+  "mid": "m5",
+  "dossier": "c4-king",
+  "fichier": "C4_M5_Vietnam.html",
+  "titre": "Le Vietnam, briser le silence",
+  "video": true,
+  "url": "/nationalisme-noir/c4/m5/"
+ },
+ {
+  "cid": "c4",
+  "ctitre": "Cours 4 · King stratège",
+  "mid": "m6",
+  "dossier": "c4-king",
+  "fichier": "C4_M6_Baker.html",
+  "titre": "Les limites, et Ella Baker",
+  "video": true,
+  "url": "/nationalisme-noir/c4/m6/"
+ },
+ {
+  "cid": "interlude",
+  "ctitre": "Interlude · Malcolm × King",
+  "mid": "",
+  "dossier": ".",
+  "fichier": "INTERLUDE_MalcolmKing.html",
+  "titre": "Le dialogue inachevé",
+  "video": false,
+  "url": "/nationalisme-noir/interlude/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m1",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M1_Pouvoir.html",
+  "titre": "Le pouvoir réel",
+  "video": true,
+  "url": "/nationalisme-noir/c5/m1/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m2",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M2_BlackPower.html",
+  "titre": "Une grammaire sans doctrine",
+  "video": true,
+  "url": "/nationalisme-noir/c5/m2/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m3",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M3_Panthers.html",
+  "titre": "Les Panthers, un contre-gouvernement",
+  "video": true,
+  "url": "/nationalisme-noir/c5/m3/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m4",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M4_Genre V2.html",
+  "titre": "Le dilemme du genre",
+  "video": true,
+  "url": "/nationalisme-noir/c5/m4/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m5",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M5_Cointelpro.html",
+  "titre": "COINTELPRO, détruire l'infrastructure",
+  "video": true,
+  "url": "/nationalisme-noir/c5/m5/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m6",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M6_Heritage.html",
+  "titre": "L'héritage, la chaîne d'autonomie",
+  "video": true,
+  "url": "/nationalisme-noir/c5/m6/"
+ },
+ {
+  "cid": "c5",
+  "ctitre": "Cours 5 · Black Power",
+  "mid": "m7",
+  "dossier": "c5-black-power",
+  "fichier": "C5_M7_TenPoint.html",
+  "titre": "Document vivant · le Ten-Point Program",
+  "video": false,
+  "url": "/nationalisme-noir/c5/m7/"
+ },
+ {
+  "cid": "conclusion",
+  "ctitre": "Conclusion générale",
+  "mid": "",
+  "dossier": "conclusion",
+  "fichier": "CC_Conclusion_Generale.html",
+  "titre": "Du pouvoir proclamé au pouvoir gouverné",
+  "video": false,
+  "url": "/nationalisme-noir/conclusion/"
+ }
+]

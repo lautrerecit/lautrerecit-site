@@ -1,21 +1,47 @@
-// Verrou serveur de la formation « L'Algérie a pensé » (/algerie/*).
+// Verrou serveur des formations payantes :
+//   « L'Algérie a pensé »               → /algerie/*
+//   « Le nationalisme noir américain »  → /nationalisme-noir/*
 //
-// Ce Worker ne s'exécute que sur /algerie/* (voir run_worker_first dans
+// Ce Worker ne s'exécute que sur ces chemins (voir run_worker_first dans
 // wrangler.jsonc). Tout le reste du site est servi directement en statique.
 //
-// Réglages à poser dans Cloudflare (Workers → lautrerecit → Settings → Variables
-// and Secrets), en type « Secret » :
-//   ALGERIE_CODE    le code d'accès envoyé aux acheteurs (ex. algerieform)
-//   SESSION_SECRET  une longue chaîne aléatoire qui signe les cookies.
-//                   La changer déconnecte tout le monde d'un coup.
+// Réglages à poser dans Cloudflare (Workers → lautrerecit → Settings →
+// « Runtime variables and secrets », PAS dans Builds), en type « Secret » :
+//   ALGERIE_CODE      le code d'accès Algérie (ex. algerieform)
+//   NATIONALISME_CODE le code d'accès nationalisme noir (ex. noirform)
+//   SESSION_SECRET    une longue chaîne aléatoire qui signe les cookies.
+//                     La changer déconnecte tout le monde d'un coup.
 // Liaison R2 (dans wrangler.jsonc) : VIDEOS → bucket algerie-videos.
+// Les vidéos du nationalisme noir y sont rangées sous « nationalisme-noir/ ».
 
-const COOKIE = 'ar_algerie';
-const COOKIE_PATH = '/algerie';
 const SESSION_DAYS = 365;
-const LOGIN_PATH = '/algerie/connexion/';
-const VIDEO_PREFIX = '/algerie/video/';
-const VIDEO_NAME = /^m(0[1-9]|1[0-5])\.mp4$/;
+
+// Une entrée par formation. Chaque formation a son cookie, son code et son
+// préfixe de jeton : un accès Algérie n'ouvre pas le nationalisme noir.
+const FORMATIONS = [
+  {
+    base: '/algerie',
+    cookie: 'ar_algerie',
+    codeVar: 'ALGERIE_CODE',
+    tokenTag: 'v1',
+    videoName: /^m(0[1-9]|1[0-5])\.mp4$/,
+    videoKey: (name) => name,
+  },
+  {
+    base: '/nationalisme-noir',
+    cookie: 'ar_nationalisme',
+    codeVar: 'NATIONALISME_CODE',
+    tokenTag: 'nn1',
+    videoName: /^(intro-m[1-6]|c[1-5]-m[1-6])\.mp4$/,
+    videoKey: (name) => `nationalisme-noir/${name}`,
+  },
+];
+
+function formationFor(path) {
+  return FORMATIONS.find((f) => path === f.base || path.startsWith(`${f.base}/`)) || null;
+}
+const loginPath = (f) => `${f.base}/connexion/`;
+const videoPrefix = (f) => `${f.base}/video/`;
 
 const enc = new TextEncoder();
 
@@ -49,16 +75,16 @@ function readCookie(request, name) {
   return null;
 }
 
-async function makeToken(secret) {
+async function makeToken(f, secret) {
   const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
-  const payload = `v1.${exp}`;
+  const payload = `${f.tokenTag}.${exp}`;
   return `${payload}.${await hmac(secret, payload)}`;
 }
 
-async function validToken(token, secret) {
+async function validToken(f, token, secret) {
   if (!token) return false;
   const parts = token.split('.');
-  if (parts.length !== 3 || parts[0] !== 'v1') return false;
+  if (parts.length !== 3 || parts[0] !== f.tokenTag) return false;
   const exp = Number(parts[1]);
   if (!Number.isFinite(exp) || exp < Date.now() / 1000) return false;
   const expected = await hmac(secret, `${parts[0]}.${parts[1]}`);
@@ -66,10 +92,11 @@ async function validToken(token, secret) {
 }
 
 // N'accepte qu'un retour vers une page de la formation (pas de redirection ouverte).
-function safeRedirect(value) {
-  if (typeof value !== 'string') return '/algerie/';
-  if (!value.startsWith('/algerie/') || value.startsWith('//') || value.includes('\\')) return '/algerie/';
-  if (value.startsWith(LOGIN_PATH)) return '/algerie/';
+function safeRedirect(f, value) {
+  const home = `${f.base}/`;
+  if (typeof value !== 'string') return home;
+  if (!value.startsWith(home) || value.startsWith('//') || value.includes('\\')) return home;
+  if (value.startsWith(loginPath(f))) return home;
   return value;
 }
 
@@ -80,8 +107,8 @@ function redirect(location, extraHeaders = {}) {
   });
 }
 
-function sessionCookie(value, maxAge) {
-  return `${COOKIE}=${value}; Path=${COOKIE_PATH}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+function sessionCookie(f, value, maxAge) {
+  return `${f.cookie}=${value}; Path=${f.base}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }
 
 // Réponse privée : jamais mise en cache partagé, jamais indexée.
@@ -92,17 +119,17 @@ function privatize(response) {
   return r;
 }
 
-async function handleLogin(request, env) {
+async function handleLogin(f, request, env) {
   const form = await request.formData().catch(() => null);
   const code = String(form?.get('code') ?? '').trim().toLowerCase();
-  const back = safeRedirect(String(form?.get('redirect') ?? ''));
-  const expected = String(env.ALGERIE_CODE ?? '').trim().toLowerCase();
+  const back = safeRedirect(f, String(form?.get('redirect') ?? ''));
+  const expected = String(env[f.codeVar] ?? '').trim().toLowerCase();
 
   if (!expected || !env.SESSION_SECRET || !code || !(await sameText(code, expected))) {
-    return redirect(`${LOGIN_PATH}?erreur=1&redirect=${encodeURIComponent(back)}`);
+    return redirect(`${loginPath(f)}?erreur=1&redirect=${encodeURIComponent(back)}`);
   }
-  const token = await makeToken(env.SESSION_SECRET);
-  return redirect(back, { 'Set-Cookie': sessionCookie(token, SESSION_DAYS * 86400) });
+  const token = await makeToken(f, env.SESSION_SECRET);
+  return redirect(back, { 'Set-Cookie': sessionCookie(f, token, SESSION_DAYS * 86400) });
 }
 
 function parseRange(header, size) {
@@ -118,11 +145,12 @@ function parseRange(header, size) {
   return { offset: start, length: end - start + 1 };
 }
 
-async function handleVideo(request, env, name) {
-  if (!VIDEO_NAME.test(name)) return new Response('Introuvable', { status: 404 });
+async function handleVideo(f, request, env, name) {
+  if (!f.videoName.test(name)) return new Response('Introuvable', { status: 404 });
   if (!env.VIDEOS) return new Response('Vidéos non configurées', { status: 500 });
 
-  const head = await env.VIDEOS.head(name);
+  const key = f.videoKey(name);
+  const head = await env.VIDEOS.head(key);
   if (!head) return new Response('Introuvable', { status: 404 });
   const size = head.size;
 
@@ -144,13 +172,13 @@ async function handleVideo(request, env, name) {
     return new Response(null, { status: 416, headers });
   }
   if (range) {
-    const obj = await env.VIDEOS.get(name, { range });
+    const obj = await env.VIDEOS.get(key, { range });
     if (!obj) return new Response('Introuvable', { status: 404 });
     headers.set('Content-Range', `bytes ${range.offset}-${range.offset + range.length - 1}/${size}`);
     headers.set('Content-Length', String(range.length));
     return new Response(obj.body, { status: 206, headers });
   }
-  const obj = await env.VIDEOS.get(name);
+  const obj = await env.VIDEOS.get(key);
   if (!obj) return new Response('Introuvable', { status: 404 });
   headers.set('Content-Length', String(size));
   return new Response(obj.body, { status: 200, headers });
@@ -162,31 +190,30 @@ export default {
     const path = url.pathname;
 
     // Hors formation : on sert le site statique tel quel.
-    if (path !== '/algerie' && !path.startsWith('/algerie/')) {
-      return env.ASSETS.fetch(request);
-    }
+    const f = formationFor(path);
+    if (!f) return env.ASSETS.fetch(request);
 
     // Page de connexion : libre d'accès ; le formulaire y est posté.
-    if (path === LOGIN_PATH || path === '/algerie/connexion') {
-      if (request.method === 'POST') return handleLogin(request, env);
+    if (path === loginPath(f) || path === `${f.base}/connexion`) {
+      if (request.method === 'POST') return handleLogin(f, request, env);
       return privatize(await env.ASSETS.fetch(request));
     }
 
-    if (path === '/algerie/deconnexion' || path === '/algerie/deconnexion/') {
-      return redirect(LOGIN_PATH, { 'Set-Cookie': sessionCookie('', 0) });
+    if (path === `${f.base}/deconnexion` || path === `${f.base}/deconnexion/`) {
+      return redirect(loginPath(f), { 'Set-Cookie': sessionCookie(f, '', 0) });
     }
 
     const ok = env.SESSION_SECRET
-      && (await validToken(readCookie(request, COOKIE), env.SESSION_SECRET));
+      && (await validToken(f, readCookie(request, f.cookie), env.SESSION_SECRET));
 
     if (!ok) {
-      if (path.startsWith(VIDEO_PREFIX)) return new Response('Accès réservé', { status: 401 });
-      const back = safeRedirect(path + url.search);
-      return redirect(`${LOGIN_PATH}?redirect=${encodeURIComponent(back)}`);
+      if (path.startsWith(videoPrefix(f))) return new Response('Accès réservé', { status: 401 });
+      const back = safeRedirect(f, path + url.search);
+      return redirect(`${loginPath(f)}?redirect=${encodeURIComponent(back)}`);
     }
 
-    if (path.startsWith(VIDEO_PREFIX)) {
-      return handleVideo(request, env, path.slice(VIDEO_PREFIX.length));
+    if (path.startsWith(videoPrefix(f))) {
+      return handleVideo(f, request, env, path.slice(videoPrefix(f).length));
     }
 
     return privatize(await env.ASSETS.fetch(request));

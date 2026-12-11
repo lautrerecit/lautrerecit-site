@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1 · M2 — Jim Crow : chiffres, corps, terreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=League+Spartan:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=DM+Serif+Display:ital@0;1&family=UnifrakturMaguntia&family=Special+Elite&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>/* === TOKENS TYPO CANONIQUES === */
+:root{
+  --t-cover:clamp(48px,6.8vw,94px);
+  --t-question:clamp(38px,4.8vw,64px);
+  --t-section:clamp(30px,3.8vw,48px);
+  --t-mini:clamp(22px,2.8vw,34px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cr:#F2EDE4;--cr2:#EAE3D8;--cr3:#D4C9B8;
+  --or:#9A7B2E;--or2:#C4A24A;--or3:#D4B05A;
+  --ink:#0E0C0A;--ink2:#1A1714;--ink3:#3D3730;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'League Spartan',sans-serif;--mono:'JetBrains Mono',monospace;--quote:'DM Serif Display',Georgia,serif;--callout:'Source Serif 4',Georgia,serif;}
+html,body{width:100%;height:100%;background:var(--ink);overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;}
+*{cursor:none!important;}
+#cur{position:fixed;z-index:9999;width:9px;height:9px;background:var(--or2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .18s,height .18s,background .18s;box-shadow:0 0 10px rgba(212,176,90,.7),0 0 0 1px rgba(0,0,0,.35);}
+#cur.big{width:38px;height:38px;background:rgba(196,162,74,.1);border:1.5px solid var(--or2);mix-blend-mode:normal;}
+/* Chrome bas · Variant B Minimal · barre or au bas + watermark mono + numéro page Playfair italique or */
+#prog{position:fixed;bottom:0;left:36px;height:2px;z-index:200;background:linear-gradient(90deg,var(--or2),var(--or3));transition:width .6s cubic-bezier(.22,1,.36,1);border-radius:1px;}
+#prog::after{content:"";position:fixed;bottom:0;left:36px;right:36px;height:1px;background:rgba(212,176,90,.16);z-index:199;}
+#wm{position:fixed;bottom:24px;left:36px;z-index:200;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(212,176,90,.5);}
+#wm strong{color:var(--or2);font-weight:700;}
+#wm #wm-brand{font:inherit;color:inherit;letter-spacing:inherit;}
+#wm #wm-sep{margin:0 6px;color:rgba(212,176,90,.28);font:inherit;letter-spacing:inherit;}
+#wm #wm-loc{font:inherit;color:var(--or2);font-weight:700;letter-spacing:inherit;}
+#counter{position:fixed;bottom:14px;right:36px;z-index:200;font-family:var(--serif);font-style:italic;font-weight:900;font-size:30px;color:var(--or2);line-height:1;letter-spacing:-.02em;}
+#counter sup{font-family:var(--mono);font-size:10px;font-weight:700;color:rgba(212,176,90,.45);letter-spacing:.2em;font-style:normal;margin-left:6px;vertical-align:top;line-height:1.2;}
+#dots,.dot,.dot.on{display:none!important;}
+#deck{width:100vw;height:100vh;position:relative;}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .04s;}
+.slide.on{opacity:1;pointer-events:all;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:60px}}
+@keyframes arrPulse{0%,100%{transform:translateX(4px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+@keyframes countUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.kw-or{font-weight:700;font-style:italic;color:var(--or2);}
+.kw-gold{font-weight:900;font-style:italic;color:var(--or2);}
+/* ══ S1 COUVERTURE ══ */
+#s1{background:var(--cr);overflow:hidden;}
+.s1-grain{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");}
+.s1-wm{position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:clamp(280px,30vw,440px);font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(154,123,46,.07);line-height:1;pointer-events:none;opacity:0;animation:fadeIn 1.2s .1s forwards;}
+.s1-rv{position:absolute;left:72px;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,transparent 8%,var(--or) 28%,var(--or2) 72%,transparent 92%);}
+.s1-badge{position:absolute;top:52px;left:112px;display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp .6s .3s forwards;}
+.s1-badge-num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--or2);letter-spacing:.12em;}
+.s1-badge-div{width:28px;height:1px;background:var(--or2);opacity:.4;}
+.s1-badge-txt{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3);}
+.s1-body{position:relative;z-index:2;padding:0 80px 0 112px;max-width:860px;width:100%;}
+.s1-eyebrow{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;animation:fadeUp .5s .55s forwards;}
+.s1-h{font-family:var(--serif);font-size:var(--t-cover);font-weight:900;line-height:.98;color:var(--ink);margin-top:16px;opacity:0;animation:fadeUp .85s .7s forwards;}
+.s1-h em{display:block;font-style:italic;font-weight:900;color:var(--or2);}
+.s1-rule{display:flex;align-items:center;gap:20px;margin:28px 0;opacity:0;animation:fadeIn .6s 1.05s forwards;}
+.s1-rule-line{flex:1;max-width:64px;height:1px;background:linear-gradient(90deg,var(--or),transparent);}
+.s1-rule-dot{width:4px;height:4px;border-radius:50%;background:var(--or2);}
+.s1-sub{font-size:17px;font-weight:300;color:var(--ink3);line-height:1.65;max-width:520px;opacity:0;animation:fadeUp .65s 1.15s forwards;}
+.s1-sub strong{font-weight:700;color:var(--or2);}
+.s1-meta{display:flex;gap:0;margin-top:38px;opacity:0;animation:fadeUp .6s 1.3s forwards;}
+.s1-m{padding-right:40px;border-right:1px solid rgba(154,123,46,.18);}
+.s1-m+.s1-m{padding-left:40px;padding-right:0;border-right:none;}
+.s1-m label{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;}
+.s1-m span{display:block;font-size:15px;font-weight:300;color:var(--ink3);margin-top:6px;}
+/* ══ S2 QUESTION FOND NOIR ══ */
+/* ── S2 P4 · Full-bleed sépia Jim Crow signature ── */
+#s2{background:var(--ink);overflow:hidden;justify-content:flex-start!important;align-items:stretch!important;}
+.s2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:grayscale(1) sepia(.35) contrast(1.1) brightness(.55);z-index:0;}
+#s2::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,10,.95) 0%,rgba(14,12,10,.82) 35%,rgba(14,12,10,.45) 65%,rgba(14,12,10,.25) 100%);z-index:1;pointer-events:none;}
+#s2::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:overlay;pointer-events:none;z-index:1;}
+.s2-cap-bot{position:absolute;left:24px;bottom:60px;font-family:var(--mono);font-size:9px;color:rgba(212,176,90,.55);letter-spacing:.18em;text-transform:uppercase;z-index:2;}
+.s2-body{max-width:760px;width:100%;padding:0 96px;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;height:100%;}
+.s2-tag{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s2-tag{animation:fadeIn .5s .15s forwards;}
+.s2-tag::before,.s2-tag::after{content:'—';margin:0 12px;opacity:.35;}
+.s2-q{font-family:var(--serif);font-size:var(--t-question);font-weight:900;color:#FFFFFF;line-height:1.16;margin-top:44px;opacity:0;}
+.on .s2-q{animation:fadeUp .9s .35s forwards;}
+.s2-q .kw-gold{font-style:normal;}
+.s2-divider{display:flex;align-items:center;gap:16px;margin:36px 0;opacity:0;}
+.on .s2-divider{animation:fadeIn .7s .85s forwards;}
+.s2-divider-line{width:48px;height:1px;background:rgba(212,176,90,.35);}
+.s2-divider-text{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);}
+.s2-rep{font-size:20px;font-weight:300;color:#FFFFFF;line-height:1.78;max-width:680px;opacity:0;}
+.on .s2-rep{animation:fadeUp .65s 1.0s forwards;}
+.s2-rep strong{font-weight:700;font-style:italic;color:var(--or2);}
+/* ══ S3 — MÉCANISMES D'EXCLUSION · COURT FILINGS ══ */
+#s3{background:radial-gradient(ellipse at 50% 50%,#241F18 0%,#0E0C0A 80%);overflow:hidden;}
+#s3::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.035'/%3E%3C/svg%3E");}
+.s3-stage{position:relative;width:100%;max-width:1380px;padding:36px 64px 80px;display:flex;flex-direction:column;align-items:center;gap:30px;perspective:2400px;perspective-origin:50% 30%;z-index:2;}
+.s3-top{text-align:center;opacity:0;}
+.on .s3-top{animation:fadeUp .55s .15s forwards;}
+.s3-top-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);display:inline-flex;align-items:center;gap:12px;}
+.s3-top-tag::before,.s3-top-tag::after{content:"—";opacity:.5;}
+.s3-top-h{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);font-weight:900;font-style:italic;color:#FFFFFF;margin-top:10px;line-height:1.15;letter-spacing:-.015em;}
+.s3-top-h em{font-style:italic;color:var(--or2);}
+/* ── 3 court documents stacked horizontally · progressive reveal ── */
+.s3-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;max-width:1280px;width:100%;}
+.s3-doc{position:relative;background:radial-gradient(ellipse at 80% 15%,rgba(168,130,70,.22),transparent 50%),radial-gradient(ellipse at 20% 90%,rgba(122,30,30,.06),transparent 45%),linear-gradient(135deg,#EFE3C6 0%,#D8C499 100%);color:#1F1813;padding:28px 32px 26px;min-height:520px;font-family:'Special Elite',monospace;line-height:1.5;transform-style:preserve-3d;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(74,58,42,.12) inset,0 30px 60px rgba(0,0,0,.55),0 10px 22px rgba(0,0,0,.4);display:flex;flex-direction:column;cursor:pointer;opacity:0;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),box-shadow .55s;will-change:opacity,transform;}
+.s3-doc.d1{transform:rotate(-1.6deg) translateY(28px);}
+.s3-doc.d2{transform:rotate(.7deg) translateY(28px);}
+.s3-doc.d3{transform:rotate(-.8deg) translateY(28px);}
+.s3-doc.revealed{opacity:1;}
+.s3-doc.d1.revealed{transform:rotate(-1.6deg) translateY(0);}
+.s3-doc.d2.revealed{transform:rotate(.7deg) translateY(0);}
+.s3-doc.d3.revealed{transform:rotate(-.8deg) translateY(0);}
+.s3-doc:hover{transform:rotate(0deg) translateZ(30px) scale(1.03);z-index:5;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(74,58,42,.12) inset,0 50px 90px rgba(0,0,0,.75),0 18px 32px rgba(0,0,0,.5);}
+/* Paper grain */
+.s3-doc::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='cp'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23cp)' opacity='.6'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.35;pointer-events:none;}
+.s3-doc::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(74,58,42,.05) 22px 23px);mix-blend-mode:multiply;pointer-events:none;}
+/* Filing meta */
+.s3-doc-letter{text-align:center;font-family:'Special Elite',monospace;font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:rgba(74,58,42,.7);margin-bottom:4px;position:relative;z-index:2;}
+.s3-doc-letterhead{text-align:center;font-family:'Special Elite',monospace;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#1F1813;font-weight:700;border-top:2px solid #1F1813;border-bottom:1px solid #1F1813;padding:8px 0;margin-bottom:16px;position:relative;z-index:2;}
+.s3-doc-letterhead strong{display:block;font-family:var(--quote);font-style:italic;font-weight:400;font-size:22px;letter-spacing:0;text-transform:none;color:#7A1E1E;margin:4px 0 0;}
+.s3-doc-meta{display:grid;grid-template-columns:80px 1fr;gap:2px 8px;font-family:'Special Elite',monospace;font-size:10px;line-height:1.6;color:rgba(31,24,19,.85);margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed rgba(74,58,42,.4);position:relative;z-index:2;}
+.s3-doc-meta dt{font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A1E1E;font-size:9px;}
+.s3-doc-meta dd strong{color:#1F1813;font-weight:700;}
+.s3-doc-subject{text-align:center;font-family:var(--quote);font-style:italic;font-weight:400;font-size:24px;color:#1F1813;line-height:1.1;letter-spacing:-.01em;margin-bottom:6px;position:relative;z-index:2;}
+.s3-doc-sub{text-align:center;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(74,58,42,.75);margin-bottom:18px;position:relative;z-index:2;}
+.s3-doc-body{font-family:var(--callout);font-style:italic;font-size:14.5px;line-height:1.65;color:rgba(31,24,19,.92);position:relative;z-index:2;}
+.s3-doc-body strong{font-style:normal;font-weight:700;color:#7A1E1E;}
+.s3-doc-stamp{position:absolute;top:60px;right:14px;font-family:'Special Elite',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#7A1E1E;border:2px solid #7A1E1E;padding:4px 9px;transform:rotate(-8deg);opacity:.85;z-index:3;background:rgba(255,245,220,.6);box-shadow:0 2px 6px rgba(0,0,0,.18);}
+.s3-doc-signature{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;font-family:'Special Elite',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(74,58,42,.75);border-top:1px solid rgba(74,58,42,.4);position:relative;z-index:2;}
+.s3-doc-signature em{font-family:var(--quote);font-style:italic;font-weight:400;font-size:16px;color:#7A1E1E;text-transform:none;letter-spacing:0;}
+/* Pager bottom */
+.s3-pager{margin-top:12px;display:flex;align-items:center;gap:14px;opacity:0;}
+.on .s3-pager{animation:fadeIn .5s 1s forwards;}
+.s3-pager-pos{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);font-weight:700;}
+.s3-pager-pos strong{font-family:var(--serif);font-style:italic;font-size:20px;color:#FFFFFF;font-weight:900;letter-spacing:0;}
+.s3-hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(212,176,90,.65);font-weight:700;display:flex;align-items:center;gap:10px;}
+.s3-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;color:var(--or2);}
+.s3-hint.hidden{opacity:0;}
+/* ══ S4 — CHIFFRE TUSKEGEE ══ */
+#s4{background:var(--ink);overflow:hidden;}
+/* Grand nombre central */
+.s4-center{position:relative;z-index:2;text-align:center;padding:0 80px;}
+.s4-pre{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s4-pre{animation:fadeIn .5s .2s forwards;}
+.s4-pre::before,.s4-pre::after{content:'—';margin:0 12px;opacity:.3;}
+.s4-num{font-family:var(--serif);font-size:clamp(120px,18vw,220px);font-weight:900;color:#FFFFFF;line-height:1;margin-top:16px;opacity:0;}
+.s4-num.counting{opacity:1;}
+.s4-unit{font-family:var(--serif);font-size:clamp(22px,3vw,40px);font-weight:400;font-style:italic;color:var(--or2);margin-top:8px;opacity:0;transition:opacity .5s;}
+.s4-reveal{max-width:600px;margin:0 auto;opacity:0;transform:translateY(10px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.34,1.56,.64,1);}
+.s4-reveal.revealed{opacity:1;transform:translateY(0);}
+.s4-detail{font-size:18px;font-weight:300;color:#FFFFFF;line-height:1.75;}
+.s4-detail strong{color:var(--or2);font-weight:700;}
+.s4-source{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(212,176,90,.55);margin-top:20px;}
+.s4-hint{margin-top:32px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,176,90,.5);display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .35s;}
+.s4-hint .arr{animation:arrPulse 1.8s infinite;}
+.s4-hint.hidden{opacity:0;}
+
+/* ══ S3b · CONVICT LEASING — Mécanisme 04 · l'esclavage qui ne finit pas en 1865 ══ */
+#s3b{background:radial-gradient(ellipse at 50% 0%,#2A1F12 0%,#0A0808 80%);overflow:hidden;}
+#s3b::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.6'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:overlay;pointer-events:none;}
+.s3b-body{position:relative;z-index:2;width:100%;max-width:1180px;padding:0 80px;display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;}
+.s3b-hero{position:relative;display:flex;flex-direction:column;align-items:center;flex-shrink:0;opacity:0;will-change:transform;}
+.on .s3b-hero{animation:fadeUp .9s .35s forwards;}
+.s3b-hero-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);text-align:center;}
+.s3b-hero-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(140px,16vw,220px);color:var(--or2);line-height:.85;letter-spacing:-.05em;text-shadow:0 0 50px rgba(212,176,90,.45),0 0 100px rgba(212,176,90,.18);margin-top:8px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),text-shadow .5s;cursor:none!important;}
+.s3b-hero:hover .s3b-hero-num{transform:scale(1.04);text-shadow:0 0 70px rgba(212,176,90,.7),0 0 140px rgba(212,176,90,.3),0 0 10px rgba(232,199,122,.5);}
+.s3b-hero-num em{font-style:italic;color:var(--or2);font-size:.5em;}
+.s3b-hero-cap{font-family:var(--callout);font-style:italic;font-size:18px;color:rgba(255,255,255,.85);text-align:center;line-height:1.35;margin-top:12px;max-width:240px;}
+.s3b-hero-cap strong{color:var(--or2);font-weight:700;font-style:normal;}
+.s3b-hero-source{margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:rgba(212,176,90,.55);text-transform:uppercase;font-weight:700;text-align:center;line-height:1.6;max-width:260px;}
+.s3b-bk{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:13px;color:rgba(212,176,90,.85);font-weight:400;display:inline-block;}
+.s3b-right{position:relative;}
+.s3b-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.s3b-tag::before,.s3b-tag::after{content:"";width:32px;height:1px;background:var(--or2);opacity:.55;}
+.on .s3b-tag{animation:fadeIn .55s .55s forwards;}
+.s3b-h{font-family:var(--serif);font-size:clamp(36px,4.4vw,58px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.05;letter-spacing:-.02em;margin-top:20px;opacity:0;max-width:720px;}
+.on .s3b-h{animation:fadeUp .85s .75s forwards;}
+.s3b-h em{font-style:italic;font-weight:900;color:var(--or2);}
+.s3b-rule{width:48px;height:1.5px;background:var(--or2);margin:24px 0;opacity:0;}
+.on .s3b-rule{animation:lineGrow .55s 1.2s forwards;}
+.s3b-body-text{font-family:var(--callout);font-style:italic;font-size:clamp(17px,1.45vw,20px);color:rgba(255,255,255,.92);line-height:1.6;max-width:680px;opacity:0;}
+.on .s3b-body-text{animation:fadeUp .7s 1.35s forwards;}
+.s3b-body-text strong{font-style:normal;font-weight:700;color:var(--or2);}
+.s3b-body-text em{color:var(--or2);font-style:italic;font-weight:700;}
+.s3b-callout{margin-top:24px;opacity:0;}
+.on .s3b-callout{animation:fadeUp .7s 1.7s forwards;}
+
+/* ══ S5 — PORTRAIT IDA B. WELLS ══ */
+#s5{background:var(--ink);overflow:hidden;}
+.s5-layout{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;}
+/* Photo gauche */
+.s5-photo{position:relative;overflow:hidden;}
+.s5-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1);display:block;}
+/* Gradient de fondu droit */
+.s5-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,var(--ink) 100%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.6) 100%);}
+/* Ligne dorée bas photo */
+.s5-photo-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or2) 40%,var(--or3) 70%,transparent);z-index:2;}
+/* Contenu droit */
+.s5-right{display:flex;flex-direction:column;justify-content:center;padding:64px 72px 64px 40px;position:relative;z-index:2;}
+.s5-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s5-tag{animation:fadeIn .4s .3s forwards;}
+.s5-name{font-family:var(--serif);font-size:clamp(38px,5vw,66px);font-weight:900;color:#FFFFFF;line-height:.95;margin-top:14px;opacity:0;}
+.on .s5-name{animation:fadeUp .75s .45s forwards;}
+.s5-name em{display:block;font-style:italic;font-weight:400;color:var(--or2);font-size:.72em;}
+.s5-dates{font-size:14px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.5);margin-top:14px;opacity:0;}
+.on .s5-dates{animation:fadeIn .5s .75s forwards;}
+.s5-rule{width:0;height:1.5px;background:linear-gradient(90deg,var(--or2),transparent);margin:22px 0;}
+.on .s5-rule{animation:lineGrow .6s .85s forwards;}
+.s5-def{font-size:20px;font-weight:300;color:#FFFFFF;line-height:1.72;opacity:0;}
+.on .s5-def{animation:fadeUp .6s .95s forwards;}
+.s5-def .kw-gold{color:var(--or2);}
+/* Badges chronologie */
+.s5-badges{display:flex;flex-direction:column;gap:14px;margin-top:28px;opacity:0;}
+.on .s5-badges{animation:fadeUp .55s 1.1s forwards;}
+.s5-badge{display:flex;align-items:flex-start;gap:16px;}
+.s5-badge-year{font-family:var(--serif);font-size:18px;font-weight:900;color:var(--or2);min-width:52px;padding-top:2px;}
+.s5-badge-text{font-size:17px;font-weight:300;color:#FFFFFF;line-height:1.55;}
+.s5-badge-text strong{color:#FFFFFF;font-weight:700;}
+/* ══ S6 — SA STRATÉGIE — 3 cards verticales tilt ══ */
+/* ── S6 · THE FREE SPEECH AND HEADLIGHT · newspaper v2 ── */
+#s6{background:radial-gradient(ellipse at 50% 50%,#EFE3C6 0%,#D8C99F 100%);overflow:hidden;}
+.s6-grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.45;}
+#s6::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 28px,rgba(74,58,42,.05) 28px 29px);pointer-events:none;mix-blend-mode:multiply;}
+.s6-inner{width:100%;max-width:1220px;padding:18px 56px 42px;position:relative;z-index:2;}
+/* Masthead */
+.s6-masthead{text-align:center;padding:0 0 12px;border-top:3px double #1F1813;border-bottom:1.5px solid #1F1813;margin-bottom:0;opacity:0;}
+.on .s6-masthead{animation:fadeUp .55s .15s forwards;}
+.s6-mast-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(74,58,42,.9);padding:5px 0;border-bottom:1px solid rgba(74,58,42,.4);font-weight:700;}
+.s6-mast-title{font-family:'UnifrakturMaguntia','Old English Text MT',serif;font-size:clamp(50px,6.4vw,88px);color:#1F1813;line-height:1;letter-spacing:0;margin:10px 0 4px;font-weight:400;}
+.s6-mast-sub{font-family:var(--serif);font-style:italic;font-size:13px;color:#7A1E1E;letter-spacing:.06em;}
+.s6-mast-sub strong{font-style:normal;font-weight:700;color:#1F1813;}
+.s6-mast-creed{margin-top:4px;font-family:'Special Elite',monospace;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(74,58,42,.75);font-weight:700;}
+/* Issue band */
+.s6-issue{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid #1F1813;border-bottom:3px double #1F1813;font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#1F1813;margin-bottom:14px;font-weight:700;}
+.s6-issue span:nth-child(2){font-family:var(--serif);font-style:italic;font-size:13px;color:#7A1E1E;letter-spacing:.02em;text-transform:none;font-weight:700;}
+/* Top headline */
+.s6-headline{text-align:center;margin-bottom:14px;opacity:0;}
+.on .s6-headline{animation:fadeUp .65s .4s forwards;}
+.s6-headline-pre{font-family:'Special Elite',monospace;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:#7A1E1E;font-weight:700;margin-bottom:6px;display:inline-flex;align-items:center;gap:14px;}
+.s6-headline-pre::before,.s6-headline-pre::after{content:'❦';color:#1F1813;font-size:14px;opacity:.6;}
+.s6-headline-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(26px,3.3vw,42px);color:#1F1813;line-height:1.04;letter-spacing:-.02em;max-width:980px;margin:0 auto;}
+.s6-headline-h em{color:#7A1E1E;font-style:italic;}
+.s6-headline-byline{margin-top:6px;font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(74,58,42,.8);font-weight:700;}
+/* Three columns · progressive reveal */
+.s6-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1.5px solid #1F1813;padding-top:14px;position:relative;}
+.s6-col{padding:0 26px;border-right:1px solid rgba(74,58,42,.4);opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);position:relative;display:flex;flex-direction:column;}
+.s6-col:last-child{border-right:0;}
+.s6-col.revealed{opacity:1;transform:translateY(0);}
+/* Column kicker = BIG (slab serif italic) */
+.s6-col-kicker{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1.5px solid #1F1813;}
+.s6-col-num{font-family:var(--quote);font-style:italic;font-weight:400;font-size:38px;line-height:.85;color:#7A1E1E;letter-spacing:-.02em;}
+.s6-col-kicker-label{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px;color:#1F1813;line-height:1;letter-spacing:-.01em;}
+.s6-col-head{font-family:var(--serif);font-style:italic;font-weight:900;font-size:20px;color:#1F1813;line-height:1.15;letter-spacing:-.005em;margin-bottom:10px;}
+.s6-col-lead{font-family:var(--serif);font-style:italic;font-weight:700;font-size:15px;color:#1F1813;line-height:1.4;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed rgba(74,58,42,.4);}
+.s6-col-byline{font-family:'Special Elite',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(74,58,42,.8);font-weight:700;margin-bottom:10px;}
+.s6-col-body{font-family:var(--callout);font-size:15px;line-height:1.55;color:#1F1813;text-align:justify;hyphens:auto;}
+.s6-col-body strong{color:#7A1E1E;font-weight:700;}
+.s6-col-body em{font-style:italic;color:#1F1813;}
+.s6-col-body p{margin-bottom:8px;}
+/* Drop cap ONLY on the first paragraph */
+.s6-col-body p:first-of-type::first-letter{font-family:var(--serif);font-weight:900;font-size:42px;float:left;line-height:.85;margin:4px 8px 0 0;color:#7A1E1E;font-style:italic;}
+/* Inline gloss · italic parenthetical */
+.s6-gloss{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(74,58,42,.85);line-height:1.4;padding-left:14px;border-left:2px solid rgba(122,30,30,.5);}
+.s6-gloss::before{content:'— ';color:#7A1E1E;font-weight:700;font-style:normal;}
+/* Pull quote · for the strategic column */
+.s6-pullquote{margin:12px 0;padding:14px 18px;background:rgba(122,30,30,.06);border-left:3px solid #7A1E1E;font-family:var(--quote);font-style:italic;font-size:18px;line-height:1.35;color:#1F1813;letter-spacing:-.005em;}
+.s6-pullquote cite{display:block;margin-top:8px;font-family:'Special Elite',monospace;font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A1E1E;font-weight:700;}
+/* Footnote · source citation at column foot */
+.s6-col-foot{margin-top:auto;padding-top:10px;border-top:1px solid rgba(74,58,42,.3);font-family:'Special Elite',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(74,58,42,.75);line-height:1.5;font-weight:400;}
+.s6-col-foot strong{color:#1F1813;font-weight:700;}
+/* Reveal hint */
+.s6-hint{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#7A1E1E;font-weight:700;opacity:0;transition:opacity .4s;}
+.s6-hint.show{opacity:1;}
+.s6-hint::before,.s6-hint::after{content:'❦';opacity:.5;color:#1F1813;}
+.s6-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;display:inline-block;}
+/* Footer of paper */
+.s6-paperfoot{margin-top:18px;padding-top:10px;border-top:3px double #1F1813;display:flex;justify-content:space-between;align-items:center;font-family:'Special Elite',monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(74,58,42,.85);font-weight:700;opacity:0;}
+.on .s6-paperfoot{animation:fadeIn .55s 1.1s forwards;}
+.s6-paperfoot strong{font-family:var(--serif);font-style:italic;font-weight:900;font-size:13px;color:#7A1E1E;letter-spacing:0;text-transform:none;}
+/* ══ S7 — FLIP : REGISTRE MONROE WORK ══ */
+.flip-slide{background:var(--cr);}
+.scene{width:100%;height:100%;perspective:1400px;cursor:none!important;}
+.flipper{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,0,.2,1);will-change:transform;}
+.scene.flipped .flipper{transform:rotateX(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;will-change:transform;}
+.recto{background:var(--cr);transform:translateZ(0px);}
+.recto::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");}
+.recto-body{position:relative;z-index:1;text-align:center;padding:0 60px;}
+.recto-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);margin-bottom:16px;}
+.recto-pause{font-family:var(--serif);font-size:clamp(44px,6vw,80px);font-weight:900;color:var(--ink);line-height:1;}
+.recto-pause em{font-style:italic;color:var(--or2);}
+.recto-sub{font-size:18px;font-weight:300;color:var(--ink3);margin:16px auto 0;line-height:1.65;max-width:620px;}
+.recto-line{width:52px;height:2px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--or2),transparent);}
+.recto-hint{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(154,123,46,.5);display:flex;align-items:center;justify-content:center;gap:8px;}
+.recto-hint span{animation:arrPulse 1.8s ease-in-out infinite;}
+/* verso données */
+.verso{background:var(--ink);transform:rotateX(180deg) translateZ(2px);}
+.verso-topline{position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--or2) 25%,var(--or3) 75%,transparent);}
+.verso-body{position:relative;z-index:2;padding:0 72px;max-width:1060px;width:100%;}
+.verso-src{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or2);margin-bottom:32px;text-align:center;}
+/* Grille données États */
+.verso-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px;margin-bottom:32px;}
+.verso-state{border-left:2px solid rgba(212,176,90,.3);padding-left:20px;}
+.verso-state-name{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);margin-bottom:10px;}
+.verso-state-num{font-family:var(--serif);font-size:clamp(44px,5.5vw,68px);font-weight:900;color:#FFFFFF;line-height:1;}
+.verso-state-label{font-size:13px;font-weight:300;color:#FFFFFF;margin-top:8px;}
+.verso-total{background:rgba(212,176,90,.06);border:1px solid rgba(212,176,90,.2);border-radius:2px;padding:22px 28px;display:flex;align-items:center;gap:36px;}
+.verso-total-num{font-family:var(--serif);font-size:clamp(44px,5.5vw,68px);font-weight:900;color:var(--or2);line-height:1;flex-shrink:0;}
+.verso-total-text{font-size:16px;font-weight:300;color:#FFFFFF;line-height:1.65;}
+.verso-total-text strong{color:#FFFFFF;font-weight:700;}
+.verso-motif{margin-top:16px;font-size:14px;font-weight:300;color:#FFFFFF;line-height:1.65;font-style:italic;text-align:center;}
+.verso-motif strong{color:var(--or2);font-weight:700;}
+.verso-close{position:absolute;bottom:72px;right:28px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,176,90,.45);transition:color .2s;z-index:4;padding:8px;}
+.verso-close:hover{color:var(--or2);}
+/* ══ S8 — SYNTHÈSE v89 · bg CRÈME + cards NOIR PREMIUM ══ */
+#s8{background:linear-gradient(180deg,#FBF7EC 0%,var(--cr) 60%,#EFE5D0 100%);}
+.s8-body{max-width:980px;width:100%;padding:0 88px;}
+#s8{overflow:hidden;}
+#s8::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,176,90,.16) 0%,transparent 55%);pointer-events:none;z-index:0;}
+.synth-stage{width:100%;max-width:1280px;padding:0 64px;position:relative;z-index:2;}
+.synth-top{text-align:center;margin-bottom:36px;opacity:0;}
+.on .synth-top{animation:fadeUp .55s .15s forwards;}
+/* Header en ink sur crème, accents or */
+#s8 .synth-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);}
+#s8 .synth-h{font-family:var(--serif);font-size:var(--t-section);font-weight:900;font-style:italic;color:var(--ink);margin-top:14px;line-height:1.1;letter-spacing:-.015em;text-shadow:0 1px 0 rgba(255,255,255,.4);}
+#s8 .synth-h em{font-style:italic;color:var(--or2);}
+.synth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+/* Cards NOIR premium */
+.synth-card{position:relative;background:linear-gradient(180deg,#1F1A14 0%,#0B0907 100%);border:1.5px solid rgba(212,176,90,.42);color:#FFFFFF;padding:32px 28px;text-align:left;opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s cubic-bezier(.34,1.56,.64,1),border-color .4s,box-shadow .45s;cursor:none!important;pointer-events:none;min-height:280px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 28px 60px -22px rgba(0,0,0,.55),inset 0 0 0 1px rgba(212,176,90,.18),0 0 32px rgba(196,162,74,.12);}
+.synth-card.revealed{pointer-events:auto;opacity:1;transform:translateY(0);border-color:var(--or2);box-shadow:0 38px 80px -22px rgba(0,0,0,.65),inset 0 0 0 1px rgba(212,176,90,.32),0 0 50px rgba(196,162,74,.28);}
+.synth-card.revealed::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);box-shadow:0 0 14px rgba(196,162,74,.55);}
+.synth-card-emoji-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:108px;height:108px;margin-bottom:10px;}
+.synth-card-emoji-halo{position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(212,176,90,.38) 0%,rgba(212,176,90,.16) 35%,transparent 65%);pointer-events:none;animation:e1Halo 4s ease-in-out infinite;}
+@keyframes e1Halo{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1.1;transform:scale(1.08)}}
+.synth-card-emoji{position:relative;font-size:56px;line-height:1;filter:drop-shadow(0 3px 12px rgba(232,199,122,.6)) drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:2;}
+.synth-card-num{position:relative;font-family:var(--serif);font-style:italic;font-weight:900;font-size:46px;line-height:1;color:var(--or2);letter-spacing:-.02em;text-shadow:0 0 22px rgba(196,162,74,.55),0 0 10px rgba(255,235,176,.4),0 2px 8px rgba(0,0,0,.5);z-index:2;}
+.synth-card-tag{position:relative;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;}
+.synth-card-h{position:relative;font-family:var(--serif);font-style:italic;font-weight:700;font-size:23px;color:#FFFFFF;line-height:1.2;letter-spacing:-.01em;margin-top:10px;}
+.synth-card-h em{color:var(--or2);font-style:italic;}
+.synth-card-rule{width:36px;height:1.5px;background:linear-gradient(90deg,var(--or2),var(--or3));margin:14px 0;}
+.synth-card-d{position:relative;font-family:var(--sans);font-size:15px;color:rgba(255,255,255,.88);line-height:1.65;font-weight:300;}
+.synth-card-d strong{color:var(--or2);font-weight:700;}
+/* Hint et footer adaptés au fond crème */
+#s8 .synth-hint{margin-top:32px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--or2);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .4s;}
+.synth-hint{margin-top:32px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(212,176,90,.5);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .4s;}
+.synth-hint .arr{animation:arrPulse 1.8s ease-in-out infinite;}
+.synth-hint.hidden{opacity:0;}
+.synth-next{margin-top:32px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,176,90,.5);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;}
+.synth-next.revealed{opacity:1;transform:translateY(0);color:var(--or2);}
+.synth-next .arr{animation:arrPulse 1.8s ease-in-out infinite;}
+.synth-next-label{color:#FFFFFF;font-weight:700;}
+/* v89 · adapter synth-next pour bg crème dans s8 */
+#s8 .synth-next{color:var(--or2);}
+#s8 .synth-next.revealed{color:var(--or2);}
+#s8 .synth-next-label{color:var(--ink);font-weight:700;}
+.s8-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s8-tag{animation:fadeIn .5s .15s forwards;}
+.s8-h{font-family:var(--serif);font-size:var(--t-section);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.15;margin-top:24px;letter-spacing:-.015em;opacity:0;}
+.on .s8-h{animation:fadeUp .75s .3s forwards;}
+.s8-h .kw-gold{font-style:normal;}
+.s8-rule{width:0;height:1px;background:rgba(212,176,90,.3);margin:28px 0;}
+.on .s8-rule{animation:lineGrow .6s .76s forwards;}
+.s8-items{display:flex;flex-direction:column;gap:20px;}
+.s8-item{display:flex;gap:24px;align-items:flex-start;opacity:0;transform:translateY(12px);transition:opacity .55s,transform .55s;}
+.s8-item.revealed{opacity:1!important;transform:translateY(0)!important;}
+.s8-item-num{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--or2);line-height:1;flex-shrink:0;padding-top:2px;min-width:28px;}
+.s8-item-text{font-size:18px;font-weight:300;color:#FFFFFF;line-height:1.72;}
+.s8-item-text strong{font-weight:700;color:var(--or2);}
+.s8-next{margin-top:32px;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,176,90,.5);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;}
+.s8-next.revealed{opacity:1!important;transform:translateY(0)!important;}
+.s8-next .arr{animation:arrPulse 1.8s infinite;}
+.s8-next-label{color:#FFFFFF;}
+.s8-hint{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,176,90,.4);margin-top:24px;display:flex;align-items:center;gap:10px;transition:opacity .3s;}
+.s8-hint .h-arr{animation:arrPulse 1.8s infinite;}
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:201;width:54px;height:54px;border-radius:50%;background:rgba(20,18,15,.55);border:1px solid rgba(196,162,74,.35);display:flex;align-items:center;justify-content:center;cursor:none!important;transition:all .28s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.55;}
+.nav-btn:hover{opacity:1;background:rgba(154,123,46,.22);border-color:var(--or2);transform:translateY(-50%) scale(1.08);box-shadow:0 4px 24px -6px rgba(196,162,74,.35);}
+.nav-btn svg{width:20px;height:20px;stroke:var(--or2);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s;}
+.nav-btn:hover svg{stroke:var(--or3);}
+.nav-prev{left:22px;}
+.nav-next{right:22px;}
+
+/* === v80 · C1_M2 S4 (s3b) · pattern PHOTO MONUMENTAL · photo plein vertical à gauche + contenu droite === */
+/* hero-num · Playfair Display gras italic (ADN brand) · 73 et % inline sur même ligne */
+.s3b-hero-num{font-family:var(--serif)!important;font-style:italic!important;font-weight:900!important;font-size:clamp(120px,13vw,180px)!important;color:var(--or2)!important;line-height:.9!important;letter-spacing:-.04em!important;display:inline-flex!important;align-items:baseline!important;}
+.s3b-hero-num em{font-family:var(--serif)!important;font-style:italic!important;font-weight:900!important;display:inline-block!important;font-size:.55em!important;color:var(--or2)!important;line-height:1!important;letter-spacing:-.02em!important;margin:0 0 0 4px!important;}
+.s3b-hero-cap{margin-top:14px!important;font-family:var(--sans)!important;font-style:normal!important;font-weight:300!important;}
+
+/* slide override · pleine largeur, photo gauche pleine hauteur */
+#s3b{display:flex!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important;}
+.s3b-body{display:grid!important;grid-template-columns:42% 1fr!important;gap:0!important;width:100%!important;max-width:none!important;padding:0!important;align-items:stretch!important;}
+
+/* photo convict pleine hauteur · pattern monumental */
+.s3b-photo{position:relative;width:100%;height:100%;overflow:hidden;background:#1F1814;border:none;box-shadow:none;opacity:0;will-change:transform;}
+.on .s3b-photo{animation:fadeIn .9s .35s forwards;}
+.s3b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:grayscale(1) contrast(1.08) sepia(.08);transition:filter .45s,transform .55s;}
+.s3b-photo:hover img{filter:grayscale(.45) contrast(1.1);transform:scale(1.03);}
+.s3b-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(14,12,10,.85) 100%),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65) 100%);pointer-events:none;}
+.s3b-photo-rule{position:absolute;top:0;bottom:0;right:0;width:1.5px;height:auto;left:auto;background:linear-gradient(180deg,transparent,var(--or2) 25%,var(--or3) 50%,var(--or2) 75%,transparent);z-index:2;}
+.s3b-photo-cap{position:absolute;left:32px;right:auto;bottom:48px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(212,176,90,.78);line-height:1.6;z-index:2;text-align:left;max-width:280px;}
+.s3b-photo-cap strong{display:block;font-family:var(--serif);font-style:italic;font-size:15px;color:#FFFFFF;letter-spacing:0;text-transform:none;margin-bottom:4px;font-weight:700;}
+
+/* colonne droite · hero (73%) en haut + texte en dessous · padding généreux */
+.s3b-right-wrap{padding:64px 60px 64px 52px;display:flex;flex-direction:column;justify-content:center;gap:32px;max-height:100vh;overflow:hidden;}
+.s3b-hero{display:flex;flex-direction:row;align-items:baseline;gap:24px;width:auto;}
+.s3b-hero-tag{font-family:var(--mono)!important;font-size:11px!important;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);text-align:left!important;}
+.s3b-hero-cap{font-size:17px!important;text-align:left!important;max-width:none!important;color:rgba(255,255,255,.92)!important;line-height:1.4;}
+.s3b-hero-cap strong{font-family:var(--quote)!important;font-style:italic!important;color:var(--or2)!important;font-weight:400!important;font-size:1.1em;}
+.s3b-hero-source{font-family:var(--mono)!important;text-align:left!important;max-width:none!important;margin-top:8px!important;font-size:10px!important;letter-spacing:.22em;}
+.s3b-hero-block{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;}
+.s3b-right{max-width:none!important;}
+/* h2 = TITRE → Playfair Display gras gros (ADN brand) · body = sans pour casser monotonie */
+#s3b .s3b-h{font-family:var(--serif)!important;font-style:normal!important;font-weight:900!important;}
+#s3b .s3b-h em{font-family:var(--serif)!important;font-style:italic!important;font-weight:900!important;color:var(--or2)!important;}
+#s3b .s3b-body-text{font-family:var(--sans)!important;font-style:normal!important;font-weight:300!important;}
+#s3b .s3b-body-text em{font-style:italic!important;font-weight:400!important;color:var(--or2)!important;}
+#s3b .s3b-hero-cap strong{font-family:var(--serif)!important;font-style:italic!important;font-weight:900!important;color:var(--or2)!important;font-size:1em!important;}
+/* === END v80 C1_M2 === */
+
+/* === v80b C1_M2 · S7 (s6 Free Speech) · fix colonnes invisibles + stat badges révélés en cascade au clic === */
+.on #s6 .s6-col.revealed{opacity:1!important;transform:translateY(0)!important;}
+/* hint clic */
+.s6-hint{margin-top:14px;text-align:center;font-family:'Special Elite',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(74,58,42,.7);transition:opacity .35s;}
+.s6-hint.hidden{opacity:0;}
+.s6-hint .arr{display:inline-block;margin-left:8px;animation:arrPulse 1.6s infinite;color:#7A1E1E;}
+/* stat badge dans chaque colonne — révélé avec la colonne */
+.s6-col-stat{margin-top:auto;padding-top:14px;border-top:1.5px dashed rgba(74,58,42,.45);text-align:center;}
+.s6-col-stat-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:54px;line-height:1;color:#7A1E1E;letter-spacing:-.028em;text-shadow:0 1px 0 rgba(255,250,235,.55);}
+.s6-col-stat-num em{color:#1F1813;font-size:.65em;font-style:italic;}
+.s6-col-stat-lbl{font-family:'Special Elite',monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(74,58,42,.85);margin-top:6px;font-weight:700;line-height:1.5;}
+.s6-col-stat-lbl strong{color:#1F1813;font-weight:700;}
+/* === END v80b C1_M2 === */
+
+/* === v80c C1_M2 · S8 (s7 verso Monroe Work) · simplifié · gold solid · mix fonts === */
+.verso-body{display:flex!important;flex-direction:column!important;justify-content:center!important;padding:0 64px!important;max-width:1100px!important;gap:32px;}
+/* header simplifié · mono pour tag, serif pour titre uniquement, sans pour sub */
+.verso-arc-head{text-align:center;padding-bottom:22px;border-bottom:1px solid rgba(212,176,90,.25);}
+.verso-arc-stamp{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(212,176,90,.7);font-weight:700;}
+.verso-arc-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(30px,3.6vw,46px);color:#FFFFFF;line-height:1.05;letter-spacing:-.02em;margin-top:10px;}
+.verso-arc-h em{color:var(--or2);font-style:italic;}
+.verso-arc-sub{font-family:var(--sans);font-style:normal;font-weight:300;font-size:15px;color:rgba(255,255,255,.78);line-height:1.6;max-width:680px;margin:14px auto 0;}
+.verso-arc-sub strong{color:var(--or2);font-weight:700;}
+/* hero : total + bar chart · plus simple, plus aéré */
+.verso-hero{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center;}
+.verso-total-card{text-align:center;position:relative;padding:0;background:none;border:none;box-shadow:none;}
+.verso-total-card .v-eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);}
+.verso-total-card .v-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(72px,8.2vw,116px);color:var(--or2);line-height:.92;letter-spacing:-.045em;margin:10px 0 6px;white-space:nowrap;}
+.verso-total-card .v-unit{font-family:var(--sans);font-weight:300;font-size:14px;color:rgba(255,255,255,.75);line-height:1.45;}
+.verso-total-card .v-rule{width:36px;height:1px;background:var(--or2);margin:18px auto;}
+.verso-total-card .v-foot{font-family:var(--sans);font-weight:300;font-size:14.5px;color:rgba(255,255,255,.92);line-height:1.45;}
+.verso-total-card .v-foot strong{color:var(--or2);font-weight:700;}
+/* bar chart · solid gold uniforme, lignes plus fines, plus calme */
+.verso-chart{display:flex;flex-direction:column;gap:12px;}
+.verso-chart-head{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(212,176,90,.55);margin-bottom:6px;}
+.verso-state-row{display:grid;grid-template-columns:1fr 56px;gap:14px;align-items:center;}
+.verso-state-info{display:flex;align-items:center;gap:12px;min-width:0;}
+.verso-state-rank{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:rgba(212,176,90,.5);flex-shrink:0;width:22px;}
+.verso-state-name{font-family:var(--sans);font-weight:700;font-size:13px;color:rgba(255,255,255,.92);letter-spacing:.04em;text-transform:uppercase;width:96px;flex-shrink:0;}
+.verso-state-bar{position:relative;flex:1;height:4px;background:rgba(212,176,90,.08);overflow:hidden;}
+.verso-state-fill{position:absolute;left:0;top:0;bottom:0;background:var(--or2);}
+.verso-state-bignum{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px;color:var(--or2);line-height:1;text-align:right;letter-spacing:-.022em;}
+/* motifs row · minimaliste */
+.verso-motifs{padding-top:24px;border-top:1px solid rgba(212,176,90,.22);display:flex;align-items:baseline;gap:32px;flex-wrap:wrap;}
+.verso-mot-item{display:inline-flex;align-items:baseline;gap:10px;}
+.verso-mot-rank{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--or2);}
+.verso-mot-label{font-family:var(--sans);font-weight:400;font-size:14px;color:#FFFFFF;font-style:italic;}
+.verso-mot-quote{font-family:var(--sans);font-weight:300;font-size:13.5px;color:rgba(255,255,255,.72);line-height:1.5;flex:1;min-width:260px;border:none;padding:0;}
+.verso-mot-quote strong{color:var(--or2);font-weight:700;}
+.verso-mot-quote em{color:var(--or2);font-style:italic;font-weight:400;}
+/* === END v80c C1_M2 === */</style>
+<style id="lar-components">
+/* ═══════════════════════════════════════════════════════════
+   LAR-COMPONENTS · Système encadrés unifié cross-cours
+   (injecté · documentation: cours/intro/encadres-audit.html)
+═══════════════════════════════════════════════════════════ */
+
+/* .lar-callout-cons — Conséquence analytique légère
+   Usage: <div class="lar-callout-cons" data-label="Effet">
+            <span class="lar-callout-cons-text">…</span>
+          </div>
+   Labels: Conséquence (défaut) · Effet · Levier · Tension · Limite · Pont · Source · Méthode */
+.lar-callout-cons{margin-top:22px;padding-top:18px;border-top:1px solid rgba(154,123,46,.45);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+.lar-callout-cons::before{content:"Conséquence";flex-shrink:0;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);padding:6px 11px;border:1px solid rgba(212,176,90,.55);background:rgba(196,162,74,.08);}
+.lar-callout-cons[data-label="Effet"]::before{content:"Effet";}
+.lar-callout-cons[data-label="Levier"]::before{content:"Levier";}
+.lar-callout-cons[data-label="Tension"]::before{content:"Tension";}
+.lar-callout-cons[data-label="Limite"]::before{content:"Limite";}
+.lar-callout-cons[data-label="Pont"]::before{content:"Pont";}
+.lar-callout-cons[data-label="Source"]::before{content:"Source";}
+.lar-callout-cons[data-label="Méthode"]::before{content:"Méthode";}
+.lar-callout-cons[data-label="Bilan"]::before{content:"Bilan";}
+.lar-callout-cons[data-label="Stratégie"]::before{content:"Stratégie";}
+.lar-callout-cons[data-label="Coût"]::before{content:"Coût";}
+.lar-callout-cons-text{flex:1;min-width:280px;font-family:var(--callout,'Source Serif 4',Georgia,serif);font-style:italic;font-size:17px;color:var(--ink,#0E0C0A);line-height:1.55;}
+.on-dark .lar-callout-cons-text,[data-tone="dark"] .lar-callout-cons-text{color:rgba(255,255,255,.92);}
+.lar-callout-cons-text strong{color:var(--or2,#C4A24A);font-weight:700;font-style:normal;}
+.lar-callout-cons-text em{color:var(--or2,#C4A24A);font-style:italic;font-weight:700;}
+
+/* .lar-quote-attr — Citation attribuée premium
+   Variante .no-paper = sobre barre verticale or (académique)
+   Usage:
+     <div class="lar-quote-attr [no-paper]">
+       <div class="lar-quote-attr-mark">Verbatim · …</div>
+       <p class="lar-quote-attr-text">« … »</p>
+       <div class="lar-quote-attr-attr">Auteur · <strong>Source · Année</strong></div>
+     </div>
+*/
+.lar-quote-attr{position:relative;background:linear-gradient(180deg,#F4ECD8 0%,#E8DEC4 100%);padding:30px 30px 24px;box-shadow:0 22px 50px -18px rgba(0,0,0,.55),0 4px 14px -2px rgba(0,0,0,.3);border-radius:2px;}
+.lar-quote-attr::after{content:"\00AB";font-family:var(--quote,'DM Serif Display',Georgia,serif);font-style:italic;font-weight:700;font-size:100px;line-height:.5;color:var(--or,#9A7B2E);opacity:.16;position:absolute;top:26px;left:12px;pointer-events:none;}
+.lar-quote-attr.no-paper{background:transparent;box-shadow:none;padding:16px 0 16px 28px;border-radius:0;}
+.lar-quote-attr.no-paper::after{display:none;}
+.lar-quote-attr.no-paper::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2.5px;background:var(--or2,#C4A24A);border-radius:2px;}
+.lar-quote-attr-mark{position:relative;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--or,#9A7B2E);text-transform:uppercase;z-index:2;}
+.lar-quote-attr-text{position:relative;font-family:var(--quote,'DM Serif Display',Georgia,serif);font-style:italic;font-size:17px;color:#1A1410;line-height:1.5;margin-top:10px;z-index:2;}
+.lar-quote-attr.no-paper .lar-quote-attr-text{color:var(--ink,#0E0C0A);}
+.on-dark .lar-quote-attr.no-paper .lar-quote-attr-text,[data-tone="dark"] .lar-quote-attr.no-paper .lar-quote-attr-text{color:#FFFFFF;}
+.lar-quote-attr-text strong{color:var(--or,#9A7B2E);font-weight:700;font-style:normal;}
+.lar-quote-attr-text em{color:var(--or,#9A7B2E);font-style:italic;}
+.lar-quote-attr-attr{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(154,123,46,.45);font-family:var(--mono,'JetBrains Mono',monospace);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--or,#9A7B2E);text-transform:uppercase;z-index:2;}
+.lar-quote-attr-attr strong{color:var(--ink,#0E0C0A);}
+.on-dark .lar-quote-attr.no-paper .lar-quote-attr-attr strong,[data-tone="dark"] .lar-quote-attr.no-paper .lar-quote-attr-attr strong{color:var(--or3,#D4B05A);}
+
+/* .lar-source-note — Note bibliographique discrète
+   Usage: <div class="lar-source-note">Auteur · <em>Titre</em> · Année</div>
+   Le label « Source · » est automatique. Pour un autre label utiliser :
+     data-prefix="Archives" ou data-prefix="Méthode" */
+.lar-source-note{margin-top:14px;padding-top:14px;border-top:1px solid rgba(154,123,46,.35);font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;letter-spacing:.2em;color:var(--or,#9A7B2E);text-transform:uppercase;font-weight:700;line-height:1.6;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.lar-source-note::before{content:"Source";flex-shrink:0;color:rgba(154,123,46,.6);}
+.lar-source-note[data-prefix="Archives"]::before{content:"Archives";}
+.lar-source-note[data-prefix="Méthode"]::before{content:"Méthode";}
+.lar-source-note[data-prefix="Référence"]::before{content:"Référence";}
+.lar-source-note[data-prefix="Bibliographie"]::before{content:"Bibliographie";}
+.on-dark .lar-source-note,[data-tone="dark"] .lar-source-note{color:rgba(212,176,90,.85);}
+.on-dark .lar-source-note::before,[data-tone="dark"] .lar-source-note::before{color:rgba(212,176,90,.5);}
+.lar-source-note em{font-style:italic;text-transform:none;letter-spacing:.05em;font-family:var(--serif,'Playfair Display',Georgia,serif);font-weight:400;color:inherit;}
+.lar-source-note strong{color:var(--or2,#C4A24A);font-weight:700;}
+/* === END LAR-COMPONENTS === */
+</style>
+
+</head>
+<body>
+<button class="nav-btn nav-prev" id="navPrev" aria-label="Précédente"><svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg></button>
+<button class="nav-btn nav-next" id="navNext" aria-label="Suivante"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+<div id="cur"></div>
+<div id="prog"></div>
+<div id="counter">01<sup>/ 01</sup></div>
+<div id="wm"><span id="wm-brand">L'Autre Récit</span><span id="wm-sep">·</span><span id="wm-loc">Cours 1 · Module 2</span></div>
+<div id="dots"></div>
+<div id="deck">
+
+<!-- ══ S1 COUVERTURE ══ -->
+<div class="slide on" id="s1">
+  <div class="s1-grain"></div>
+  <div class="s1-wm">02</div>
+  <div class="s1-rv"></div>
+  <div class="s1-badge">
+    <span class="s1-badge-num">C1 · M2</span>
+    <span class="s1-badge-div"></span>
+    <span class="s1-badge-txt">Jim Crow</span>
+  </div>
+  <div style="position:absolute;right:0;top:0;bottom:0;width:32%;overflow:hidden;background:#1A1714;z-index:1;">
+    <img src="assets/scenes/jimcrow_colored_people_2.jpg" alt="Colored entrance · Jim Crow Sud · années 1930" onerror="this.onerror=null;this.src='assets/scenes/jimcrow.jpg';this.onerror=function(){this.onerror=null;this.src='assets/figures/wells.webp';this.onerror=function(){this.style.display='none';}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:grayscale(1) contrast(1.05);opacity:.94;">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,237,228,.98) 0%,rgba(242,237,228,.5) 14%,transparent 30%);pointer-events:none;"></div>
+    <div style="position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 28%,var(--or3) 50%,var(--or2) 72%,transparent);"></div>
+    <div style="position:absolute;right:24px;bottom:72px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(212,176,90,.85);text-transform:uppercase;text-align:right;line-height:1.5;font-weight:700;">Jim Crow · Sud<br>« Colored entrance »</div>
+  </div>
+  <div class="s1-body" style="max-width:64%;">
+    <div class="s1-eyebrow">Cours 1 · Module 2</div>
+    <h1 class="s1-h">Chiffres, corps,<em>terreur organisée.</em></h1>
+    <div class="s1-rule"><div class="s1-rule-line"></div><div class="s1-rule-dot"></div></div>
+    <p class="s1-sub">Comment la <strong>violence raciale</strong> cesse d'être un accident et devient un <strong>système de gouvernement</strong>. Et comment une femme le <strong>démontre statistiquement</strong>.</p>
+    <div class="s1-meta">
+      <div class="s1-m"><label>Formation</label><span>Nationalisme noir américain</span></div>
+      <div class="s1-m"><label>Module</label><span>Jim Crow au Sud</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S2 QUESTION ══ -->
+<div class="slide" id="s2">
+  <img class="s2-bg" src="assets/scenes/jimcrow.jpg" alt="Jim Crow · Sud · scène d'archive" onerror="this.onerror=null;this.src='assets/scenes/jimcrow2.jpg';this.onerror=function(){this.style.display='none';}">
+  <div class="s2-cap-bot">Sud · 1900 — 1965 · scène d'archive Jim Crow</div>
+  <div class="s2-body">
+    <div class="s2-tag">Question centrale</div>
+    <div class="s2-q">Comment la violence devient-elle un <span class="kw-gold">système de gouvernement</span>, et comment le <span class="kw-gold">démontrer</span>&nbsp;?</div>
+    <div class="s2-divider">
+      <div class="s2-divider-line"></div>
+      <div class="s2-divider-text">La réponse</div>
+      <div class="s2-divider-line"></div>
+    </div>
+    <p class="s2-rep">La <strong>terreur raciale</strong> fonctionne comme un <strong>instrument</strong> froid de <strong>régulation économique et politique</strong>, bien au-delà des passions individuelles. <strong>Ida B. Wells</strong> le <strong>démontre statistiquement</strong> et retire à la terreur son dernier argument moral.</p>
+  </div>
+</div>
+
+<!-- ══ S3 MÉCANISMES D'EXCLUSION ══ -->
+<div class="slide" id="s3">
+  <div class="s3-stage">
+    <div class="s3-top">
+      <div class="s3-top-tag">Le système Jim Crow · 1877–1965</div>
+      <div class="s3-top-h">Trois mécanismes. Un seul objectif : <em>neutraliser la citoyenneté noire.</em></div>
+    </div>
+
+    <div class="s3-shelf">
+
+      <!-- DOC 01 · Mississippi Tests -->
+      <article class="s3-doc d1" id="s3d1">
+        <div class="s3-doc-letter">Filing no. 1890-04412</div>
+        <div class="s3-doc-letterhead">
+          Circuit Court
+          <strong>State of Mississippi</strong>
+        </div>
+        <dl class="s3-doc-meta">
+          <dt>Section</dt><dd>§244 · Const. de 1890</dd>
+          <dt>Émis par</dt><dd><strong>Registrar of Voters</strong></dd>
+          <dt>Cible</dt><dd>Tout candidat à l'inscription</dd>
+        </dl>
+        <h4 class="s3-doc-subject">Tests<br>d'alphabétisation</h4>
+        <div class="s3-doc-sub">Mécanisme 01 · loi sans exception</div>
+        <p class="s3-doc-body">L'examinateur blanc <strong>décide souverainement</strong> si le candidat noir a réussi, indépendamment de ses réponses réelles. L'arbitraire est la règle même.</p>
+        <div class="s3-doc-stamp">Filed · 1890</div>
+        <div class="s3-doc-signature">
+          <span>Greffier · Hinds County</span>
+          <em>J. T. Calhoun</em>
+        </div>
+      </article>
+
+      <!-- DOC 02 · Alabama Poll taxes -->
+      <article class="s3-doc d2" id="s3d2">
+        <div class="s3-doc-letter">Filing no. 1902-08109</div>
+        <div class="s3-doc-letterhead">
+          Department of Revenue
+          <strong>State of Alabama</strong>
+        </div>
+        <dl class="s3-doc-meta">
+          <dt>Section</dt><dd>Art. VIII · Const. de 1901</dd>
+          <dt>Émis par</dt><dd><strong>State Treasurer</strong></dd>
+          <dt>Cible</dt><dd>Tous électeurs de 21 ans+</dd>
+        </dl>
+        <h4 class="s3-doc-subject">Poll taxes —<br>taxes électorales</h4>
+        <div class="s3-doc-sub">Mécanisme 02 · privilège économique</div>
+        <p class="s3-doc-body">Une somme <strong>inaccessible</strong> pour un travailleur agricole. Voter coûte ce qu'on ne peut pas payer. La citoyenneté devient un <strong>privilège économique</strong>.</p>
+        <div class="s3-doc-stamp">Filed · 1902</div>
+        <div class="s3-doc-signature">
+          <span>Comptable d'État</span>
+          <em>W. C. Oates</em>
+        </div>
+      </article>
+
+      <!-- DOC 03 · Tuskegee Violence -->
+      <article class="s3-doc d3" id="s3d3">
+        <div class="s3-doc-letter">Filing no. NONE · non-poursuivi</div>
+        <div class="s3-doc-letterhead">
+          Coroner's Report
+          <strong>County of Tuskegee</strong>
+        </div>
+        <dl class="s3-doc-meta">
+          <dt>Section</dt><dd>Hors-la-loi tolérée</dd>
+          <dt>Émis par</dt><dd><strong>Monroe Work</strong></dd>
+          <dt>Cible</dt><dd>Population noire du Sud</dd>
+        </dl>
+        <h4 class="s3-doc-subject">La violence<br>comme système</h4>
+        <div class="s3-doc-sub">Mécanisme 03 · bras armé impuni</div>
+        <p class="s3-doc-body">KKK, ligues blanches, cavaliers de la nuit. <strong>Aucun groupuscule marginal</strong> : le bras armé d'une contre-révolution politique. Rarement poursuivis · <strong>structurellement impunis</strong>.</p>
+        <div class="s3-doc-stamp">3 286 cas</div>
+        <div class="s3-doc-signature">
+          <span>Archives Tuskegee Inst.</span>
+          <em>M. Work</em>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="s3-pager">
+      <span class="s3-pager-pos"><strong id="s3PgCur">01</strong> / 03 · filings classés</span>
+      <span class="s3-hint" id="rh3"><span class="arr">→</span> cliquer pour le suivant</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S3b · CONVICT LEASING — Mécanisme 04 · l'esclavage qui ne finit pas en 1865 ══ -->
+<div class="slide" id="s3b">
+  <div class="s3b-body">
+    <figure class="s3b-photo">
+      <img src="assets/scenes/convict.jpg" alt="Convict leasing · prisonniers noirs au travail forcé · Alabama" onerror="this.style.opacity='.2';">
+      <div class="s3b-photo-rule"></div>
+      <figcaption class="s3b-photo-cap"><strong>Convict leasing</strong>Alabama · c. 1900<br>National Archives</figcaption>
+    </figure>
+    <div class="s3b-right-wrap">
+      <div class="s3b-hero">
+        <div class="s3b-hero-num">73<em>%</em></div>
+        <div class="s3b-hero-block">
+          <div class="s3b-hero-tag">Alabama · 1890</div>
+          <p class="s3b-hero-cap">des détenus de l'État sont <strong>noirs</strong></p>
+          <div class="s3b-hero-source">Source · Blackmon · <em class="s3b-bk">Slavery by Another Name</em> · 2008</div>
+        </div>
+      </div>
+      <div class="s3b-right">
+        <div class="s3b-tag">Mécanisme 04 · 1865 → 1940</div>
+        <h2 class="s3b-h">L'esclavage ne finit pas en <em>1865</em>.</h2>
+        <div class="s3b-rule"></div>
+        <p class="s3b-body-text">Les <strong>Black Codes</strong> redéfinissent le crime. <em>Vagabondage</em>, <em>insolence</em>, <em>rupture de contrat</em>. L'État condamne, puis <strong>loue les détenus</strong> aux plantations et aux mines. Sans salaire. Sans date de libération. <strong>Jusqu'aux années 1940</strong>.</p>
+        <div class="s3b-callout">
+          <div class="lar-callout-cons" data-label="Méthode" data-tone="dark"><span class="lar-callout-cons-text">Une architecture <strong>rationnelle, planifiée, comptable</strong>. Un système d'extraction qui prolonge l'esclavage <em>sous couverture juridique</em> pendant 80 ans.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S4 CHIFFRE TUSKEGEE ══ -->
+<div class="slide" id="s4">
+  <div class="s4-center">
+    <div class="s4-pre">Equal Justice Initiative · 1877 – 1950</div>
+    <div class="s4-num" id="s4num">0</div>
+    <div class="s4-unit" id="s4unit" style="opacity:0;">lynchages raciaux recensés</div>
+    <div class="s4-rule" id="s4rule" style="width:0;height:1px;background:rgba(212,176,90,.3);margin:28px auto;"></div>
+    <div class="s4-reveal" id="s4reveal">
+      <div class="s4-detail" id="s4detail">Ces actes sont <strong>rarement poursuivis</strong>. Ils fonctionnent comme un <strong>mécanisme de contrôle par la terreur</strong>, avec la <strong>tolérance active</strong> de l'État.</div>
+      <div class="s4-source" id="s4source">Bryan Stevenson · Equal Justice Initiative · Lynching in America · 2015 · États du Sud uniquement</div>
+    </div>
+    <div class="s4-hint" id="s4hint"></div>
+  </div>
+</div>
+
+<!-- ══ S5 PORTRAIT IDA B. WELLS ══ -->
+<div class="slide" id="s5">
+  <div class="s5-layout">
+    <div class="s5-photo">
+      <img src="assets/figures/wells.jpg" alt="Ida B. Wells · journaliste, militante, statisticienne" onerror="this.style.display='none'">
+      <div class="s5-photo-line"></div>
+    </div>
+    <div class="s5-right">
+      <div class="s5-tag">Portrait · Stratège</div>
+      <div class="s5-name">Ida B. Wells<em>1862 — 1931</em></div>
+      <div class="s5-dates">Journaliste · Militante · Statisticienne</div>
+      <div class="s5-rule"></div>
+      <div class="s5-def">En 1892, après l'assassinat de trois amis à Memphis, elle lance une <span class="kw-gold">enquête statistique systématique</span> sur les lynchages, et invente une méthode politique inédite.</div>
+      <div class="s5-badges">
+        <div class="s5-badge">
+          <div class="s5-badge-year">1892</div>
+          <div class="s5-badge-text"><strong>Sa presse détruite</strong> à Memphis — forcée à l'exil</div>
+        </div>
+        <div class="s5-badge">
+          <div class="s5-badge-year">1895</div>
+          <div class="s5-badge-text"><strong>A Red Record</strong> — premier rapport statistique sur les lynchages</div>
+        </div>
+        <div class="s5-badge">
+          <div class="s5-badge-year">1890s</div>
+          <div class="s5-badge-text">Campagne depuis l'<strong>Angleterre</strong> — internationalise la cause</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6 SA STRATÉGIE ══ -->
+<div class="slide" id="s6">
+  <div class="s6-grain"></div>
+  <div class="s6-inner">
+
+    <header class="s6-masthead">
+      <div class="s6-mast-meta">
+        <span>Vol. III · No. 14</span>
+        <span>Subscription · 50 cents per annum</span>
+      </div>
+      <h1 class="s6-mast-title">The Free Speech</h1>
+      <p class="s6-mast-sub">Memphis, Tennessee &nbsp;·&nbsp; Edited by <strong>Ida B. Wells</strong> &nbsp;·&nbsp; <em>« Lay open the truth »</em></p>
+    </header>
+
+    <div class="s6-issue">
+      <span>Memphis · Tenn.</span>
+      <span>Saturday · October 22 · 1892</span>
+      <span>Five cents per copy</span>
+    </div>
+
+    <div class="s6-headline">
+      <div class="s6-headline-pre">— La méthode Wells · stratège avant héroïne —</div>
+      <h2 class="s6-headline-h">Trois <em>armes</em> contre la terreur · un seul journal pour les porter.</h2>
+      <div class="s6-headline-byline">Rapport spécial · I. B. Wells, rédactrice en chef</div>
+    </div>
+
+    <section class="s6-cols">
+
+      <article class="s6-col c1">
+        <div class="s6-col-kicker">01 · Documenter</div>
+        <h3 class="s6-col-head">Transformer la terreur en données.</h3>
+        <p class="s6-col-lead">Le prétexte du viol présumé est fictif dans la grande majorité des cas.</p>
+        <div class="s6-col-body">
+          <p>Wells enquête deux ans sur <strong>728 lynchages</strong> (1884-1892). Croise actes, presse, témoins. La vraie cible apparaît : le <strong>concurrent économique noir</strong>.</p>
+        </div>
+        <div class="s6-col-stat">
+          <div class="s6-col-stat-num">728</div>
+          <div class="s6-col-stat-lbl">lynchages enquêtés<br>1884 → <strong>1892</strong></div>
+        </div>
+      </article>
+
+      <article class="s6-col c2">
+        <div class="s6-col-kicker">02 · Démontrer</div>
+        <h3 class="s6-col-head">Retirer l'argument moral à la terreur.</h3>
+        <p class="s6-col-lead">L'argument de la protection des femmes blanches s'effondre face aux chiffres.</p>
+        <div class="s6-col-body">
+          <p>En le démontrant <strong>statistiquement</strong>, Wells retire à la terreur raciale son seul argument moral. <em>Southern Horrors</em> (1892), <em>A Red Record</em> (1895) achèvent la démonstration.</p>
+        </div>
+        <div class="s6-col-stat">
+          <div class="s6-col-stat-num">2<em> livres</em></div>
+          <div class="s6-col-stat-lbl"><strong>Southern Horrors</strong> · 1892<br><strong>A Red Record</strong> · 1895</div>
+        </div>
+      </article>
+
+      <article class="s6-col c3">
+        <div class="s6-col-kicker">03 · Internationaliser</div>
+        <h3 class="s6-col-head">Changer d'arène · 70 ans avant Malcolm X.</h3>
+        <p class="s6-col-lead">Depuis l'Angleterre, exposer ce que l'État américain tolère.</p>
+        <div class="s6-col-body">
+          <p>Conférences Londres-Liverpool (1893-1894), presse britannique relaie. Wells <strong>anticipe Malcolm X</strong> de 70 ans : sortir le procès de son tribunal national.</p>
+        </div>
+        <div class="s6-col-stat">
+          <div class="s6-col-stat-num">1893</div>
+          <div class="s6-col-stat-lbl">tournée <strong>Londres</strong> · <strong>Liverpool</strong><br>presse britannique relaie</div>
+        </div>
+      </article>
+
+    </section>
+
+    <div class="s6-hint" id="s6hint">Cliquer pour révéler chaque colonne <span class="arr">→</span></div>
+
+    <footer class="s6-paperfoot">
+      <span>Printed at the Free Speech Office · 308 Beale Street · Memphis</span>
+      <strong>« We tell the world what no one else dares » · I. B. Wells</strong>
+      <span>Continued on page 02 →</span>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ══ S7 supprimée v89 · registre Monroe Work / graphique des États retiré ══ -->
+
+<!-- ══ S8 SYNTHÈSE ══ -->
+<div class="slide" id="s8">
+  <div class="synth-stage">
+    <div class="synth-top">
+      <div class="synth-tag">Synthèse · Module 2</div>
+      <h2 class="synth-h">Jim Crow : un <em>système d'exclusion</em> méthodique.</h2>
+    </div>
+    <div class="synth-grid">
+      <div class="synth-card" id="si1">
+        <div class="synth-card-emoji-wrap"><div class="synth-card-emoji-halo"></div><div class="synth-card-num">01</div></div>
+        <div class="synth-card-tag">Architecture</div>
+        <h3 class="synth-card-h">Trois <em>mécanismes</em>.</h3>
+        <div class="synth-card-rule"></div>
+        <p class="synth-card-d"><strong>Arbitraire légal</strong>, <strong>barrières économiques</strong>, <strong>violence impunie</strong> : trois leviers qui <strong>vident la citoyenneté</strong> de son contenu réel.</p>
+      </div>
+      <div class="synth-card" id="si2">
+        <div class="synth-card-emoji-wrap"><div class="synth-card-emoji-halo"></div><div class="synth-card-num">02</div></div>
+        <div class="synth-card-tag">Diagnostic Wells</div>
+        <h3 class="synth-card-h">Terreur = <em>régulation</em>.</h3>
+        <div class="synth-card-rule"></div>
+        <p class="synth-card-d"><strong>Ida B. Wells</strong> démontre statistiquement que la <strong>terreur raciale</strong> est un <strong>instrument de régulation économique</strong>, non une défense de la morale.</p>
+      </div>
+      <div class="synth-card" id="si3">
+        <div class="synth-card-emoji-wrap"><div class="synth-card-emoji-halo"></div><div class="synth-card-num">03</div></div>
+        <div class="synth-card-tag">Anticipation</div>
+        <h3 class="synth-card-h">Changement <em>d'arène</em>.</h3>
+        <div class="synth-card-rule"></div>
+        <p class="synth-card-d">En mobilisant la <strong>presse anglaise</strong>, <strong>Wells</strong> <strong>anticipe dès 1890</strong> la logique que <strong>Malcolm X</strong> théorisera 70 ans plus tard.</p>
+      </div>
+    </div>
+    <div class="synth-hint" id="s8hint"></div>
+    <div class="synth-next" id="s8next">
+      <span>Module suivant</span><span class="arr">→</span>
+      <span class="synth-next-label">Le Nord n'est pas mieux · ségrégation invisible</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+const slides=Array.from(document.querySelectorAll('.slide'));
+const N=slides.length;
+let ci=0;
+const dotsEl=document.getElementById('dots');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.addEventListener('click',e=>{e.stopPropagation();goSlide(i);});
+  d.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  d.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  dotsEl.appendChild(d);
+});
+function updateChrome(){
+  document.getElementById('counter').innerHTML=String(ci+1).padStart(2,'0')+'<sup>/ '+String(N).padStart(2,'0')+'</sup>';
+  document.getElementById('prog').style.width=((ci+1)/N*100)+'%';
+  dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===ci));
+}
+/* S3 mécanismes */
+/* ── S3 · COURT FILINGS · progressive reveal ── */
+let s3step=0;
+const S3_DOCS=['s3d1','s3d2','s3d3'];
+function s3UpdateUI(){
+  const cur=document.getElementById('s3PgCur');
+  const hint=document.getElementById('rh3');
+  if(cur)cur.textContent=String(s3step).padStart(2,'0');
+  if(hint){
+    if(s3step>=S3_DOCS.length){hint.classList.add('hidden');}
+    else{hint.classList.remove('hidden');}
+  }
+}
+function resetS3(){
+  s3step=0;
+  S3_DOCS.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('revealed');});
+  s3UpdateUI();
+}
+function revealS3(){
+  if(s3step<S3_DOCS.length){
+    const el=document.getElementById(S3_DOCS[s3step]);
+    if(el)el.classList.add('revealed');
+    s3step++;
+    s3UpdateUI();
+    return true;
+  }
+  return false;
+}
+/* S6 stratégie · v80b · reveal progressif des 3 colonnes au clic */
+let s6step=0;
+const S6_COLS=['c1','c2','c3'];
+function resetS6(){
+  s6step=0;
+  document.querySelectorAll('#s6 .s6-col').forEach(el=>el.classList.remove('revealed'));
+  const h=document.getElementById('s6hint');if(h)h.classList.remove('hidden');
+}
+function revealS6(){
+  if(s6step<S6_COLS.length){
+    const el=document.querySelector('#s6 .s6-col.'+S6_COLS[s6step]);
+    if(el)el.classList.add('revealed');
+    s6step++;
+    if(s6step===S6_COLS.length){const h=document.getElementById('s6hint');if(h)h.classList.add('hidden');}
+    return true;
+  }
+  return false;
+}
+/* v89 · s7 flip supprimée — slide registre Tuskegee retirée */
+const FLIP_SLIDES=[];
+const flipIds={};
+function resetFlip(idx){if(flipIds[idx])document.getElementById(flipIds[idx])?.classList.remove('flipped');}
+document.getElementById('vc7')?.addEventListener('click',e=>{e.stopPropagation();document.getElementById('sc7')?.classList.remove('flipped');});
+/* S4 click-to-reveal détail */
+function resetS4click(){const r=document.getElementById('s4reveal');if(r)r.classList.remove('revealed');const h=document.getElementById('s4hint');if(h)h.classList.add('hidden');}
+function revealS4click(){const r=document.getElementById('s4reveal');if(!r||r.classList.contains('revealed'))return false;r.classList.add('revealed');const h=document.getElementById('s4hint');if(h)h.classList.add('hidden');return true;}
+/* S8 synthèse */
+let s8step=0;
+const S8_IDS=['si1','si2','si3','s8next'];
+function resetS8(){s8step=0;S8_IDS.slice(0,3).forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('revealed');});const n=document.getElementById('s8next');if(n)n.classList.remove('revealed');const h=document.getElementById('s8hint');if(h)h.style.opacity='1';}
+function revealS8(){if(s8step<S8_IDS.length){document.getElementById(S8_IDS[s8step]).classList.add('revealed');s8step++;if(s8step===1)document.getElementById('s8hint').style.opacity='0';return true;}return false;}
+/* Navigation */
+function goSlide(n){
+  const t=Math.max(0,Math.min(n,N-1));
+  if(t===ci)return;
+  slides[ci].classList.remove('on');ci=t;slides[ci].classList.add('on');
+  if(ci===2){resetS3();}
+  if(ci===4){s4counted=false;resetS4click();setTimeout(startCountUp,300);}
+  if(ci===6){resetS6();revealS6();}
+  if(FLIP_SLIDES.includes(ci))resetFlip(ci);
+  if(ci===7)resetS8();
+  updateChrome();
+}
+function handleNext(){
+  if(FLIP_SLIDES.includes(ci)){const sc=document.getElementById(flipIds[ci]);if(!sc.classList.contains('flipped')){sc.classList.add('flipped');return;}}
+  if(ci===2){if(!revealS3())goSlide(ci+1);return;}
+  if(ci===4){if(revealS4click())return;}
+  if(ci===6){if(!revealS6())goSlide(ci+1);return;}
+  if(ci===7){if(!revealS8())goSlide(ci+1);return;}
+  goSlide(ci+1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();handleNext();}
+  if(e.key==='ArrowLeft'){e.preventDefault();goSlide(ci-1);}
+});
+document.getElementById('navPrev').addEventListener('click',e=>{e.stopPropagation();goSlide(ci-1);});
+document.getElementById('navNext').addEventListener('click',e=>{e.stopPropagation();handleNext();});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('.dot')||e.target.closest('.verso-close')||e.target.closest('.nav-btn'))return;const r=document.getElementById('deck').getBoundingClientRect();const x=e.clientX-r.left;if(x<r.width*0.30){goSlide(ci-1);}else{handleNext();}});
+/* Hover curseur S3 — pas de tilt, juste cursor big */
+document.querySelectorAll('.s3-mec').forEach(card=>{
+  card.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  card.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+/* CountUp S4 \u00b7 target EJI 2015 \u00b7 4 084 lynchages raciaux \u00c9tats du Sud 1877-1950 */
+let s4counted=false;
+function startCountUp(){
+  if(s4counted)return;
+  s4counted=true;
+  const el=document.getElementById('s4num');
+  const target=4084;
+  const duration=1200;
+  const start=performance.now();
+  el.style.opacity='1';
+  function step(now){
+    const p=Math.min((now-start)/duration,1);
+    const eased=p<1?1-Math.pow(1-p,3):1;
+    el.textContent=Math.round(eased*target).toLocaleString('fr-FR');
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent='4\u202f084';
+  }
+  requestAnimationFrame(step);
+  setTimeout(()=>{const u=document.getElementById('s4unit');if(u)u.style.opacity='1';},1150);
+  setTimeout(()=>{const r=document.getElementById('s4rule');if(r){r.style.transition='width .6s';r.style.width='60px';}},1300);
+  setTimeout(()=>{const h=document.getElementById('s4hint');if(h)h.classList.remove('hidden');},1500);
+}
+/* Tilt S6 */
+document.querySelectorAll('.s6-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    if(!card.classList.contains('revealed'))return;
+    const r=card.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/r.width;
+    const dy=(e.clientY-r.top-r.height/2)/r.height;
+    card.style.transform=`perspective(900px) rotateX(${-dy*7}deg) rotateY(${dx*7}deg) translateZ(5px)`;
+    card.style.transition='border-color .3s,box-shadow .3s';
+    card.style.borderColor='rgba(196,162,74,.45)';
+    card.style.boxShadow='0 10px 40px rgba(0,0,0,.35)';
+  });
+  card.addEventListener('mouseleave',()=>{
+    if(!card.classList.contains('revealed'))return;
+    card.style.transform='perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
+    card.style.transition='transform .5s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s';
+    card.style.borderColor='rgba(196,162,74,.2)';
+    card.style.boxShadow='none';
+  });
+  card.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  card.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+document.getElementById('sc7').addEventListener('mouseenter',()=>cur.classList.add('big'));
+document.getElementById('sc7').addEventListener('mouseleave',()=>cur.classList.remove('big'));
+/* Cursor big sur hero zone S3b convict leasing */
+document.querySelectorAll('.s3b-hero').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+/* Init */
+resetS3();
+updateChrome();
+</script>
+</body>
+</html>

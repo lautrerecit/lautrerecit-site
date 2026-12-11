@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interlude · Malcolm × King — Le dialogue inachevé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=League+Spartan:wght@300;400;500;700;900&family=JetBrains+Mono:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cr:#F2EDE4;--cr2:#EAE3D8;--cr3:#D4C9B8;--cr4:#FAF5EB;
+  --or:#9A7B2E;--or2:#C4A24A;--or3:#D4B05A;--or4:#B8924A;
+  --ink:#0E0C0A;--ink2:#1A1714;--ink3:#3D3730;--ink4:#5D544A;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'League Spartan',sans-serif;
+  --mono:'JetBrains Mono',monospace;--callout:'Source Serif 4',Georgia,serif;--quote:'DM Serif Display',Georgia,serif;
+}
+html,body{width:100%;height:100%;background:var(--cr);overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;color:var(--ink);}
+*{cursor:none!important;}
+#cur{position:fixed;z-index:9999;width:7px;height:7px;background:var(--or2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .18s,height .18s;mix-blend-mode:multiply;}
+#cur.big{width:38px;height:38px;background:rgba(154,123,46,.08);border:1.5px solid var(--or2);mix-blend-mode:normal;}
+/* Chrome bas · Variant B Minimal · barre or au bas + watermark mono + numéro page Playfair italique or */
+#prog{position:fixed;bottom:0;left:36px;height:2px;z-index:200;background:linear-gradient(90deg,var(--or2),var(--or3));transition:width .6s cubic-bezier(.22,1,.36,1);border-radius:1px;}
+#prog::after{content:"";position:fixed;bottom:0;left:36px;right:36px;height:1px;background:rgba(212,176,90,.16);z-index:199;}
+#wm{position:fixed;bottom:24px;left:36px;z-index:200;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(212,176,90,.5);}
+#wm strong{color:var(--or2);font-weight:700;}
+#wm #wm-brand{font:inherit;color:inherit;letter-spacing:inherit;}
+#wm #wm-sep{margin:0 6px;color:rgba(212,176,90,.28);font:inherit;letter-spacing:inherit;}
+#wm #wm-loc{font:inherit;color:var(--or2);font-weight:700;letter-spacing:inherit;}
+#counter{position:fixed;bottom:14px;right:36px;z-index:200;font-family:var(--serif);font-style:italic;font-weight:900;font-size:30px;color:var(--or2);line-height:1;letter-spacing:-.02em;}
+#counter sup{font-family:var(--mono);font-size:10px;font-weight:700;color:rgba(212,176,90,.45);letter-spacing:.2em;font-style:normal;margin-left:6px;vertical-align:top;line-height:1.2;}
+#dots,.dot,.dot.on{display:none!important;}
+#deck{width:100vw;height:100vh;position:relative;}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .04s;overflow:hidden;}
+.slide.on{opacity:1;pointer-events:all;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleUp{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+@keyframes lineGrow{from{width:0}to{width:60px}}
+@keyframes vGrow{from{height:0}to{height:100%}}
+@keyframes arrPulse{0%,100%{transform:translateX(4px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+@keyframes inkBleed{0%{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+.kw-or{font-weight:700;font-style:italic;color:var(--or2);}
+
+/* NAV */
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:201;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(154,123,46,.4);display:flex;align-items:center;justify-content:center;cursor:pointer!important;transition:all .28s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.65;}
+.nav-btn:hover{opacity:1;background:rgba(154,123,46,.15);border-color:var(--or2);transform:translateY(-50%) scale(1.08);box-shadow:0 4px 24px -6px rgba(154,123,46,.4);}
+.nav-btn svg{width:20px;height:20px;stroke:var(--or);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s;}
+.nav-btn:hover svg{stroke:var(--or2);}
+.nav-prev{left:22px;}.nav-next{right:22px;}
+
+/* ════════════════════════════════════════════════════
+   S1 · COUVERTURE — Magazine spécial
+   Layout: titre en pleine page + 2 colonnes portrait au fond
+════════════════════════════════════════════════════ */
+#s1{background:var(--cr);}
+#s1::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;}
+.s1-stage{position:relative;width:100%;height:100%;display:grid;grid-template-columns:1fr 1.4fr 1fr;}
+.s1-photo-col{position:relative;overflow:hidden;background:var(--ink2);}
+.s1-photo-col img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+.s1-photo-l img{object-position:center 30%;}
+.s1-photo-r img{object-position:55% 28%;}
+.s1-photo-col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.05),rgba(14,12,10,.45));}
+.s1-photo-l{transform:translateX(-100%);animation:s1SlideL .9s .3s cubic-bezier(.4,0,.2,1) forwards;}
+.s1-photo-r{transform:translateX(100%);animation:s1SlideR .9s .3s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes s1SlideL{to{transform:translateX(0);}}
+@keyframes s1SlideR{to{transform:translateX(0);}}
+.s1-photo-cap{position:absolute;left:24px;top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.92);text-transform:uppercase;line-height:1.4;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.s1-mid{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 56px;background:var(--cr);}
+.s1-mid::before{content:"";position:absolute;left:0;top:8%;bottom:8%;width:1px;background:linear-gradient(180deg,transparent,var(--or2),transparent);opacity:.4;}
+.s1-mid::after{content:"";position:absolute;right:0;top:8%;bottom:8%;width:1px;background:linear-gradient(180deg,transparent,var(--or2),transparent);opacity:.4;}
+.s1-issue{font-family:var(--mono);font-size:11px;letter-spacing:.4em;color:var(--or2);text-transform:uppercase;text-align:center;opacity:0;animation:fadeIn .6s .2s forwards;}
+.s1-issue::before,.s1-issue::after{content:'·';margin:0 16px;color:var(--or2);}
+.s1-h{font-family:var(--serif);font-weight:900;font-size:clamp(60px,8.5vw,118px);line-height:.92;color:var(--ink);margin-top:32px;letter-spacing:-.03em;text-align:center;opacity:0;animation:fadeUp 1s .55s forwards;}
+.s1-h em{display:block;font-style:italic;color:var(--or2);}
+.s1-rule-x{display:flex;align-items:center;gap:12px;margin:36px auto;justify-content:center;width:fit-content;opacity:0;animation:fadeIn .6s 1.1s forwards;}
+.s1-rule-x .lx{height:1px;background:var(--or2);width:80px;}
+.s1-rule-x .ax{font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--or2);}
+.s1-sub{font-family:var(--sans);font-weight:400;font-size:clamp(17px,1.7vw,21px);text-align:center;color:var(--ink3);max-width:460px;margin:0 auto;line-height:1.55;opacity:0;animation:fadeUp .7s 1.3s forwards;}
+.s1-sub strong{color:var(--or2);font-weight:700;font-style:normal;}
+.s1-foot{position:absolute;left:0;right:0;bottom:78px;display:flex;justify-content:center;gap:64px;opacity:0;animation:fadeIn .6s 1.6s forwards;}
+.s1-foot-item{text-align:center;}
+.s1-foot-item label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;}
+.s1-foot-item span{display:block;font-family:var(--sans);font-weight:400;font-size:16px;color:var(--ink);margin-top:5px;}
+
+/* ════════════════════════════════════════════════════
+   S2 · OUVERTURE — Manchette polémique
+   Layout: deux mots biffés en énorme + verdict
+════════════════════════════════════════════════════ */
+#s2{background:var(--cr);}
+#s2::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.05'/%3E%3C/svg%3E");pointer-events:none;}
+.s2-stage{max-width:1180px;padding:0 64px;text-align:center;position:relative;z-index:2;}
+.s2-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.s2-tag::before,.s2-tag::after{content:'—';margin:0 14px;color:var(--or2);opacity:.6;}
+.on .s2-tag{animation:fadeIn .5s .2s forwards;}
+.s2-pair{display:flex;align-items:baseline;justify-content:center;gap:48px;margin-top:36px;flex-wrap:wrap;}
+.s2-strike{font-family:var(--serif);font-weight:900;font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.025em;position:relative;color:rgba(14,12,10,.45);opacity:0;}
+.on .s2-strike.left{animation:inkBleed .9s .35s forwards;}
+.on .s2-strike.right{animation:inkBleed .9s .55s forwards;}
+.s2-strike::after{content:"";position:absolute;left:-6%;right:-6%;top:54%;height:5px;background:var(--or2);transform:scaleX(0);transform-origin:left;transition:none;}
+.on .s2-strike.left::after{animation:s2Strike .55s 1.1s forwards;}
+.on .s2-strike.right::after{animation:s2Strike .55s 1.4s forwards;}
+@keyframes s2Strike{to{transform:scaleX(1);}}
+.s2-strike em{font-style:italic;color:var(--or2);}
+.s2-vs{font-family:var(--callout);font-style:italic;font-weight:400;font-size:24px;color:var(--ink3);opacity:0;}
+.on .s2-vs{animation:fadeIn .5s .8s forwards;}
+.s2-verdict{margin-top:40px;font-family:var(--serif);font-weight:900;font-style:italic;font-size:clamp(38px,5vw,68px);color:var(--ink);line-height:1.05;letter-spacing:-.02em;opacity:0;}
+.on .s2-verdict{animation:fadeUp .85s 1.7s forwards;}
+.s2-verdict span{color:var(--or2);}
+.s2-after{margin-top:40px;font-size:18px;font-weight:300;color:var(--ink3);max-width:680px;margin-left:auto;margin-right:auto;line-height:1.7;opacity:0;}
+.on .s2-after{animation:fadeUp .65s 2.1s forwards;}
+.s2-after strong{color:var(--or2);font-weight:700;}
+
+/* ════════════════════════════════════════════════════
+   S3 · DOSSIER KING — Carnet d'enquête
+   Layout: portrait King + 3 fiches en éventail (style polaroid légèrement)
+════════════════════════════════════════════════════ */
+#s3{background:radial-gradient(ellipse at 50% 30%,#1A1410 0%,var(--ink) 70%);overflow:hidden;}
+#s3::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 100%,rgba(212,176,90,.06),transparent 60%);pointer-events:none;}
+.s3-stage{display:grid;grid-template-columns:.9fr 1.4fr;gap:56px;width:100%;max-width:1280px;padding:0 56px;align-items:center;}
+.s3-portrait{position:relative;opacity:0;}
+.on .s3-portrait{animation:fadeUp .8s .3s forwards;}
+.s3-portrait-frame{position:relative;background:#FFFAF0;padding:14px 14px 56px;box-shadow:0 24px 50px -16px rgba(14,12,10,.35),0 4px 14px -4px rgba(14,12,10,.18);transform:rotate(-2deg);transition:transform .55s;}
+.s3-portrait-frame:hover{transform:rotate(0) scale(1.02);}
+.s3-portrait-frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 28%;filter:grayscale(1) contrast(1.05);}
+.s3-portrait-frame::before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8C77A,var(--or) 70%);box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 -1px 1px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.4);z-index:3;}
+.s3-portrait-cap{position:absolute;left:14px;right:14px;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink3);text-align:center;line-height:1.3;}
+.s3-portrait-cap em{color:var(--or2);font-style:italic;font-weight:700;}
+.s3-stamp{position:absolute;top:24px;right:-12px;transform:rotate(8deg);padding:6px 14px;border:1.5px solid #B8453A;color:#B8453A;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.4);opacity:0;}
+.on .s3-stamp{animation:scaleUp .55s 1.5s cubic-bezier(.34,1.56,.64,1) forwards,s3StampBlink .8s 1.5s;}
+@keyframes s3StampBlink{0%,40%,80%{opacity:.65}20%,60%{opacity:1}100%{opacity:1}}
+.s3-content{}
+.s3-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s3-tag{animation:fadeIn .5s .25s forwards;}
+.s3-h{font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.05;margin-top:14px;letter-spacing:-.02em;opacity:0;}
+.on .s3-h{animation:fadeUp .85s .45s forwards;}
+.s3-h em{font-style:italic;color:var(--or2);}
+.s3-list{margin-top:28px;display:flex;flex-direction:column;gap:14px;perspective:1500px;}
+.s3-fact{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;padding:22px 26px;background:linear-gradient(160deg,#FFFAF0,var(--cr));border:1px solid rgba(154,123,46,.25);border-radius:5px;opacity:0;transform-style:preserve-3d;transform:translateY(20px) translateZ(0);transition:opacity .65s cubic-bezier(.34,1.56,.64,1),transform .65s cubic-bezier(.34,1.56,.64,1),box-shadow .5s,border-color .4s,background .5s;cursor:default;box-shadow:0 10px 24px -14px rgba(14,12,10,.2);position:relative;}
+.s3-fact.revealed{opacity:1;transform:translateY(0) translateZ(0);}
+.s3-fact::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);opacity:0;transition:opacity .4s;}
+.s3-fact:hover{transform:translateZ(40px) translateY(-3px);border-color:var(--or2);box-shadow:0 24px 50px -16px rgba(14,12,10,.4);background:linear-gradient(160deg,#FFFAF0,#F7F1E5);z-index:5;}
+.s3-fact:hover::before{opacity:1;}
+/* Card centrale FBI · position de star (v86l) */
+.s3-fact.r2{padding:28px 32px;background:linear-gradient(160deg,#FFFAF0,#F7F1E5);border-color:rgba(196,162,74,.55);box-shadow:0 18px 38px -16px rgba(14,12,10,.32),0 0 0 1px rgba(196,162,74,.22) inset;}
+.s3-fact.r2::before{opacity:.6;}
+.s3-fact.r2 .s3-fig{font-size:54px;color:var(--or2);text-shadow:0 0 22px rgba(212,176,90,.4);}
+.s3-fact.r2 .s3-statement{font-size:24px;}
+/* Reveal progressif au clic au lieu d'animation auto */
+.s3-fact.revealed{opacity:1!important;}
+.s3-hint{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(154,123,46,.55);text-transform:uppercase;display:flex;align-items:center;gap:10px;transition:opacity .35s;}
+.s3-hint.hidden{opacity:0;}
+.s3-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;}
+.s3-fig{font-family:var(--serif);font-style:italic;font-weight:900;font-size:48px;line-height:1;color:var(--or2);letter-spacing:-.02em;}
+.s3-fig small{font-family:var(--mono);font-size:14px;letter-spacing:.1em;color:var(--or2);font-weight:700;font-style:normal;margin-left:4px;}
+.s3-body-block label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;margin-bottom:6px;}
+.s3-body-block strong-h{display:block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;color:var(--ink);line-height:1.25;letter-spacing:-.01em;}
+.s3-statement{display:block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;color:var(--ink);line-height:1.25;margin-top:6px;letter-spacing:-.01em;}
+.s3-statement em,.s3-statement .or{color:var(--or2);font-style:italic;font-weight:900;}
+.s3-body-block p{font-size:17px;color:var(--ink3);line-height:1.65;margin-top:8px;}
+.s3-body-block p strong{color:var(--or2);font-weight:700;}
+.s3-foot{margin-top:24px;font-family:var(--sans);font-weight:300;font-size:17px;color:rgba(255,255,255,.86);opacity:0;}
+.on .s3-foot{animation:fadeIn .5s 1.3s forwards;}
+.s3-foot strong{color:var(--or2);font-weight:700;font-style:normal;}
+
+/* ════════════════════════════════════════════════════
+   S4 · DOSSIER MALCOLM — Polaroid stack en éventail
+   Layout: 3 polaroids différents Mecque/Telegramme/OAAU + texte côté gauche
+════════════════════════════════════════════════════ */
+#s4{background:var(--cr);overflow:hidden;}
+.s4-stage{display:grid;grid-template-columns:1fr 1.1fr;width:100%;max-width:1320px;padding:0 56px;align-items:center;gap:48px;}
+.s4-text{}
+.s4-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s4-tag{animation:fadeIn .5s .25s forwards;}
+.s4-h{font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.05;margin-top:14px;letter-spacing:-.02em;opacity:0;}
+.on .s4-h{animation:fadeUp .85s .45s forwards;}
+.s4-h em{font-style:italic;color:var(--or2);}
+.s4-rule{width:0;height:1.5px;background:linear-gradient(90deg,var(--or2),transparent);margin:28px 0;}
+.on .s4-rule{animation:lineGrow .6s 1.05s forwards;}
+.s4-text p{font-size:19px;font-weight:300;color:var(--ink3);line-height:1.7;opacity:0;max-width:520px;}
+.on .s4-text p{animation:fadeUp .65s 1.2s forwards;}
+.s4-text p strong{color:var(--or2);font-weight:700;}
+.s4-list{margin-top:28px;display:flex;flex-direction:column;gap:12px;opacity:0;}
+.on .s4-list{animation:fadeIn .5s 1.5s forwards;}
+.s4-list-item{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:baseline;font-size:17px;color:var(--ink);padding:10px 0;border-top:1px solid rgba(154,123,46,.18);}
+.s4-list-item:last-child{border-bottom:1px solid rgba(154,123,46,.18);}
+.s4-list-num{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.18em;color:var(--or2);text-transform:uppercase;}
+.s4-list-item strong{color:var(--or2);font-weight:700;}
+.s4-list-item em{color:var(--or2);font-style:italic;font-weight:400;}
+.s4-close{margin-top:22px;font-family:var(--sans);font-weight:400;font-size:17px;font-style:italic;color:var(--ink);line-height:1.5;max-width:520px;opacity:0;}
+.on .s4-close{animation:fadeUp .65s 1.8s forwards;}
+.s4-close em{color:var(--or2);font-style:italic;font-weight:700;}
+/* Polaroid stack */
+.s4-polas{position:relative;width:100%;aspect-ratio:1.05/1;}
+.s4-pola{position:absolute;background:#FFFAF0;padding:14px 14px 50px;box-shadow:0 24px 48px -12px rgba(14,12,10,.5),0 4px 14px -4px rgba(14,12,10,.25);transform-origin:center 30%;transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .5s,z-index 0s .3s;cursor:pointer!important;will-change:transform;}
+.s4-pola img{display:block;width:230px;height:280px;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(.97);}
+.s4-pola-cap{position:absolute;left:14px;right:14px;bottom:14px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink3);text-align:center;line-height:1.35;}
+.s4-pola-cap em{color:var(--or2);font-style:italic;font-weight:700;}
+.s4-pola-tag{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--or2);text-transform:uppercase;background:rgba(255,255,255,.85);padding:3px 6px;border:0.5px solid var(--or2);}
+.s4-pola.p1{left:0;top:0;transform:translate(0,0) rotate(-9deg);z-index:1;opacity:0;}
+.s4-pola.p2{left:50%;top:14%;transform:translate(-50%,0) rotate(2deg);z-index:3;opacity:0;}
+.s4-pola.p3{right:0;top:6%;transform:translate(0,0) rotate(8deg);z-index:2;opacity:0;}
+.on .s4-pola.p1{animation:s4PolaIn1 .85s .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+.on .s4-pola.p2{animation:s4PolaIn2 .85s .75s cubic-bezier(.34,1.56,.64,1) forwards;}
+.on .s4-pola.p3{animation:s4PolaIn3 .85s 1s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes s4PolaIn1{from{opacity:0;transform:translate(120px,40px) rotate(-22deg) scale(.7);}to{opacity:1;transform:translate(0,0) rotate(-9deg);}}
+@keyframes s4PolaIn2{from{opacity:0;transform:translate(-50%,40px) rotate(15deg) scale(.7);}to{opacity:1;transform:translate(-50%,0) rotate(2deg);}}
+@keyframes s4PolaIn3{from{opacity:0;transform:translate(-120px,30px) rotate(20deg) scale(.7);}to{opacity:1;transform:translate(0,0) rotate(8deg);}}
+.s4-pola:hover{transform:translate(0,-12px) rotate(0) scale(1.07)!important;z-index:10;box-shadow:0 36px 70px -14px rgba(14,12,10,.6);}
+.s4-pola.p2:hover{transform:translate(-50%,-12px) rotate(0) scale(1.07)!important;}
+
+/* ════════════════════════════════════════════════════
+   S5 · POURQUOI CE RÉCIT — Citation pleine page typographique
+═════════════════════════════════════════════════════ */
+#s5{background:var(--cr);}
+#s5::before{content:"";position:absolute;left:8%;top:14%;font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(280px,38vw,540px);color:rgba(154,123,46,.08);line-height:.7;letter-spacing:-.06em;pointer-events:none;content:"«";z-index:0;}
+.s5-stage{max-width:1100px;padding:0 96px;position:relative;z-index:2;}
+.s5-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:flex;align-items:center;gap:14px;}
+.s5-tag::before{content:"";width:48px;height:1px;background:var(--or2);}
+.on .s5-tag{animation:fadeIn .5s .2s forwards;}
+.s5-h{font-family:var(--serif);font-size:clamp(36px,5.4vw,72px);font-weight:400;font-style:italic;color:var(--ink);line-height:1.1;margin-top:32px;letter-spacing:-.015em;opacity:0;}
+.on .s5-h{animation:fadeUp .9s .45s forwards;}
+.s5-h em{font-style:italic;color:var(--or2);font-weight:700;}
+.s5-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+.s5-rule{width:0;height:1px;background:var(--or2);margin:36px 0;}
+.on .s5-rule{animation:lineGrow .6s 1.2s forwards;}
+.s5-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+.s5-block{opacity:0;padding:32px 30px;background:linear-gradient(180deg,#FFFAF0 0%,#F7F1E5 100%);border:1px solid rgba(154,123,46,.28);border-radius:5px;box-shadow:0 18px 40px -16px rgba(14,12,10,.22),inset 0 1px 0 rgba(255,255,255,.6);text-align:left;position:relative;transition:transform .5s,box-shadow .45s,border-color .35s,background .5s;overflow:hidden;}
+.s5-block:hover{transform:translateY(-4px);box-shadow:0 32px 70px -20px rgba(14,12,10,.4),0 0 0 1px var(--or2),0 0 40px rgba(212,176,90,.22);border-color:var(--or2);}
+.s5-block::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.on .s5-block.b1{animation:fadeUp .7s 1.4s forwards;}
+.on .s5-block.b2{animation:fadeUp .7s 1.65s forwards;}
+.s5-block-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:42px;line-height:1;color:var(--or2);letter-spacing:-.02em;}
+.s5-block-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;margin-top:8px;}
+.s5-block-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px;color:var(--ink);line-height:1.15;margin-top:6px;letter-spacing:-.015em;}
+.s5-block-h em{color:var(--or2);}
+.s5-block p{font-family:var(--sans);font-size:17px;font-weight:300;color:var(--ink3);line-height:1.65;margin-top:14px;}
+.s5-block p strong{color:var(--or2);font-weight:700;}
+
+/* ════════════════════════════════════════════════════
+   S6 · TROIS DIVERGENCES — 3 axes en perspective 3D
+═════════════════════════════════════════════════════ */
+#s6{background:var(--cr);overflow:hidden;perspective:1700px;perspective-origin:50% 50%;}
+#s6::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(196,162,74,.08),transparent 60%);pointer-events:none;}
+.s6-stage{width:100%;max-width:1320px;padding:0 56px;position:relative;z-index:2;}
+.s6-top{text-align:center;margin-bottom:36px;opacity:0;}
+.on .s6-top{animation:fadeUp .55s .15s forwards;}
+.s6-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);}
+.s6-h{font-family:var(--serif);font-size:clamp(30px,4vw,50px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.05;letter-spacing:-.015em;margin-top:12px;}
+.s6-h em{font-style:italic;color:var(--or2);}
+.s6-h strong{color:var(--or2);font-weight:900;}
+.s6-axes{display:flex;flex-direction:column;gap:18px;transform-style:preserve-3d;}
+.s6-axe{display:grid;grid-template-columns:1fr 88px 1fr;gap:14px;align-items:stretch;opacity:0;transform:translateZ(-60px) translateY(20px);transform-style:preserve-3d;transition:opacity .65s cubic-bezier(.34,1.56,.64,1),transform .65s cubic-bezier(.34,1.56,.64,1);}
+.s6-axe.revealed{opacity:1;transform:translateZ(0) translateY(0);}
+.s6-hint{margin-top:24px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(154,123,46,.55);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .35s;}
+.s6-hint.hidden{opacity:0;}
+.s6-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;}
+.s6-card{padding:24px 28px;border-radius:5px;position:relative;display:flex;flex-direction:column;justify-content:center;transform-style:preserve-3d;transform:translateZ(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .45s,border-color .35s;cursor:default;}
+.s6-card.malc{background:linear-gradient(160deg,#FAF5EB 0%,var(--cr) 100%);border:1px solid rgba(154,123,46,.3);text-align:right;box-shadow:-12px 14px 30px -16px rgba(14,12,10,.2);transform:rotateY(6deg) translateZ(-15px);}
+.s6-card.king{background:linear-gradient(160deg,#1A1714 0%,var(--ink) 100%);border:1px solid rgba(196,162,74,.4);box-shadow:12px 14px 30px -16px rgba(14,12,10,.5);transform:rotateY(-6deg) translateZ(-15px);}
+.s6-card.malc:hover{transform:rotateY(0) translateZ(40px) scale(1.02);box-shadow:0 24px 50px -16px rgba(14,12,10,.4);border-color:var(--or2);z-index:5;}
+.s6-card.king:hover{transform:rotateY(0) translateZ(40px) scale(1.02);box-shadow:0 24px 50px -16px rgba(14,12,10,.7);border-color:var(--or2);z-index:5;}
+.s6-card-name{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;}
+.s6-card.malc .s6-card-name{color:var(--or2);}
+.s6-card.king .s6-card-name{color:var(--or2);}
+.s6-card-figure{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(22px,2.4vw,30px);line-height:1.05;letter-spacing:-.015em;margin-top:6px;}
+.s6-card.malc .s6-card-figure{color:var(--ink);}
+.s6-card.king .s6-card-figure{color:#FFFFFF;}
+.s6-card-figure em{color:var(--or2);}
+.s6-card-rule{width:32px;height:1.5px;background:var(--or2);margin:14px 0;}
+.s6-card.malc .s6-card-rule{margin-left:auto;}
+.s6-card-text{font-size:17px;font-weight:300;line-height:1.6;}
+.s6-card.malc .s6-card-text{color:var(--ink3);}
+.s6-card.king .s6-card-text{color:rgba(255,255,255,.95);}
+.s6-card.malc .s6-card-text strong{color:var(--or2);font-weight:700;}
+.s6-card.king .s6-card-text strong{color:var(--or2);font-weight:700;}
+/* Centre · numéro d'axe + ligne or */
+.s6-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:3;}
+.s6-mid-circle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#FFFAF0,#FAF5EB);border:1.5px solid var(--or2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -6px rgba(154,123,46,.4);transform:translateZ(20px);}
+.s6-mid-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px;color:var(--or2);line-height:1;}
+.s6-mid-axis{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--or2);text-transform:uppercase;margin-top:8px;}
+.s6-mid-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 20%,var(--or3) 50%,var(--or2) 80%,transparent);transform:translateX(-50%);opacity:.5;z-index:0;}
+
+/* ════════════════════════════════════════════════════
+   S7 · LA CONVERGENCE — Schéma trajectoires + citations
+   Cream bg · 2 cards info · halo lumineux convergence (zéro rouge)
+═════════════════════════════════════════════════════ */
+#s7{background:var(--cr);overflow:hidden;}
+#s7::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(154,123,46,.1),transparent 65%);pointer-events:none;}
+.s7-stage{width:100%;max-width:1280px;padding:0 56px;position:relative;z-index:2;}
+.s7-top{text-align:center;margin-bottom:24px;opacity:0;}
+.on .s7-top{animation:fadeUp .55s .15s forwards;}
+.s7-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);}
+.s7-h{font-family:var(--serif);font-size:clamp(30px,3.8vw,48px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.05;margin-top:12px;letter-spacing:-.015em;}
+.s7-h em{font-style:italic;color:var(--or2);}
+.s7-sub{margin:14px auto 0;max-width:820px;font-size:17px;font-weight:300;color:var(--ink3);line-height:1.6;}
+.s7-sub strong{font-weight:700;color:var(--or2);}
+.s7-sub em{font-style:italic;color:var(--or2);font-weight:700;}
+/* Schéma SVG des trajectoires */
+.s7-diagram{position:relative;width:100%;height:300px;margin:0 auto 28px;max-width:1100px;opacity:0;}
+.on .s7-diagram{animation:fadeIn .8s .35s forwards;}
+.s7-svg{width:100%;height:100%;overflow:visible;}
+.s7-path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:1500;}
+.on .s7-path-malc{animation:s7DrawPath 1.8s .65s cubic-bezier(.4,0,.2,1) forwards;}
+.on .s7-path-king{animation:s7DrawPath 1.8s 1s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes s7DrawPath{to{stroke-dashoffset:0;}}
+.s7-svg-pt{opacity:0;}
+.on .s7-svg-pt.malc{animation:fadeIn .4s 2.4s forwards;}
+.on .s7-svg-pt.king{animation:fadeIn .4s 2.5s forwards;}
+.on .s7-svg-pt.conv{animation:s7PtPulse 1.2s 2.7s forwards;}
+@keyframes s7PtPulse{0%{opacity:0;}50%{opacity:1;}100%{opacity:1;}}
+.s7-svg-pt.conv-halo{transform-origin:540px 220px;}
+.on .s7-svg-pt.conv-halo{animation:s7HaloPulse 2.4s 2.7s ease-in-out infinite;}
+@keyframes s7HaloPulse{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:.95;transform:scale(1.12);}}
+.s7-svg-label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;fill:var(--ink3);text-transform:uppercase;}
+.s7-svg-label-fig{font-family:var(--serif);font-style:italic;font-weight:900;font-size:14px;}
+.s7-conv-label{font-family:var(--serif);font-style:italic;font-weight:900;font-size:18px;fill:var(--or2);}
+/* Citations sous le schéma */
+.s7-quotes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px;}
+.s7-q-card{padding:30px 34px;border-radius:5px;opacity:0;transition:transform .5s,box-shadow .45s,border-color .35s;}
+.s7-q-malc{background:linear-gradient(160deg,#FFFAF0,var(--cr));border:1px solid rgba(196,162,74,.45);box-shadow:0 14px 30px -16px rgba(14,12,10,.25);}
+.s7-q-king{background:linear-gradient(160deg,#FFFAF0,var(--cr2));border:1px solid rgba(154,123,46,.55);box-shadow:0 14px 30px -16px rgba(14,12,10,.2);}
+.s7-q-card:hover{transform:translateY(-3px);box-shadow:0 26px 50px -18px rgba(14,12,10,.4);}
+.on .s7-q-malc{animation:fadeUp .65s 2.7s forwards;}
+.on .s7-q-king{animation:fadeUp .65s 2.95s forwards;}
+.s7-q-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);}
+.s7-q-text{font-family:var(--sans);font-weight:400;font-size:18px;font-style:italic;line-height:1.5;margin-top:14px;color:var(--ink);}
+.s7-q-text strong{color:var(--or2);font-weight:700;font-style:normal;}
+.s7-foot{margin-top:24px;text-align:center;font-family:var(--sans);font-weight:400;font-size:18px;font-style:italic;color:var(--ink3);max-width:780px;margin-left:auto;margin-right:auto;line-height:1.5;opacity:0;letter-spacing:.005em;}
+.on .s7-foot{animation:fadeUp .65s 3.2s forwards;}
+.s7-foot strong{color:var(--or2);font-weight:700;font-style:italic;}
+/* S7 callout · v86k · doré unifié --or2 + reveal progressif au clic */
+.s7-callout{margin-top:22px;padding:18px 24px;border-left:2px solid var(--or2);background:rgba(154,123,46,.07);font-family:var(--sans);font-weight:400;font-size:17px;color:var(--ink);line-height:1.65;max-width:980px;margin-left:auto;margin-right:auto;opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),box-shadow .55s;pointer-events:none;}
+.s7-callout.revealed{opacity:1;transform:translateY(0);box-shadow:0 18px 38px -22px rgba(154,123,46,.45),0 0 0 1px rgba(196,162,74,.18) inset;pointer-events:auto;}
+.s7-callout strong{font-style:normal;color:var(--or2);font-weight:700;}
+.s7-callout em{font-style:italic;color:var(--or2);font-weight:700;}
+.s7-callout-label{display:block;font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);margin-bottom:8px;}
+.s7-hint{margin-top:18px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(154,123,46,.55);text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .35s;}
+.on .s7-hint{animation:fadeIn .55s 3.4s forwards;}
+.s7-hint.hidden{opacity:0!important;animation:none!important;}
+.s7-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;color:var(--or2);}
+
+/* S7b · CE QUE MALCOLM LAISSE (synthèse importée de C3M6 S6) */
+#s7b{background:var(--ink);overflow:hidden;}
+.ima-body{max-width:1280px;width:100%;padding:0 64px;position:relative;z-index:2;}
+.ima-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .ima-tag{animation:fadeIn .5s .15s forwards;}
+.ima-h{font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);font-weight:900;color:#FFFFFF;line-height:1.15;margin-top:18px;letter-spacing:-.01em;opacity:0;}
+.on .ima-h{animation:fadeUp .75s .3s forwards;}
+.ima-gold{font-style:italic;font-weight:900;color:var(--or2);}
+.ima-rule{width:48px;height:1.5px;background:var(--or2);margin:24px 0 28px;opacity:0;}
+.on .ima-rule{animation:fadeIn .55s .55s forwards;}
+.ima-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1600px;}
+.ima-card{padding:32px 30px 26px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(212,176,90,.22);border-radius:5px;display:flex;flex-direction:column;gap:12px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.56,.64,1),border-color .35s,box-shadow .4s,background .4s;cursor:pointer!important;opacity:0;transform:translateY(20px);}
+.ima-card.revealed{opacity:1;transform:translateY(0);}
+.ima-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or3),transparent);opacity:.6;}
+.ima-card:hover{border-color:var(--or2);background:linear-gradient(180deg,rgba(232,199,122,.08),rgba(255,255,255,.02));transform:translateY(-6px) translateZ(20px);box-shadow:0 32px 60px -22px rgba(0,0,0,.65),0 0 0 1px var(--or3) inset,0 0 40px rgba(232,199,122,.25);}
+.ima-emoji{font-size:28px;line-height:1;}
+.ima-card-tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;font-weight:700;}
+.ima-card-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:21px;color:#FFFFFF;line-height:1.1;letter-spacing:-.005em;}
+.ima-card-h em{color:var(--or2);}
+.ima-card-d{font-size:18px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.6;}
+.ima-card-d strong{color:var(--or2);font-weight:700;font-style:italic;}
+.ima-hint{margin-top:24px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:rgba(212,176,90,.55);text-transform:uppercase;font-weight:700;transition:opacity .4s;}
+.ima-hint.hidden{opacity:0;}
+.ima-arr{display:inline-block;margin-left:8px;animation:arrPulse 1.6s infinite;color:var(--or2);}
+
+#s8{background:var(--ink);overflow:hidden;}
+#s8::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(196,162,74,.08),transparent 60%);}
+.s8-stage{width:100%;max-width:1280px;padding:0 56px;text-align:center;position:relative;z-index:2;}
+.s8-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s8-tag{animation:fadeIn .5s .2s forwards;}
+.s8-h{font-family:var(--serif);font-size:clamp(30px,4vw,52px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.05;margin-top:18px;letter-spacing:-.015em;opacity:0;}
+.on .s8-h{animation:fadeUp .85s .35s forwards;}
+.s8-h em{font-style:italic;color:var(--or2);}
+.s8-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+.s8-plaques{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.s8-plaque{position:relative;padding:36px 32px;border:1px solid rgba(196,162,74,.4);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005));text-align:left;opacity:0;transform:translateY(20px);transition:transform .5s,box-shadow .5s,border-color .4s;}
+.s8-plaque:hover{border-color:var(--or2);box-shadow:0 20px 50px -16px rgba(196,162,74,.25);}
+.on .s8-malc-p{animation:fadeUp .7s .55s forwards;}
+.on .s8-king-p{animation:fadeUp .7s .8s forwards;}
+.s8-plaque::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.s8-plaque-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1.5px solid var(--or2);box-shadow:0 0 0 4px rgba(196,162,74,.1);margin-bottom:18px;}
+.s8-malc-p .s8-plaque-photo{object-position:center 25%;}
+.s8-king-p .s8-plaque-photo{object-position:center 30%;}
+.s8-plaque-name{font-family:var(--serif);font-style:italic;font-weight:900;font-size:32px;color:#FFFFFF;letter-spacing:-.015em;line-height:1;}
+.s8-plaque-name em{color:var(--or2);}
+.s8-plaque-date{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--or2);text-transform:uppercase;margin-top:10px;}
+.s8-plaque-rule{width:32px;height:1px;background:var(--or2);margin:16px 0;}
+.s8-plaque-text{font-size:16px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.65;}
+.s8-plaque-text strong{color:var(--or2);font-weight:700;}
+.s8-foot{margin-top:48px;font-family:var(--sans);font-weight:400;font-size:20px;font-style:italic;color:rgba(255,255,255,.92);max-width:760px;margin-left:auto;margin-right:auto;line-height:1.5;opacity:0;}
+.on .s8-foot{animation:fadeUp .65s 1.05s forwards;}
+.s8-foot strong{color:var(--or2);font-weight:900;font-style:normal;}
+
+/* ════════════════════════════════════════════════════
+   S8b · CITATIONS KING-MALCOLM — Focus mode 3D (v30)
+═════════════════════════════════════════════════════ */
+#s8b{background:linear-gradient(180deg,#FBF7EC 0%,var(--cr) 100%);overflow:hidden;perspective:1700px;perspective-origin:50% 45%;}
+#s8b::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:multiply;}
+.s8b-stage{width:100%;max-width:1280px;padding:0 64px;position:relative;z-index:2;}
+.s8b-top{text-align:center;margin-bottom:48px;opacity:0;}
+.on .s8b-top{animation:fadeUp .55s .15s forwards;}
+.s8b-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);}
+.s8b-tag::before,.s8b-tag::after{content:'·';margin:0 12px;color:var(--or2);}
+.s8b-h{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.05;margin-top:14px;letter-spacing:-.015em;}
+.s8b-h em{font-style:italic;color:var(--or2);font-weight:900;}
+/* Cards horizontales en perspective 3D */
+.s8b-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1);position:relative;}
+.s8b-q{position:relative;padding:32px 30px 30px;background:linear-gradient(180deg,#1F1A14 0%,#0B0907 100%);border:1px solid rgba(212,176,90,.28);border-radius:5px;box-shadow:0 32px 70px -20px rgba(0,0,0,.85),0 0 50px rgba(196,162,74,.12);transform-style:preserve-3d;opacity:0;cursor:pointer!important;transition:transform .65s cubic-bezier(.34,1.56,.64,1),opacity .55s,box-shadow .55s,border-color .4s,background .5s;will-change:transform;color:#FFFFFF;}
+.s8b-q::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.s8b-q[data-pos="left"]{transform:translateZ(0) rotateY(4deg) translateY(22px);pointer-events:none;}
+.s8b-q[data-pos="center"]{transform:translateZ(0) rotateY(0) translateY(22px);pointer-events:none;}
+.s8b-q[data-pos="right"]{transform:translateZ(0) rotateY(-4deg) translateY(22px);pointer-events:none;}
+.s8b-q.revealed{opacity:1!important;pointer-events:auto;}
+.s8b-q.revealed[data-pos="left"]{transform:translateZ(0) rotateY(4deg) translateY(0);}
+.s8b-q.revealed[data-pos="center"]{transform:translateZ(0) rotateY(0) translateY(0);}
+.s8b-q.revealed[data-pos="right"]{transform:translateZ(0) rotateY(-4deg) translateY(0);}
+.s8b-q:hover:not(.focused){transform:translateZ(20px) rotateY(0)!important;box-shadow:0 40px 80px -22px rgba(0,0,0,.9),0 0 60px rgba(196,162,74,.32);border-color:var(--or2);}
+/* Focus mode v2 — en place, plus discret, ordre chrono préservé (A=Selma left, B=Nightmare right) */
+/* Focus mode · card cliquée passe au premier plan grand */
+.s8b-cards.has-focus .s8b-q:not(.focused){opacity:.32;filter:blur(1.5px);transform:translateZ(-30px) scale(.94) rotateY(0)!important;pointer-events:none;}
+.s8b-cards.has-focus .s8b-q.focused{transform:translateZ(30px) rotateY(0) scale(1.04)!important;background:linear-gradient(180deg,#241F18,#0F0C08);box-shadow:0 48px 96px -22px rgba(0,0,0,.95),0 0 0 2px var(--or2),0 0 70px rgba(196,162,74,.4);border-color:var(--or2);z-index:20;}
+.s8b-cards.has-focus .s8b-q.focused .s8b-q-text{font-size:19px;line-height:1.55;}
+.s8b-cards.has-focus .s8b-q.focused .s8b-q-num{font-size:64px;color:var(--or2);}
+/* v86k · refonte header layout · num à gauche, meta à droite, fini les chevauchements */
+.s8b-q-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:6px;}
+.s8b-q-num{flex-shrink:0;font-family:var(--serif);font-style:italic;font-weight:900;font-size:52px;line-height:.85;color:var(--or2);letter-spacing:-.02em;text-shadow:0 0 24px rgba(196,162,74,.35);transition:font-size .6s,color .4s,text-shadow .4s;width:auto;}
+.s8b-q.focused .s8b-q-num{color:var(--or2);text-shadow:0 0 36px rgba(196,162,74,.55);}
+.s8b-q-meta{flex:1;min-width:0;padding-top:6px;}
+.s8b-q-source{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--or2);text-transform:uppercase;line-height:1.4;transition:font-size .6s;}
+.s8b-q-date{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6);margin-top:6px;text-transform:uppercase;line-height:1.4;transition:font-size .6s;}
+.s8b-q-date strong{color:var(--or2);font-weight:700;}
+.s8b-q-rule{width:42px;height:1.5px;background:var(--or2);margin:18px 0;}
+.s8b-q-text{font-family:var(--sans);font-weight:400;font-size:17px;font-style:italic;color:rgba(255,255,255,.92);line-height:1.55;transition:font-size .6s,line-height .4s;}
+.s8b-q-text strong{color:var(--or2);font-weight:700;font-style:normal;}
+.s8b-q-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border:1px solid rgba(154,123,46,.4);background:rgba(11,9,7,.6);border-radius:50%;cursor:pointer!important;color:var(--or2);font-size:16px;line-height:1;display:none;align-items:center;justify-content:center;transition:all .25s;z-index:5;}
+.s8b-q.focused .s8b-q-close{display:flex;}
+.s8b-q-close:hover{border-color:var(--or2);background:rgba(196,162,74,.12);transform:scale(1.08);}
+.s8b-hint{margin-top:32px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .35s;}
+.on .s8b-hint{animation:fadeIn .5s 1.2s forwards;}
+.s8b-hint.hidden{opacity:0!important;}
+.s8b-hint .arr{color:var(--or2);}
+.s8b-cards.has-focus ~ .s8b-hint{opacity:0!important;}
+.s8b-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;}
+
+/* ════════════════════════════════════════════════════
+   S9 · CE QUE ÇA OUVRE → C5 — Passerelle visuelle
+═════════════════════════════════════════════════════ */
+#s9{background:var(--cr);}
+.s9-stage{max-width:1100px;padding:0 80px;text-align:center;position:relative;}
+.s9-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.s9-tag::before,.s9-tag::after{content:'·';margin:0 12px;color:var(--or2);}
+.on .s9-tag{animation:fadeIn .5s .15s forwards;}
+.s9-h{font-family:var(--serif);font-size:clamp(34px,4.6vw,60px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.05;margin-top:24px;letter-spacing:-.015em;opacity:0;}
+.on .s9-h{animation:fadeUp .85s .35s forwards;}
+.s9-h em{font-style:italic;color:var(--or2);}
+.s9-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+.s9-rule{width:0;height:1px;background:var(--or2);margin:36px auto;}
+.on .s9-rule{animation:lineGrow .6s 1s forwards;}
+.s9-text{font-size:18px;font-weight:300;color:var(--ink3);line-height:1.75;max-width:680px;margin:0 auto;opacity:0;}
+.on .s9-text{animation:fadeUp .65s 1.15s forwards;}
+.s9-text strong{color:var(--or2);font-weight:700;}
+.s9-pass{margin-top:48px;display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 32px;background:linear-gradient(180deg,#FFFAF0,#FAF5EB);border:1px solid var(--or2);border-radius:5px;box-shadow:0 16px 40px -16px rgba(154,123,46,.4);width:fit-content;margin-left:auto;margin-right:auto;opacity:0;cursor:pointer!important;transition:transform .4s,box-shadow .4s;}
+.s9-pass:hover{transform:translateY(-3px);box-shadow:0 24px 50px -14px rgba(154,123,46,.55);}
+.on .s9-pass{animation:fadeUp .7s 1.5s forwards;}
+.s9-pass-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:38px;color:var(--or2);line-height:1;}
+.s9-pass-divider{width:1px;height:40px;background:var(--or2);}
+.s9-pass-meta{text-align:left;}
+.s9-pass-tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;}
+.s9-pass-title{font-family:var(--serif);font-style:italic;font-weight:700;font-size:18px;color:var(--ink);margin-top:4px;line-height:1.15;}
+.s9-pass-arr{font-family:var(--serif);font-style:italic;font-weight:900;font-size:30px;color:var(--or2);animation:arrPulse 1.6s ease-in-out infinite;}
+
+/* ════════════════════════════════════════════════════
+   S10 · POUR RETENIR — Synthèse harmonisée
+═════════════════════════════════════════════════════ */
+#s10{background:var(--ink);}
+.s10-stage{max-width:1280px;padding:0 64px;width:100%;}
+.s10-top{text-align:center;margin-bottom:40px;opacity:0;}
+.on .s10-top{animation:fadeUp .55s .15s forwards;}
+.s10-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);}
+.s10-h{font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);font-weight:900;font-style:italic;color:#FFFFFF;margin-top:14px;line-height:1.1;letter-spacing:-.015em;}
+.s10-h em{font-style:italic;color:var(--or2);}
+.s10-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
+.s10-card{background:rgba(255,255,255,.025);border:1px solid rgba(212,176,90,.18);border-radius:5px;padding:34px 30px 28px;position:relative;opacity:0;transform:translateY(20px);transition:border-color .45s,background .55s,box-shadow .55s,transform .45s;cursor:pointer!important;}
+/* Entrée orchestrée via animation `.on` — title first, cards staggered, pass last */
+@keyframes s11CardIn{from{opacity:0;transform:translateY(20px)}to{opacity:.55;transform:translateY(0)}}
+/* Auto-animation supprimée v86h · cards strictement cachées jusqu'au reveal au clic */
+.s10-card.revealed{opacity:1!important;transform:translateY(-4px)!important;background:linear-gradient(180deg,rgba(196,162,74,.1),rgba(255,255,255,.025))!important;border-color:var(--or2)!important;box-shadow:0 22px 44px -18px rgba(196,162,74,.35),0 0 0 1px rgba(196,162,74,.2) inset;animation:none!important;transition:opacity .45s,transform .45s,border-color .35s,background .45s,box-shadow .45s!important;}
+.s10-card.revealed::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.s10-emoji{font-size:38px;line-height:1;margin-bottom:14px;}
+.s10-card-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;}
+.s10-card-h{font-family:var(--serif);font-style:italic;font-weight:700;font-size:23px;line-height:1.2;color:#FFFFFF;margin-top:6px;}
+.s10-card-h em{color:var(--or2);}
+.s10-card-text{font-size:17px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.7;margin-top:14px;}
+.s10-card-text strong{color:var(--or2);font-weight:700;}
+.s10-hint{margin-top:32px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(212,176,90,.5);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .4s;}
+.s10-hint .arr{animation:arrPulse 1.8s ease-in-out infinite;}
+.s10-hint.hidden{opacity:0;}
+
+/* ════ TEL · LE TÉLÉGRAMME — Pièce d'archive (rapatriée de C3 M6) ════ */
+#tel{background:var(--ink);overflow:hidden;align-items:stretch !important;justify-content:stretch !important;}
+.tel-mag-stage{position:absolute;inset:0;width:100%;height:100%;display:grid;grid-template-columns:55% 45%;background:var(--ink);overflow:hidden;}
+.tel-mag-photo{position:relative;background:var(--ink2);overflow:hidden;}
+.tel-mag-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:grayscale(1) contrast(1.04);}
+.tel-mag-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(14,12,10,.55));pointer-events:none;}
+.tel-mag-photo-eyebrow{position:absolute;left:48px;top:48px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;z-index:3;}
+.tel-mag-photo-eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:var(--or2);margin-right:12px;vertical-align:middle;opacity:.7;}
+.tel-mag-photo-cap{position:absolute;left:48px;bottom:48px;font-family:var(--mono);font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.78);text-transform:uppercase;line-height:1.5;font-weight:700;z-index:3;}
+.tel-mag-photo-cap strong{color:var(--or2);font-weight:700;display:block;font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:-.005em;text-transform:none;margin-bottom:6px;}
+.tel-mag-text{padding:64px 64px;display:flex;flex-direction:column;justify-content:center;background:var(--cr);position:relative;overflow-y:auto;}
+.tel-mag-text::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 30%,var(--or2) 70%,transparent);opacity:.45;}
+.tel-mag-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);}
+.tel-mag-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(36px,4.2vw,56px);color:var(--ink);line-height:1;margin-top:10px;letter-spacing:-.02em;}
+.tel-mag-h em{color:var(--or2);}
+.tel-mag-sub{font-family:var(--sans);font-weight:400;font-size:15px;color:var(--ink3);margin-top:14px;line-height:1.55;letter-spacing:.01em;}
+.tel-mag-sub strong{color:var(--or2);font-weight:700;font-style:normal;}
+.tel-mag-ctx{font-family:var(--sans);font-size:17px;font-weight:300;color:var(--ink3);line-height:1.65;margin-top:18px;max-width:520px;}
+.tel-mag-ctx strong{color:var(--or2);font-weight:700;font-style:italic;}
+.tel-mag-rule{width:42px;height:1.5px;background:var(--or2);margin:22px 0 16px;}
+.tel-mag-mark{font-family:var(--serif);font-style:italic;font-weight:900;font-size:88px;line-height:.4;color:var(--or2);margin:8px 0 4px -6px;opacity:.85;}
+.tel-mag-quote{font-family:var(--quote);font-style:italic;font-weight:400;font-size:clamp(22px,2.3vw,28px);color:var(--ink);line-height:1.3;letter-spacing:-.005em;max-width:540px;}
+.tel-mag-quote strong{font-style:italic;color:var(--or2);font-weight:700;}
+.tel-mag-attr{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or2);margin-top:20px;}
+.tel-mag-attr-sub{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.14em;margin-top:6px;line-height:1.55;text-transform:uppercase;font-weight:700;}
+
+
+/* ── S6 DIVERGENCES (rapatriée C3_M6) ── */
+#s6dv{background:var(--cr);overflow:hidden;perspective:1700px;perspective-origin:50% 50%;}
+#s6dv::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(196,162,74,.08),transparent 60%);pointer-events:none;}
+.dvg-stage{width:100%;max-width:1320px;padding:0 56px;position:relative;z-index:2;}
+.dvg-top{text-align:center;margin-bottom:36px;opacity:0;}
+.on .dvg-top{animation:fadeUp .55s .15s forwards;}
+.dvg-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);}
+.dvg-h{font-family:var(--serif);font-size:clamp(30px,4vw,50px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.05;letter-spacing:-.015em;margin-top:12px;}
+.dvg-h em{font-style:italic;color:var(--or2);}
+.dvg-h strong{color:var(--or2);font-weight:900;}
+.dvg-axes{display:flex;flex-direction:column;gap:18px;transform-style:preserve-3d;}
+.dvg-axe{display:grid;grid-template-columns:1fr 88px 1fr;gap:14px;align-items:stretch;opacity:0;transform:translateZ(-60px) translateY(20px);transform-style:preserve-3d;transition:opacity .65s cubic-bezier(.34,1.56,.64,1),transform .65s cubic-bezier(.34,1.56,.64,1);}
+.dvg-axe.revealed{opacity:1;transform:translateZ(0) translateY(0);}
+.dvg-hint{margin-top:24px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(154,123,46,.55);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .35s;font-weight:700;}
+.dvg-hint.hidden{opacity:0;}
+.dvg-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;}
+.dvg-card{padding:24px 28px;border-radius:5px;position:relative;display:flex;flex-direction:column;justify-content:center;transform-style:preserve-3d;transform:translateZ(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .45s,border-color .35s;cursor:default;}
+.dvg-card.malc{background:linear-gradient(160deg,#FAF5EB 0%,var(--cr) 100%);border:1px solid rgba(154,123,46,.3);text-align:right;box-shadow:-12px 14px 30px -16px rgba(14,12,10,.2);transform:rotateY(3deg) translateZ(-8px);}
+.dvg-card.king{background:linear-gradient(160deg,#1A1714 0%,var(--ink) 100%);border:1px solid rgba(196,162,74,.4);box-shadow:12px 14px 30px -16px rgba(14,12,10,.5);transform:rotateY(-3deg) translateZ(-8px);}
+.dvg-card.malc:hover{transform:rotateY(0) translateZ(40px) scale(1.02);box-shadow:0 24px 50px -16px rgba(14,12,10,.4);border-color:var(--or2);z-index:5;}
+.dvg-card.king:hover{transform:rotateY(0) translateZ(40px) scale(1.02);box-shadow:0 24px 50px -16px rgba(14,12,10,.7);border-color:var(--or2);z-index:5;}
+.dvg-card-name{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;}
+.dvg-card.malc .dvg-card-name{color:var(--or2);}
+.dvg-card.king .dvg-card-name{color:var(--or2);}
+.dvg-card-figure{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(22px,2.4vw,30px);line-height:1.05;letter-spacing:-.015em;margin-top:6px;}
+.dvg-card.malc .dvg-card-figure{color:var(--ink);}
+.dvg-card.king .dvg-card-figure{color:#FFFFFF;}
+.dvg-card-figure em{color:var(--or2);}
+.dvg-card-rule{width:32px;height:1.5px;background:var(--or2);margin:14px 0;}
+.dvg-card.malc .dvg-card-rule{margin-left:auto;}
+.dvg-card-text{font-size:17px;font-weight:300;line-height:1.55;}
+.dvg-card.malc .dvg-card-text{color:var(--ink3);}
+.dvg-card.king .dvg-card-text{color:rgba(255,255,255,.95);}
+.dvg-card.malc .dvg-card-text strong{color:var(--or2);font-weight:700;}
+.dvg-card.king .dvg-card-text strong{color:var(--or2);font-weight:700;}
+.dvg-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:3;}
+.dvg-mid-circle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#FFFAF0,#FAF5EB);border:1.5px solid var(--or2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -6px rgba(154,123,46,.4);transform:translateZ(20px);}
+.dvg-mid-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px;color:var(--or2);line-height:1;}
+.dvg-mid-axis{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--or2);text-transform:uppercase;margin-top:8px;}
+.dvg-mid-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 20%,var(--or3) 50%,var(--or2) 80%,transparent);transform:translateX(-50%);opacity:.5;z-index:0;}
+
+
+/* ── S10 · IN MEMORIAM (classes .imm-* dédiées, zéro collision) ── */
+#smem{background:radial-gradient(ellipse at 50% 30%,#241F18 0%,var(--ink) 70%);overflow:hidden;padding:48px 36px;}
+/* WORKAROUND : transition opacity .04s sur .slide reste bloquée à frame 0 sur certains slides
+   (smem/s11) — fix : désactiver la transition + forcer opacity:1 directement */
+#smem,#smem.on{transition:none!important;}
+#smem.on{opacity:1!important;}
+#smem.on .imm-eyebrow,#smem.on .imm-h,#smem.on .imm-plaque,#smem.on .imm-foot{opacity:1!important;}
+#smem.on .imm-plaque{transform:translateY(0)!important;}
+#smem::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(232,199,122,.08),transparent 65%);pointer-events:none;z-index:1;}
+.imm-stage{position:relative;z-index:2;width:100%;max-width:1280px;padding:0 56px;text-align:center;}
+.imm-eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);display:inline-block;opacity:0;}
+.imm-eyebrow::before,.imm-eyebrow::after{content:"—";margin:0 14px;opacity:.45;}
+#smem.on .imm-eyebrow{animation:fadeIn .55s .25s forwards;}
+.imm-h{font-family:var(--serif);font-size:clamp(30px,3.8vw,48px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.15;margin-top:18px;letter-spacing:-.018em;max-width:920px;margin-left:auto;margin-right:auto;opacity:0;}
+.imm-h em{font-style:italic;color:var(--or2);}
+.imm-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+#smem.on .imm-h{animation:fadeUp .8s .55s forwards;}
+.imm-plaques{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;text-align:left;}
+.imm-plaque{position:relative;padding:36px 32px 32px;border:1px solid rgba(196,162,74,.4);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));border-radius:5px;opacity:0;transform:translateY(20px);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s,border-color .4s,background .4s;}
+.imm-plaque::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.imm-plaque:hover{border-color:var(--or2);transform:translateY(-6px);box-shadow:0 28px 60px -22px rgba(196,162,74,.3),0 0 40px rgba(232,199,122,.12);background:linear-gradient(180deg,rgba(232,199,122,.06),rgba(255,255,255,.015));}
+#smem.on .imm-malc{animation:fadeUp .7s 1.0s forwards;}
+#smem.on .imm-king{animation:fadeUp .7s 1.25s forwards;}
+.imm-photo{width:108px;height:108px;border-radius:50%;overflow:hidden;border:1.5px solid var(--or2);box-shadow:0 0 0 4px rgba(196,162,74,.12),0 14px 30px -10px rgba(0,0,0,.55);margin-bottom:20px;}
+.imm-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);display:block;}
+.imm-malc .imm-photo img{object-position:center 25%;}
+.imm-king .imm-photo img{object-position:center 30%;}
+.imm-name{font-family:var(--serif);font-style:italic;font-weight:900;font-size:34px;color:#FFFFFF;letter-spacing:-.015em;line-height:1;}
+.imm-name em{color:var(--or2);font-style:italic;}
+.imm-date{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--or2);text-transform:uppercase;margin-top:12px;font-weight:700;}
+.imm-rule{width:36px;height:1.5px;background:var(--or2);margin:18px 0;}
+.imm-text{font-size:17px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.65;}
+.imm-text strong{color:var(--or2);font-weight:700;}
+.imm-foot{margin-top:44px;font-family:var(--sans);font-weight:400;font-size:19px;font-style:italic;color:rgba(255,255,255,.92);max-width:820px;margin-left:auto;margin-right:auto;line-height:1.5;text-align:center;opacity:0;}
+.imm-foot strong{color:var(--or2);font-weight:900;font-style:normal;}
+#smem.on .imm-foot{animation:fadeUp .65s 1.7s forwards;}
+
+/* ── S11 · POUR RETENIR + PIVOT C5 (cards reveal + pass) ── */
+#s11{background:var(--ink);overflow:hidden;}
+#s11,#s11.on{transition:none!important;}
+#s11.on{opacity:1!important;}
+/* Force enfants visibles (workaround bug navigation) — la title reste visible, les cards révèlent au clic */
+#s11.on .s10-top{opacity:1!important;}
+#s11.on .s10-card{opacity:0!important;transform:translateY(20px)!important;animation:none!important;pointer-events:none;}
+#s11.on .s10-card.revealed{opacity:1!important;transform:translateY(-4px)!important;pointer-events:auto;}
+#s11.on .s9-pass{opacity:1!important;}
+#s11.on .s10-hint{opacity:1!important;}
+#s11.on .s10-hint.hidden{opacity:0!important;}
+#s11::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(196,162,74,.1),transparent 60%);pointer-events:none;}
+#s11 .s10-stage{position:relative;z-index:2;text-align:center;}
+/* Title FIRST — clearly visible before anything else (delay .35s, duration .7s → visible by 1.05s) */
+#s11 .s10-top{margin-bottom:36px;opacity:0;}
+#s11.on .s10-top{animation:fadeUp .7s .35s forwards;}
+#s11 .s10-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);}
+#s11 .s10-h{font-family:var(--serif);font-size:clamp(30px,3.8vw,48px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.1;margin-top:14px;letter-spacing:-.015em;max-width:960px;margin-left:auto;margin-right:auto;}
+#s11 .s10-h em{font-style:italic;color:var(--or2);}
+#s11 .s10-emoji{position:relative;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;margin-bottom:14px;font-size:38px;line-height:1;filter:drop-shadow(0 4px 12px rgba(212,176,90,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.3));}
+#s11 .s10-emoji::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(212,176,90,.28) 0%,rgba(154,123,46,.10) 40%,transparent 70%);pointer-events:none;z-index:-1;}
+#s11 .s9-pass{display:flex;align-items:center;gap:24px;padding:20px 28px;background:linear-gradient(135deg,rgba(196,162,74,.1),rgba(196,162,74,.03));border:1px solid rgba(196,162,74,.35);border-radius:6px;max-width:720px;margin:30px auto 0;cursor:pointer!important;transition:transform .4s,border-color .35s,box-shadow .4s,background .35s;opacity:0;}
+#s11.on .s9-pass{animation:fadeUp .65s 2.0s forwards;}
+#s11 .s9-pass:hover{transform:translateY(-3px);border-color:var(--or2);box-shadow:0 22px 44px -18px rgba(196,162,74,.4);background:linear-gradient(135deg,rgba(196,162,74,.16),rgba(196,162,74,.05));}
+#s11 .s9-pass-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:48px;color:var(--or2);line-height:1;}
+#s11 .s9-pass-divider{width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--or2),transparent);}
+#s11 .s9-pass-meta{flex:1;text-align:left;}
+#s11 .s9-pass-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;}
+#s11 .s9-pass-title{font-family:var(--serif);font-style:italic;font-weight:700;font-size:20px;color:#FFFFFF;margin-top:4px;line-height:1.2;}
+#s11 .s9-pass-arr{font-size:24px;color:var(--or2);font-weight:300;}
+#s11 .s10-hint{margin-top:24px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:rgba(212,176,90,.55);text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .4s;opacity:0;}
+#s11.on .s10-hint{animation:fadeIn .45s 2.4s forwards;}
+#s11 .s10-hint.hidden{opacity:0!important;animation:none;}
+#s11 .s10-hint .arr{animation:arrPulse 1.6s infinite;}
+
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="prog" style="width:10%"></div>
+<div id="counter">01 · 11</div>
+<div id="wm"><span id="wm-brand">L'Autre Récit</span><span id="wm-sep">·</span><span id="wm-loc">Interlude · Malcolm × King</span></div>
+<div id="dots"></div>
+<button class="nav-btn nav-prev" id="navPrev" aria-label="Précédente"><svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg></button>
+<button class="nav-btn nav-next" id="navNext" aria-label="Suivante"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+<div id="deck">
+
+<!-- ════ S1 · COUVERTURE MAGAZINE ════ -->
+<div class="slide on" id="s1">
+  <div class="s1-stage">
+    <div class="s1-photo-col s1-photo-l">
+      <img src="assets/malcolm/malcolmx.jpg" alt="Malcolm X" onerror="this.src='assets/malcolm/Malcolm_2.jpg';this.onerror=function(){this.src='assets/malcolm/Malcolm.jpg';};">
+      <div class="s1-photo-cap">Malcolm X<br>1925 — 1965</div>
+    </div>
+    <div class="s1-mid">
+      <div class="s1-issue">Numéro spécial</div>
+      <h1 class="s1-h">Le dialogue<em>inachevé.</em></h1>
+      <div class="s1-rule-x"><div class="lx"></div><div class="ax">×</div><div class="lx"></div></div>
+      <p class="s1-sub">Ni <strong>ange</strong>, ni <strong>démon</strong>. Une lecture stratégique de leur convergence interrompue.</p>
+    </div>
+    <div class="s1-photo-col s1-photo-r">
+      <img src="assets/king/MLK3.jpg" alt="M.L. King" onerror="this.src='assets/king/mlk2.jpg';this.onerror=function(){this.src='assets/king/mlk.jpg';};">
+      <div class="s1-photo-cap">M.L. King<br>1929 — 1968</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S2 · MANCHETTE POLÉMIQUE ════ -->
+<div class="slide" id="s2">
+  <div class="s2-stage">
+    <div class="s2-tag">Le récit dominant</div>
+    <div class="s2-pair">
+      <div class="s2-strike left">Malcolm <em>le radical</em></div>
+      <div class="s2-vs">×</div>
+      <div class="s2-strike right">King <em>le modéré</em></div>
+    </div>
+    <h2 class="s2-verdict">C'est <span>faux</span>. Et faux <em>de manière intéressante.</em></h2>
+    <p class="s2-after">Cette opposition a été <strong>fabriquée après leurs morts</strong> pour rendre leurs pensées inoffensives. Ce module a une seule ambition : <strong>la défaire</strong>.</p>
+  </div>
+</div>
+
+<!-- ════ S3 · DOSSIER KING — Carnet d'enquête ════ -->
+<div class="slide" id="s3">
+  <div class="s3-stage">
+    <div class="s3-portrait">
+      <div class="s3-portrait-frame">
+        <img src="assets/king/kinginterlude.webp" alt="Martin Luther King" onerror="this.onerror=null;this.src='assets/king/mlk2.jpg';this.onerror=function(){this.onerror=null;this.src='assets/king/mlk.jpg';};">
+        <div class="s3-portrait-cap"><em>Martin Luther King</em><br>Surveillance FBI · 1964 — 1968</div>
+      </div>
+      <div class="s3-stamp">Confidential</div>
+    </div>
+    <div class="s3-content">
+      <div class="s3-tag">Pièce 01 · Ce qu'on cache sur King</div>
+      <h2 class="s3-h">Le King qu'on ne <em>vous montre pas</em>.</h2>
+      <div class="s3-list">
+        <div class="s3-fact r1">
+          <div class="s3-fig">33<small>%</small></div>
+          <div class="s3-body-block">
+            <label>Approbation · 1966</label>
+            <strong class="s3-statement">En 1966, seuls <em>33%</em> des Américains approuvent King.</strong>
+            <p>La majorité de l'Amérique blanche le considère comme un agitateur qui va trop loin, trop vite. Le King consensuel des manuels d'histoire n'a jamais existé de son vivant. Il a été <strong>construit après son assassinat</strong>.</p>
+          </div>
+        </div>
+        <div class="s3-fact r2">
+          <div class="s3-fig">FBI</div>
+          <div class="s3-body-block">
+            <label>Note Hoover · 1964</label>
+            <strong class="s3-statement">Hoover l'appelle «&nbsp;<em>le nègre le plus dangereux</em> d'Amérique&nbsp;».</strong>
+            <p>L'année même du Prix Nobel, le FBI lui envoie une lettre anonyme accompagnée d'enregistrements compromettants&nbsp;: <strong>un message implicite l'incitant au suicide</strong> avant que les pièces ne soient rendues publiques.</p>
+          </div>
+        </div>
+        <div class="s3-fact r3">
+          <div class="s3-fig">68</div>
+          <div class="s3-body-block">
+            <label>Memphis · avril 1968</label>
+            <strong class="s3-statement">Quand King est <em>assassiné</em>, il soutient des <em>éboueurs noirs en grève</em>.</strong>
+            <p>Memphis, <strong>3 avril 1968</strong>&nbsp;: King prononce <em>«&nbsp;I've Been to the Mountaintop&nbsp;»</em> pour 1&nbsp;300 sanitation workers en grève. Abattu le lendemain. Ce King-là <strong>relie race et classe</strong>, dénonce Vietnam et pauvreté. C'est lui que le FBI surveillait depuis dix ans.</p>
+          </div>
+        </div>
+      </div>
+      <p class="s3-foot">Ce King-là, le récit dominant <strong>l'a effacé</strong>.</p>
+      <div class="s3-hint" id="s3hint"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S4 · DOSSIER MALCOLM — Polaroids éventail · refonte v86g ════ -->
+<div class="slide" id="s4">
+  <div class="s4-stage">
+    <div class="s4-text">
+      <div class="s4-tag">Pièce 02 · Ce qu'on cache sur Malcolm</div>
+      <h2 class="s4-h">Le Malcolm qu'on <em>efface</em>.</h2>
+      <div class="s4-rule"></div>
+      <p>L'image dominante d'un Malcolm <strong>séparatiste, antiblanc, violent</strong> est vraie pour la période NOI publique. Elle efface <strong>dix ans d'évolution interne</strong>.</p>
+      <div class="s4-list">
+        <div class="s4-list-item"><span class="s4-list-num">1959-60</span><span><strong>Premiers voyages</strong> en Afrique avec la NOI</span></div>
+        <div class="s4-list-item"><span class="s4-list-num">1962</span><span><strong>Massacre de Los Angeles</strong> · Elijah lui interdit de riposter. L'organisation devient un <strong>obstacle</strong>.</span></div>
+        <div class="s4-list-item"><span class="s4-list-num">10 nov. 1963</span><span><strong>Message to the Grassroots</strong> · Detroit · «&nbsp;Vous ne pouvez pas avoir de capitalisme sans racisme.&nbsp;»</span></div>
+        <div class="s4-list-item"><span class="s4-list-num">1 déc. 1963</span><span><strong>Les poulets rentrent au poulailler</strong> · suspension 90 jours immédiate</span></div>
+        <div class="s4-list-item"><span class="s4-list-num">avril 1964</span><span><strong>La Mecque · OAAU</strong> · le pèlerinage qui transforme la doctrine</span></div>
+        <div class="s4-list-item"><span class="s4-list-num">21 fév. 1965</span><span><strong>Assassinat</strong> · Audubon Ballroom · 39 ans</span></div>
+      </div>
+      <p class="s4-close">Une <em>réflexion en mouvement</em> qui a été figée pour mieux être <em>désamorcée</em>.</p>
+    </div>
+    <div class="s4-polas">
+      <div class="s4-pola p1">
+        <span class="s4-pola-tag">01</span>
+        <img src="assets/scenes/malcolmmosquee.webp" alt="Malcolm à la mosquée · 1964" onerror="this.onerror=null;this.src='assets/malcolm/malcolm_mecque.jpg';this.onerror=function(){this.onerror=null;this.src='assets/malcolm/Malcolm_2.jpg';};" style="object-fit:cover;object-position:center 22%;">
+        <div class="s4-pola-cap"><em>La Mosquée</em> · 1964</div>
+      </div>
+      <div class="s4-pola p2">
+        <span class="s4-pola-tag">02</span>
+        <img src="assets/scenes/malcolmvoyage.jpg" alt="Malcolm en voyage · Afrique 1964" onerror="this.onerror=null;this.src='assets/malcolm/Malcolm.jpg';">
+        <div class="s4-pola-cap"><em>Voyages</em> · 1964</div>
+      </div>
+      <div class="s4-pola p3">
+        <span class="s4-pola-tag">03</span>
+        <img src="assets/malcolm/malcolm_mecque.jpg" alt="Malcolm à La Mecque · avril 1964" onerror="this.onerror=null;this.src='assets/malcolm/malcolm_mecque.jpg';">
+        <div class="s4-pola-cap"><em>La Mecque</em> · avril 1964</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SMEET · LA SEULE RENCONTRE — 26 mars 1964 (v86j · refonte cards crème + timeline premium) ════ -->
+<style id="smeet-styles">
+#smeet{background:#0B0907;overflow:hidden;padding:0!important;}
+#smeet.slide{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;}
+.smeet-stage{width:100%;height:100%;padding:0!important;display:grid;grid-template-columns:48% 52%;gap:0;align-items:stretch;position:relative;z-index:2;max-width:none!important;}
+.smeet-photo{position:relative;background:#0B0907;padding:0;box-shadow:none;opacity:0;height:100vh;width:100%;overflow:hidden;}
+.on .smeet-photo{animation:fadeIn 1s .15s forwards;}
+.smeet-photo::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent 8%,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent 92%);z-index:5;}
+.smeet-photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;filter:grayscale(1) contrast(1.06) brightness(.92);}
+.smeet-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,rgba(11,9,7,.55) 100%);pointer-events:none;z-index:4;}
+.smeet-photo-cap{position:absolute;left:32px;bottom:32px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:rgba(212,176,90,.85);text-transform:uppercase;line-height:1.6;z-index:6;}
+.smeet-photo-cap strong{display:block;color:#FFFFFF;font-weight:900;font-family:var(--serif);font-style:italic;font-size:24px;letter-spacing:-.01em;text-transform:none;margin-bottom:6px;}
+/* Côté droit · fond noir, texte blanc — l'identité narrative de la slide reste sombre */
+.smeet-text{position:relative;padding:56px 72px;display:flex;flex-direction:column;justify-content:center;height:100vh;overflow-y:auto;background:#0B0907;}
+.smeet-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.smeet-tag::before,.smeet-tag::after{content:"";width:28px;height:1px;background:var(--or2);opacity:.6;}
+.on .smeet-tag{animation:fadeIn .5s .15s forwards;}
+.smeet-h{font-family:var(--serif);font-size:clamp(40px,5.4vw,68px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.02;letter-spacing:-.02em;margin-top:14px;opacity:0;}
+.smeet-h em{font-style:italic;color:var(--or2);}
+.on .smeet-h{animation:fadeUp .8s .35s forwards;}
+.smeet-rule{width:0;height:1px;background:linear-gradient(90deg,var(--or2),transparent);margin:24px 0;}
+.on .smeet-rule{animation:lineGrow .6s .8s forwards;}
+.smeet-body{font-family:var(--sans);font-weight:300;font-size:17px;color:rgba(255,255,255,.92);line-height:1.65;opacity:0;}
+.on .smeet-body{animation:fadeUp .65s .9s forwards;}
+.smeet-body strong{color:var(--or2);font-weight:700;font-style:italic;}
+.smeet-body em{font-style:italic;color:var(--or2);}
+/* Cards citations · FOND CRÈME premium (refonte v86j · demande Rany) */
+.smeet-quotes{margin-top:24px;display:grid;grid-template-columns:1fr;gap:14px;opacity:0;}
+.on .smeet-quotes{animation:fadeUp .65s 1.1s forwards;}
+.smeet-q{position:relative;padding:20px 24px 20px 28px;background:linear-gradient(180deg,#FFFAF0 0%,#F7F1E5 100%);border:1px solid rgba(154,123,46,.32);border-left:3px solid var(--or2);border-radius:4px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6);font-family:var(--sans);font-weight:400;font-size:17px;font-style:italic;color:var(--ink);line-height:1.55;transition:transform .35s,box-shadow .4s,border-color .35s;}
+.smeet-q::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.smeet-q:hover{transform:translateX(2px);box-shadow:0 22px 44px -18px rgba(0,0,0,.55);border-left-color:var(--or2);}
+.smeet-q strong{color:var(--or2);font-weight:700;font-style:italic;}
+.smeet-q-name{display:block;font-family:var(--mono);font-style:normal;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or2);margin-bottom:8px;}
+/* Timeline 2j/11m/4ans · refonte premium 3 colonnes (v86j) */
+.smeet-time{margin-top:28px;padding-top:22px;border-top:1px solid rgba(212,176,90,.32);display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;opacity:0;}
+.on .smeet-time{animation:fadeUp .55s 1.35s forwards;}
+.smeet-tcol{position:relative;padding:0 18px;text-align:center;}
+.smeet-tcol + .smeet-tcol::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,transparent,rgba(212,176,90,.4) 30%,rgba(212,176,90,.4) 70%,transparent);}
+.smeet-tnum{font-family:var(--serif);font-style:italic;font-weight:900;font-size:42px;line-height:1;color:var(--or2);letter-spacing:-.02em;display:block;}
+.smeet-tunit{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;margin-top:8px;}
+.smeet-tloc{display:block;font-family:var(--sans);font-weight:700;font-size:12px;color:rgba(255,255,255,.92);text-transform:uppercase;letter-spacing:.12em;margin-top:10px;}
+.smeet-tevt{display:block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:16px;color:rgba(255,255,255,.78);line-height:1.3;margin-top:6px;}
+.smeet-tevt strong{color:var(--or2);font-weight:900;font-style:italic;}
+.smeet-time-end{grid-column:1/-1;margin-top:20px;padding-top:14px;border-top:1px dashed rgba(212,176,90,.22);font-family:var(--serif);font-style:italic;font-weight:700;color:rgba(255,255,255,.85);font-size:17px;text-align:center;letter-spacing:0;}
+</style>
+<div class="slide" id="smeet">
+  <div class="smeet-stage">
+    <div class="smeet-photo">
+      <img src="assets/king/king_malcolm.jpg" alt="Malcolm X et Martin Luther King · Capitole · 26 mars 1964" onerror="this.style.display='none'">
+      <div class="smeet-photo-cap"><strong>Malcolm × King</strong>Capitole · Washington<br>26 mars 1964</div>
+    </div>
+    <div class="smeet-text">
+      <div class="smeet-tag">Pièce d'archive · acte intermédiaire</div>
+      <h2 class="smeet-h">La <em>seule</em> rencontre.</h2>
+      <div class="smeet-rule"></div>
+      <p class="smeet-body"><strong>26 mars 1964 · Capitole.</strong> Malcolm est là pour <strong>contester</strong> le Civil Rights Act, qu'il juge trop peu et trop tard. King est là pour le <strong>soutenir</strong>&nbsp;: victoire nécessaire, même imparfaite. Ils se croisent dans un couloir. Se serrent la main. <strong>La seule fois qu'ils se rencontrent physiquement.</strong></p>
+      <div class="smeet-quotes">
+        <div class="smeet-q"><span class="smeet-q-name">King · à Malcolm</span>«&nbsp;J'<strong>espère</strong> que vous <strong>parlerez avec nous</strong> un jour.&nbsp;»</div>
+        <div class="smeet-q"><span class="smeet-q-name">Malcolm · à propos de King</span>«&nbsp;Il <strong>est sincère</strong>.&nbsp;»</div>
+      </div>
+      <div class="smeet-time">
+        <div class="smeet-tcol">
+          <span class="smeet-tnum">2</span>
+          <span class="smeet-tunit">jours après</span>
+          <span class="smeet-tloc">Cleveland</span>
+          <span class="smeet-tevt"><strong>Ballot or the Bullet</strong></span>
+        </div>
+        <div class="smeet-tcol">
+          <span class="smeet-tnum">11</span>
+          <span class="smeet-tunit">mois après</span>
+          <span class="smeet-tloc">Audubon Ballroom</span>
+          <span class="smeet-tevt">assassinat de <strong>Malcolm</strong></span>
+        </div>
+        <div class="smeet-tcol">
+          <span class="smeet-tnum">4</span>
+          <span class="smeet-tunit">ans après</span>
+          <span class="smeet-tloc">Memphis</span>
+          <span class="smeet-tevt">assassinat de <strong>King</strong></span>
+        </div>
+        <div class="smeet-time-end">Ils ne se reverront jamais.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S5 · POURQUOI CE RÉCIT — Citation pleine page ════ -->
+<div class="slide" id="s5">
+  <div class="s5-stage">
+    <div class="s5-tag">Acte 03 · pourquoi ce récit a été fabriqué</div>
+    <h2 class="s5-h">Le binôme <em>ange/démon</em> rend leurs stratégies <strong>incompréhensibles</strong>.</h2>
+    <div class="s5-rule"></div>
+    <div class="s5-grid">
+      <div class="s5-block b1">
+        <div class="s5-block-num">01</div>
+        <div class="s5-block-tag">Effet sur King</div>
+        <h3 class="s5-block-h">On efface le King <em>de 1967</em>.</h3>
+        <p>Celui qui dit que son gouvernement est <strong>le plus grand pourvoyeur de violence dans le monde</strong>.</p>
+      </div>
+      <div class="s5-block b2">
+        <div class="s5-block-num">02</div>
+        <div class="s5-block-tag">Effet sur Malcolm</div>
+        <h3 class="s5-block-h">On efface le Malcolm <em>de 1964</em>.</h3>
+        <p>Celui qui devient <strong>radical d'une autre manière</strong>&nbsp;: internationalisation de la question noire, ponts qu'il n'a pas eu le temps de finir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 supprimée · déplacée vers C3M6 S7 (3 axes divergences) -->
+
+
+<!-- ════ S6 · TROIS DIVERGENCES (rapatriée de C3_M6 S7dv) ════ -->
+<div class="slide" id="s6dv">
+  <div class="dvg-stage">
+    <div class="dvg-top">
+      <div class="dvg-tag">Acte 04 · trois axes</div>
+      <h2 class="dvg-h">Trois divergences <em>analytiques</em>, non morales. Chacune avec son <strong>plafond</strong>.</h2>
+    </div>
+    <div class="dvg-axes" id="dvgAxes">
+      <div class="dvg-axe r1">
+        <div class="dvg-card malc">
+          <div class="dvg-card-name">Malcolm X</div>
+          <div class="dvg-card-figure">Changer <em>d'arène</em>.</div>
+          <div class="dvg-card-rule"></div>
+          <p class="dvg-card-text">L'<strong>ONU</strong>, les États africains, l'opinion mondiale. Lever ailleurs.</p>
+        </div>
+        <div class="dvg-mid">
+          <div class="dvg-mid-line"></div>
+          <div class="dvg-mid-circle"><div class="dvg-mid-num">01</div></div>
+          <div class="dvg-mid-axis">arène</div>
+        </div>
+        <div class="dvg-card king">
+          <div class="dvg-card-name">M.L. King</div>
+          <div class="dvg-card-figure">Forcer <em>l'arbitrage</em>.</div>
+          <div class="dvg-card-rule"></div>
+          <p class="dvg-card-text">Crise médiatisée → <strong>arbitrage de Washington</strong>. Jouer dans l'arène nationale.</p>
+        </div>
+      </div>
+      <div class="dvg-axe r2">
+        <div class="dvg-card malc">
+          <div class="dvg-card-name">Malcolm X</div>
+          <div class="dvg-card-figure">Les <em>fondations</em>.</div>
+          <div class="dvg-card-rule"></div>
+          <p class="dvg-card-text">Ces droits sont <strong>structurellement impossibles</strong> sans toucher à l'économie.</p>
+        </div>
+        <div class="dvg-mid">
+          <div class="dvg-mid-line"></div>
+          <div class="dvg-mid-circle"><div class="dvg-mid-num">02</div></div>
+          <div class="dvg-mid-axis">cible</div>
+        </div>
+        <div class="dvg-card king">
+          <div class="dvg-card-name">M.L. King</div>
+          <div class="dvg-card-figure">Les <em>droits</em>.</div>
+          <div class="dvg-card-rule"></div>
+          <p class="dvg-card-text">Demander à l'État de <strong>tenir ses promesses constitutionnelles</strong>.</p>
+        </div>
+      </div>
+      <div class="dvg-axe r3">
+        <div class="dvg-card malc">
+          <div class="dvg-card-name">Malcolm X</div>
+          <div class="dvg-card-figure">Le peuple <em>par lui-même</em>.</div>
+          <div class="dvg-card-rule"></div>
+          <p class="dvg-card-text">Refus de la dépendance. Le sujet politique est le peuple noir, <strong>agissant seul</strong>.</p>
+        </div>
+        <div class="dvg-mid">
+          <div class="dvg-mid-line"></div>
+          <div class="dvg-mid-circle"><div class="dvg-mid-num">03</div></div>
+          <div class="dvg-mid-axis">sujet</div>
+        </div>
+        <div class="dvg-card king">
+          <div class="dvg-card-name">M.L. King</div>
+          <div class="dvg-card-figure">Coalition <em>interraciale</em>.</div>
+          <div class="dvg-card-rule"></div>
+          <p class="dvg-card-text">Coalition nécessaire, qui <strong>se brise quand les revendications deviennent matérielles</strong>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dvg-hint" id="dvgHint"></div>
+  </div>
+</div>
+
+<!-- ════ S8b · CE QUE CHACUN DIT DE L'AUTRE — preuves du dialogue (réordonnancé v86) ════ -->
+<div class="slide" id="s8b">
+  <div class="s8b-stage">
+    <div class="s8b-top">
+      <div class="s8b-tag">Ce que chacun dit de l'autre</div>
+      <h2 class="s8b-h">Un <em>dialogue interrompu</em>. D'où le titre de cet interlude.</h2>
+    </div>
+    <div class="s8b-cards" id="s8bCards">
+      <div class="s8b-q" data-pos="left">
+        <button class="s8b-q-close" aria-label="Fermer">×</button>
+        <div class="s8b-q-header">
+          <div class="s8b-q-num">A</div>
+          <div class="s8b-q-meta">
+            <span class="s8b-q-source">King · sur Malcolm à Selma</span>
+            <span class="s8b-q-date">février 1965 · <strong>quelques jours avant</strong> la mort</span>
+          </div>
+        </div>
+        <div class="s8b-q-rule"></div>
+        <p class="s8b-q-text">«&nbsp;Il a parlé longuement à ma femme <strong>Coretta</strong> de ses luttes personnelles, et a exprimé un intérêt à <strong>travailler plus étroitement avec le mouvement non violent</strong>.&nbsp;»</p>
+      </div>
+      <div class="s8b-q" data-pos="center">
+        <button class="s8b-q-close" aria-label="Fermer">×</button>
+        <div class="s8b-q-header">
+          <div class="s8b-q-num">B</div>
+          <div class="s8b-q-meta">
+            <span class="s8b-q-source">Malcolm · télégramme à King</span>
+            <span class="s8b-q-date">30 juin 1964 · Harlem → <strong>St. Augustine</strong>, Floride</span>
+          </div>
+        </div>
+        <div class="s8b-q-rule"></div>
+        <p class="s8b-q-text">«&nbsp;Comme vous le savez, si le gouvernement fédéral ne vient pas à votre aide, <strong>d'autres formes d'action sont justifiées</strong>. Je serais <strong>heureux de discuter de cela avec vous</strong>.&nbsp;»</p>
+      </div>
+      <div class="s8b-q" data-pos="right">
+        <button class="s8b-q-close" aria-label="Fermer">×</button>
+        <div class="s8b-q-header">
+          <div class="s8b-q-num">C</div>
+          <div class="s8b-q-meta">
+            <span class="s8b-q-source">King · « The Nightmare of Violence »</span>
+            <span class="s8b-q-date">24 février 1965 · <strong>4 jours après</strong> l'assassinat</span>
+          </div>
+        </div>
+        <div class="s8b-q-rule"></div>
+        <p class="s8b-q-text">«&nbsp;Une <strong>grande tragédie</strong>, survenue à un moment où Malcolm X se dirigeait vers une meilleure compréhension du mouvement non violent. Et qui a privé le monde d'<strong>un leader potentiellement grand</strong>.&nbsp;»</p>
+      </div>
+    </div>
+    <div class="s8b-hint" id="s8bHint"><span>Cliquer pour révéler chaque pièce</span><span class="arr">→</span></div>
+  </div>
+</div>
+
+<!-- ════ TEL · LE TÉLÉGRAMME — Pièce d'archive · zoom sur la carte B ════ -->
+<div class="slide" id="tel">
+  <div class="tel-mag-stage">
+    <div class="tel-mag-photo">
+      <img src="assets/king/malcolmkingcouleur.png" alt="Malcolm X × Martin Luther King" onerror="this.onerror=null;this.src='assets/king/king_malcolm.jpg';">
+      <div class="tel-mag-photo-eyebrow">Pièce d'archive · zoom</div>
+      <div class="tel-mag-photo-cap"><strong>Malcolm X × Martin Luther King</strong>Capitole · Washington · 26 mars 1964<br>Seule rencontre · convergence</div>
+    </div>
+    <div class="tel-mag-text">
+      <div class="tel-mag-tag">— Pièce d'archive</div>
+      <h2 class="tel-mag-h">Le <em>télégramme</em>.</h2>
+      <div class="tel-mag-sub"><strong>30 juin 1964</strong> · Harlem → St. Augustine, Floride</div>
+      <p class="tel-mag-ctx">King est emprisonné à St. Augustine pour avoir tenté d'intégrer un restaurant. Malcolm lui envoie ce télégramme depuis Harlem, au nom de son <strong>OAAU</strong> fraîchement fondée.</p>
+      <div class="tel-mag-rule"></div>
+      <div class="tel-mag-mark">«</div>
+      <p class="tel-mag-quote">Si le gouvernement fédéral n'envoie pas de troupes pour vous porter secours, dites-le nous, et <strong>nous dépêcherons immédiatement</strong> quelques-uns de <strong>nos frères</strong> là-bas pour <strong>organiser des unités d'autodéfense</strong>.</p>
+      <div class="tel-mag-attr">— Malcolm X · Chairman, OAAU</div>
+      <div class="tel-mag-attr-sub">Télégramme · 30 juin 1964 · Harlem</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S7 · LA CONVERGENCE — thèse appuyée sur les preuves (S8b + Tel) ════ -->
+<div class="slide" id="s7">
+  <div class="s7-stage">
+    <div class="s7-top">
+      <div class="s7-tag">Acte 05 · la convergence</div>
+      <h2 class="s7-h">Deux trajectoires opposées arrivent au <em>même diagnostic</em>.</h2>
+      <p class="s7-sub">Malcolm le formule en <strong>1963</strong>. Assassiné en <strong>1965</strong>. King y arrive <em>seul</em>, en <strong>1967</strong>.</p>
+    </div>
+    <div class="s7-diagram">
+      <svg class="s7-svg" viewBox="0 0 1100 340" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="s7arrow-malc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--or2)"/>
+          </marker>
+          <marker id="s7arrow-king" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--or)"/>
+          </marker>
+          <radialGradient id="s7convGrad">
+            <stop offset="0%" stop-color="var(--or3)" stop-opacity="1"/>
+            <stop offset="60%" stop-color="var(--or2)" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="var(--or2)" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Annotations dates de départ -->
+        <text x="20" y="32" class="s7-svg-label">1963 · DETROIT</text>
+        <text x="1080" y="32" class="s7-svg-label" text-anchor="end">1963 · BIRMINGHAM</text>
+        <!-- Trajectoire Malcolm — pointe vers le diagnostic -->
+        <path class="s7-path s7-path-malc" d="M 80 50 Q 240 70, 380 110 T 540 220" stroke="var(--or2)" marker-end="url(#s7arrow-malc)"/>
+        <text x="170" y="80" class="s7-svg-label-fig" fill="var(--or2)">Malcolm X</text>
+        <!-- Marqueur fin de trajectoire Malcolm : segment perpendiculaire neutre -->
+        <g class="s7-svg-end-malc">
+          <line x1="383" y1="111" x2="407" y2="135" stroke="var(--or)" stroke-width="2" stroke-linecap="round"/>
+          <text x="395" y="158" text-anchor="middle" class="s7-svg-label" fill="var(--ink3)" font-weight="700">21 fév. 1965 · Assassinat</text>
+        </g>
+        <!-- Trajectoire King — courbe pointillée qui rejette puis converge -->
+        <path class="s7-path s7-path-king" d="M 1020 50 Q 920 70, 850 105 Q 760 165, 700 200 Q 620 235, 540 220" stroke="var(--or)" stroke-dasharray="6,4" marker-end="url(#s7arrow-king)"/>
+        <text x="900" y="80" class="s7-svg-label-fig" fill="var(--or)" text-anchor="end">M.L. King</text>
+        <!-- Date arrivée King · Riverside 1967 (jonction trajectoire) -->
+        <g class="s7-svg-end-king">
+          <line x1="700" y1="232" x2="700" y2="246" stroke="var(--or)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="700" cy="232" r="3.5" fill="var(--or)"/>
+          <text x="700" y="262" class="s7-svg-label" fill="var(--ink3)" font-weight="700">4 avril <tspan font-weight="900" fill="var(--or2)">1967</tspan> · Riverside</text>
+          <text x="700" y="276" class="s7-svg-label" fill="var(--ink3)" font-size="9" font-weight="400" font-style="italic">King rejoint le diagnostic</text>
+        </g>
+        <!-- Points de départ -->
+        <circle class="s7-svg-pt malc" cx="80" cy="50" r="6" fill="var(--or2)"/>
+        <circle class="s7-svg-pt king" cx="1020" cy="50" r="6" fill="var(--or)"/>
+        <!-- Point de convergence — halo lumineux pulsé -->
+        <circle class="s7-svg-pt conv-halo" cx="540" cy="220" r="44" fill="url(#s7convGrad)"/>
+        <circle class="s7-svg-pt conv" cx="540" cy="220" r="32" fill="url(#s7convGrad)"/>
+        <circle class="s7-svg-pt conv" cx="540" cy="220" r="9" fill="var(--or3)" stroke="var(--or)" stroke-width="2"/>
+        <text x="540" y="180" class="s7-conv-label s7-svg-pt conv" text-anchor="middle">Le même diagnostic</text>
+      </svg>
+    </div>
+    <div class="s7-quotes">
+      <div class="s7-q-card s7-q-malc">
+        <div class="s7-q-tag">Malcolm X · Detroit · 10 nov. 1963</div>
+        <p class="s7-q-text">«&nbsp;<strong>Vous ne pouvez pas avoir de capitalisme sans racisme.</strong> Le système ici ne peut pas produire la liberté pour un Afro-Américain. C'est <strong>impossible pour ce système</strong>, point.&nbsp;»</p>
+      </div>
+      <div class="s7-q-card s7-q-king">
+        <div class="s7-q-tag">M.L. King · Riverside Church · 4 avril 1967</div>
+        <p class="s7-q-text">«&nbsp;Je ne pouvais plus jamais élever ma voix contre la violence des opprimés sans avoir parlé contre <strong>le plus grand pourvoyeur de violence dans le monde&nbsp;: mon propre gouvernement</strong>.&nbsp;»</p>
+      </div>
+    </div>
+    <div class="s7-hint" id="s7hint"><span>Cliquer pour révéler la clé</span><span class="arr">→</span></div>
+    <div class="s7-callout" id="s7callout">
+      <strong class="s7-callout-label">Pourquoi King y arrive</strong>
+      Cinq jours après le <strong>Voting Rights Act</strong>, les émeutes de <strong>Watts</strong> éclatent en 1965. C'est ce que King avait commencé à comprendre&nbsp;: les droits politiques ne suffisent pas quand persistent <strong>pauvreté, ségrégation et inégalités structurelles</strong>. Malcolm X l'affirmait déjà en 1963&nbsp;: le problème est <strong>systémique</strong> et déborde le <strong>législatif</strong>.
+    </div>
+    <p class="s7-foot">Quand deux trajectoires opposées convergent sur une conclusion, <strong>c'est qu'elle est robuste</strong>.</p>
+  </div>
+</div>
+
+
+<!-- ════ S10 · IN MEMORIAM — Plaques Malcolm/King (classes .imm-* dédiées) ════ -->
+<div class="slide" id="smem">
+  <div class="imm-stage">
+    <div class="imm-eyebrow">Acte final · ce que le calendrier dit</div>
+    <h2 class="imm-h">Éliminés <em>au moment</em> où leur diagnostic <strong>touche aux fondations</strong>.</h2>
+    <div class="imm-plaques">
+      <article class="imm-plaque imm-malc">
+        <div class="imm-photo"><img src="assets/malcolm/Malcolm.jpg" alt="Malcolm X" onerror="this.src='assets/malcolm/malcolmx.jpg';"></div>
+        <div class="imm-name">Malcolm <em>X</em></div>
+        <div class="imm-date">21 février 1965 · Audubon Ballroom · 39 ans</div>
+        <div class="imm-rule"></div>
+        <p class="imm-text">Au moment précis où il <strong>construit l'OAAU</strong> et reformule la question en <strong>droits humains internationaux</strong>.</p>
+      </article>
+      <article class="imm-plaque imm-king">
+        <div class="imm-photo"><img src="assets/king/mlk.jpg" alt="Martin Luther King" onerror="this.src='assets/king/mlk2.jpg';"></div>
+        <div class="imm-name">M.L. <em>King</em></div>
+        <div class="imm-date">4 avril 1968 · Memphis · Lorraine Motel · 39 ans</div>
+        <div class="imm-rule"></div>
+        <p class="imm-text">Exactement <strong>un an après Beyond Vietnam</strong>, au milieu d'une grève ouvrière. Race, pauvreté, impérialisme&nbsp;: <strong>un seul système</strong>.</p>
+      </article>
+    </div>
+    <p class="imm-foot">On les tue <strong>pour la même raison</strong>&nbsp;: la vérité qu'ils avaient atteinte tous les deux, par des chemins différents, sur ce que le système est <strong>réellement</strong>.</p>
+  </div>
+</div>
+
+<!-- ════ S11 · POUR RETENIR + PIVOT → C5 (S9+S10 fusionnés) ════ -->
+<div class="slide" id="s11">
+  <div class="s10-stage">
+    <div class="s10-top">
+      <div class="s10-tag">Pour retenir · pivot vers le Cours 5</div>
+      <div class="s10-h">Trois acquis <em>analytiques</em>, et ce qu'ils <em>ouvrent</em>.</div>
+    </div>
+    <div class="s10-grid">
+      <div class="s10-card" id="sc1">
+        <div class="s10-emoji">🪞</div>
+        <div class="s10-card-tag">Le récit fabriqué</div>
+        <h3 class="s10-card-h">Ni ange, <em>ni démon</em>.</h3>
+        <p class="s10-card-text">Une <strong>construction rétrospective</strong> qui rend la convergence invisible.</p>
+      </div>
+      <div class="s10-card" id="sc2">
+        <div class="s10-emoji">⚖️</div>
+        <div class="s10-card-tag">Trois divergences</div>
+        <h3 class="s10-card-h">L'arène, la cible, <em>le sujet</em>.</h3>
+        <p class="s10-card-text">Trois axes <strong>analytiques</strong>, jamais moraux, chacun avec son <strong>plafond</strong>.</p>
+      </div>
+      <div class="s10-card" id="sc3">
+        <div class="s10-emoji">🔥</div>
+        <div class="s10-card-tag">Le Black Power</div>
+        <h3 class="s10-card-h">Une <em>réponse</em>, non un dépassement.</h3>
+        <p class="s10-card-text">Réponse au fait que <strong>les deux hypothèses ont montré leurs plafonds</strong>. <strong>Exercer directement les fonctions</strong>, localement, par nous-mêmes.</p>
+      </div>
+    </div>
+    <div class="s9-pass" style="margin:30px auto 0;">
+      <div class="s9-pass-num">5</div>
+      <div class="s9-pass-divider"></div>
+      <div class="s9-pass-meta">
+        <div class="s9-pass-tag">Cours suivant</div>
+        <div class="s9-pass-title">Black Power · Après les droits, le pouvoir</div>
+      </div>
+      <div class="s9-pass-arr">→</div>
+    </div>
+    <div class="s10-hint" id="rh10"></div>
+  </div>
+</div>
+
+</div>
+<script>
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+const N=slides.length;let ci=0;
+const dotsEl=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.addEventListener('click',e=>{e.stopPropagation();goSlide(i);});dotsEl.appendChild(d);});
+dotsEl.querySelectorAll('.dot').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+
+function updateChrome(){document.getElementById('counter').innerHTML=String(ci+1).padStart(2,'0')+'<sup>/ '+String(N).padStart(2,'0')+'</sup>';document.getElementById('prog').style.width=((ci+1)/N*100)+'%';dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===ci));}
+
+const SC_IDS=['sc1','sc2','sc3'];
+let scStep=0;
+function resetS10(){scStep=0;SC_IDS.forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='none';el.classList.remove('revealed');void el.offsetWidth;el.style.transition='';}});const h=document.getElementById('rh10');if(h)h.classList.remove('hidden');}
+function revealS10(){if(scStep<SC_IDS.length){document.getElementById(SC_IDS[scStep]).classList.add('revealed');scStep++;if(scStep===SC_IDS.length){const h=document.getElementById('rh10');if(h)h.classList.add('hidden');}return true;}return false;}
+
+/* Reveal progressif S3 (3 fiches Roi) */
+let s3step=0;const S3_FACTS=document.querySelectorAll('#s3 .s3-fact');
+function resetS3(){s3step=0;S3_FACTS.forEach(f=>{f.style.transition='none';f.classList.remove('revealed');void f.offsetWidth;f.style.transition='';});const h=document.getElementById('s3hint');if(h)h.classList.remove('hidden');}
+function revealS3(){if(s3step<S3_FACTS.length){S3_FACTS[s3step].classList.add('revealed');s3step++;if(s3step===S3_FACTS.length){const h=document.getElementById('s3hint');if(h)h.classList.add('hidden');}return true;}return false;}
+
+/* Reveal progressif S6 (3 axes divergence) */
+let s6step=0;const S6_AXES=document.querySelectorAll('#s6dv .dvg-axe');
+function resetS6(){s6step=0;S6_AXES.forEach(a=>{a.style.transition='none';a.classList.remove('revealed');void a.offsetWidth;a.style.transition='';});const h=document.getElementById('dvgHint');if(h)h.classList.remove('hidden');}
+function revealS6(){if(s6step<S6_AXES.length){S6_AXES[s6step].classList.add('revealed');s6step++;if(s6step===S6_AXES.length){const h=document.getElementById('dvgHint');if(h)h.classList.add('hidden');}return true;}return false;}
+
+let s7bstep=0;const S7b=['imac1','imac2','imac3'];
+function resetS7b(){s7bstep=0;S7b.forEach(id=>{const e=document.getElementById(id);if(e){e.style.transition='none';e.classList.remove('revealed');void e.offsetWidth;e.style.transition='';}});const h=document.getElementById('imaHint');if(h)h.classList.remove('hidden');}
+function revealS7b(){if(s7bstep<S7b.length){const e=document.getElementById(S7b[s7bstep]);if(e)e.classList.add('revealed');s7bstep++;if(s7bstep===S7b.length){const h=document.getElementById('imaHint');if(h)h.classList.add('hidden');}return true;}return false;}
+
+/* S7 (convergence · idx 9) · callout "Pourquoi King y arrive" révélé au clic */
+function resetS7(){const c=document.getElementById('s7callout');if(c){c.style.transition='none';c.classList.remove('revealed');void c.offsetWidth;c.style.transition='';}const h=document.getElementById('s7hint');if(h)h.classList.remove('hidden');}
+function revealS7(){const c=document.getElementById('s7callout');if(c && !c.classList.contains('revealed')){c.classList.add('revealed');const h=document.getElementById('s7hint');if(h)h.classList.add('hidden');return true;}return false;}
+
+/* v86 · indices recalculés après ajout smeet (idx 4) + inversion S8b↔S7 */
+/* Ordre actuel : s1(0) s2(1) s3(2) s4(3) smeet(4) s5(5) s6dv(6) s8b(7) tel(8) s7(9) smem(10) s11(11) */
+/* S8b (idx 7) · 3 quote cards · reveal progressif au clic */
+let s8bStep=0;const S8B_CARDS=document.querySelectorAll('#s8b .s8b-q');
+function resetS8b(){s8bStep=0;S8B_CARDS.forEach(c=>{c.style.transition='none';c.classList.remove('revealed');void c.offsetWidth;c.style.transition='';});const h=document.getElementById('s8bHint');if(h)h.classList.remove('hidden');}
+function revealS8b(){if(s8bStep<S8B_CARDS.length){S8B_CARDS[s8bStep].classList.add('revealed');s8bStep++;if(s8bStep===S8B_CARDS.length){const h=document.getElementById('s8bHint');if(h)h.classList.add('hidden');}return true;}return false;}
+S8B_CARDS.forEach((c,i)=>{c.addEventListener('click',e=>{e.stopPropagation();if(!c.classList.contains('revealed')){c.classList.add('revealed');s8bStep=Math.max(s8bStep,i+1);if(s8bStep>=S8B_CARDS.length){const h=document.getElementById('s8bHint');if(h)h.classList.add('hidden');}}});});
+
+function goSlide(n){const t=Math.max(0,Math.min(n,N-1));if(t===ci)return;slides[ci].classList.remove('on');ci=t;slides[ci].classList.add('on');if(ci===2)resetS3();if(ci===6)resetS6();if(ci===7)resetS8b();if(ci===9)resetS7();if(ci===11)resetS10();updateChrome();}
+function handleNext(){if(ci===2){if(revealS3())return;}if(ci===6){if(revealS6())return;}if(ci===7){if(revealS8b())return;}if(ci===9){if(revealS7())return;}if(ci===11){if(revealS10())return;}goSlide(ci+1);}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();handleNext();}
+  if(e.key==='ArrowLeft'){e.preventDefault();goSlide(ci-1);}
+  if(e.key==='Home'){e.preventDefault();goSlide(0);}
+  if(e.key==='End'){e.preventDefault();goSlide(N-1);}
+  if(e.key==='f'||e.key==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}
+});
+document.getElementById('navPrev').addEventListener('click',e=>{e.stopPropagation();goSlide(ci-1);});
+document.getElementById('navNext').addEventListener('click',e=>{e.stopPropagation();handleNext();});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('.dot')||e.target.closest('.nav-btn')||e.target.closest('.s10-card')||e.target.closest('.s4-pola')||e.target.closest('.s9-pass'))return;handleNext();});
+
+document.querySelectorAll('.s10-card').forEach((card,i)=>{
+  const reveal=()=>{if(!card.classList.contains('revealed')){card.classList.add('revealed');scStep=Math.max(scStep,i+1);if(scStep===SC_IDS.length){const h=document.getElementById('rh10');if(h)h.classList.add('hidden');}}};
+  // RÈGLE D'OR — reveal au CLIC uniquement, jamais au hover (préf. Rany v55)
+  card.addEventListener('click',e=>{e.stopPropagation();reveal();});
+  card.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  card.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+document.querySelectorAll('.s4-pola').forEach(p=>{p.addEventListener('mouseenter',()=>cur.classList.add('big'));p.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+
+/* S8b · focus mode 3D pour les 2 citations King-Malcolm */
+(function(){
+  const cards = document.getElementById('s8bCards');
+  if(!cards) return;
+  const quotes = cards.querySelectorAll('.s8b-q');
+  function unfocus(){cards.classList.remove('has-focus');quotes.forEach(q=>q.classList.remove('focused'));}
+  quotes.forEach(q=>{
+    q.addEventListener('click',e=>{
+      if(e.target.closest('.s8b-q-close')){e.stopPropagation();unfocus();return;}
+      e.stopPropagation();
+      if(q.classList.contains('focused')){unfocus();return;}
+      quotes.forEach(x=>x.classList.remove('focused'));
+      q.classList.add('focused');
+      cards.classList.add('has-focus');
+    });
+    q.addEventListener('mouseenter',()=>cur.classList.add('big'));
+    q.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && cards.classList.contains('has-focus')){e.preventDefault();unfocus();}
+  });
+})();
+
+/* Init reveal states */
+resetS3();resetS6();
+updateChrome();
+</script>
+</body>
+</html>

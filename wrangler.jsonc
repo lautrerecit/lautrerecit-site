@@ -1,5 +1,5 @@
 // Configuration Cloudflare Workers du site lautrerecit.com.
-// Le site reste 100 % statique (dist/). Seul /algerie/* passe d'abord par
+// Le site reste 100 % statique (dist/). Seuls /algerie/* et /nationalisme-noir/* passent d'abord par
 // worker/index.js, qui vérifie l'accès avant de servir pages et vidéos.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -11,7 +11,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/algerie", "/algerie/*"]
+    "run_worker_first": ["/algerie", "/algerie/*", "/nationalisme-noir", "/nationalisme-noir/*"]
   },
   "r2_buckets": [
     { "binding": "VIDEOS", "bucket_name": "algerie-videos" }

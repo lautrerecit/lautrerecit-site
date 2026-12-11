@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C2 · M2 — La machine contre-société</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=League+Spartan:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* === TOKENS TYPO CANONIQUES === */
+:root{
+  --t-cover:clamp(48px,6.8vw,94px);
+  --t-question:clamp(38px,4.8vw,64px);
+  --t-section:clamp(30px,3.8vw,48px);
+  --t-mini:clamp(22px,2.8vw,34px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--cr:#F2EDE4;--cr2:#EAE3D8;--cr3:#D4C9B8;--or:#9A7B2E;--or2:#C4A24A;--or3:#D4B05A;--ink:#0E0C0A;--ink2:#1A1714;--ink3:#3D3730;--serif:'Playfair Display',Georgia,serif;--sans:'League Spartan',sans-serif;--mono:'JetBrains Mono',monospace;--quote:'DM Serif Display',Georgia,serif;--callout:'Source Serif 4',Georgia,serif;}
+html,body{width:100%;height:100%;background:var(--ink);overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;}
+*{cursor:none!important;}
+#cur{position:fixed;z-index:9999;width:8px;height:8px;background:var(--or2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .18s,height .18s;mix-blend-mode:difference;}
+#cur.big{width:38px;height:38px;background:rgba(196,162,74,.25);border:1.5px solid var(--or2);mix-blend-mode:normal;}
+/* Chrome bas · Variant B Minimal · barre or au bas + watermark mono + numéro page Playfair italique or */
+#prog{position:fixed;bottom:0;left:36px;height:2px;z-index:200;background:linear-gradient(90deg,var(--or2),var(--or3));transition:width .6s cubic-bezier(.22,1,.36,1);border-radius:1px;}
+#prog::after{content:"";position:fixed;bottom:0;left:36px;right:36px;height:1px;background:rgba(212,176,90,.16);z-index:199;}
+#wm{position:fixed;bottom:24px;left:36px;z-index:200;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(212,176,90,.5);}
+#wm strong{color:var(--or2);font-weight:700;}
+#wm #wm-brand{font:inherit;color:inherit;letter-spacing:inherit;}
+#wm #wm-sep{margin:0 6px;color:rgba(212,176,90,.28);font:inherit;letter-spacing:inherit;}
+#wm #wm-loc{font:inherit;color:var(--or2);font-weight:700;letter-spacing:inherit;}
+#counter{position:fixed;bottom:14px;right:36px;z-index:200;font-family:var(--serif);font-style:italic;font-weight:900;font-size:30px;color:var(--or2);line-height:1;letter-spacing:-.02em;}
+#counter sup{font-family:var(--mono);font-size:10px;font-weight:700;color:rgba(212,176,90,.45);letter-spacing:.2em;font-style:normal;margin-left:6px;vertical-align:top;line-height:1.2;}
+#dots,.dot,.dot.on{display:none!important;}
+#deck{width:100vw;height:100vh;position:relative;}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .04s;}
+.slide.on{opacity:1;pointer-events:all;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:60px}}
+@keyframes arrPulse{0%,100%{transform:translateX(4px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+.kw-or{font-weight:700;font-style:italic;color:var(--or2);}
+.kw-gold{font-weight:900;font-style:italic;color:var(--or2);}
+
+/* S1 COUVERTURE */
+#s1{background:var(--cr);overflow:hidden;}
+.s1-grain{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");}
+.s1-wm{position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:clamp(280px,30vw,440px);font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(154,123,46,.07);line-height:1;pointer-events:none;opacity:0;animation:fadeIn 1.2s .1s forwards;}
+.s1-rv{position:absolute;left:72px;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,transparent 8%,var(--or) 28%,var(--or2) 72%,transparent 92%);}
+.s1-badge{position:absolute;top:52px;left:112px;display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp .6s .3s forwards;}
+.s1-badge-num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--or2);letter-spacing:.12em;}
+.s1-badge-div{width:28px;height:1px;background:var(--or2);opacity:.4;}
+.s1-badge-txt{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3);}
+.s1-body{position:relative;z-index:2;padding:0 80px 0 112px;max-width:880px;width:100%;}
+.s1-eyebrow{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;animation:fadeUp .5s .55s forwards;}
+.s1-h{font-family:var(--serif);font-size:var(--t-cover);font-weight:900;line-height:.98;color:var(--ink);margin-top:16px;opacity:0;animation:fadeUp .85s .7s forwards;}
+.s1-h em{display:block;font-style:italic;font-weight:900;color:var(--or2);}
+.s1-rule{display:flex;align-items:center;gap:20px;margin:28px 0;opacity:0;animation:fadeIn .6s 1.05s forwards;}
+.s1-rule-line{flex:1;max-width:64px;height:1px;background:linear-gradient(90deg,var(--or),transparent);}
+.s1-rule-dot{width:4px;height:4px;border-radius:50%;background:var(--or2);}
+.s1-sub{font-size:17px;font-weight:300;color:var(--ink3);line-height:1.65;max-width:560px;opacity:0;animation:fadeUp .65s 1.15s forwards;}
+.s1-sub strong{font-weight:700;color:var(--or2);}
+.s1-meta{display:flex;gap:0;margin-top:38px;opacity:0;animation:fadeUp .6s 1.3s forwards;}
+.s1-m{padding-right:40px;border-right:1px solid rgba(154,123,46,.18);}
+.s1-m+.s1-m{padding-left:40px;padding-right:0;border-right:none;}
+.s1-m label{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;}
+.s1-m span{display:block;font-size:15px;font-weight:300;color:var(--ink3);margin-top:6px;}
+
+/* S2 QUESTION */
+#s2{background:var(--ink);}
+.s2-body{max-width:920px;width:100%;padding:0 88px;}
+.s2-tag{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s2-tag{animation:fadeIn .5s .15s forwards;}
+.s2-tag::before,.s2-tag::after{content:'—';margin:0 12px;opacity:.35;}
+.s2-q{font-family:var(--serif);font-size:var(--t-question);font-weight:900;color:#FFFFFF;line-height:1.16;margin-top:44px;opacity:0;}
+.on .s2-q{animation:fadeUp .9s .35s forwards;}
+.s2-q em{font-style:italic;color:var(--or2);}
+.s2-divider{display:flex;align-items:center;gap:16px;margin:36px 0;opacity:0;}
+.on .s2-divider{animation:fadeIn .7s .85s forwards;}
+.s2-divider-line{width:48px;height:1px;background:rgba(212,176,90,.35);}
+.s2-divider-text{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);}
+.s2-rep{font-size:20px;font-weight:300;color:#FFFFFF;line-height:1.78;max-width:760px;opacity:0;}
+.on .s2-rep{animation:fadeUp .65s 1.0s forwards;}
+.s2-rep strong{font-weight:700;font-style:italic;color:var(--or2);}
+
+/* S3 ANCRAGE — Lincoln 1961 (éditorial avec guillemets surdimensionnés) */
+/* ── S3 PATTERN H · Photo + citation magazine (Eric Lincoln) ── */
+#s3{background:var(--ink);overflow:hidden;align-items:stretch;justify-content:stretch;display:grid;grid-template-columns:55% 45%;}
+.s3-photo{position:relative;background:var(--ink2);overflow:hidden;}
+.s3-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.05);}
+.s3-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,rgba(14,12,10,.4));}
+.s3-photo-cap{position:absolute;left:24px;bottom:60px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.65);text-transform:uppercase;line-height:1.4;z-index:2;}
+.s3-photo-cap strong{display:block;color:#FFFFFF;font-weight:700;font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:0;text-transform:none;margin-bottom:3px;}
+.s3-grain{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");}
+.s3-text{padding:48px 64px;display:flex;flex-direction:column;justify-content:center;background:var(--cr);position:relative;}
+.s3-wm{position:absolute;left:40px;top:32px;font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(120px,16vw,220px);color:rgba(154,123,46,.08);line-height:.7;pointer-events:none;user-select:none;letter-spacing:-.04em;}
+.s3-body{width:100%;position:relative;z-index:2;}
+.s3-mark{font-family:var(--serif);font-style:italic;font-weight:900;font-size:78px;line-height:.5;color:var(--or2);margin:0 0 8px -4px;opacity:0;}
+.on .s3-mark{animation:fadeUp .7s .25s cubic-bezier(.34,1.56,.64,1) forwards;}
+.s3-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;display:flex;align-items:center;gap:14px;}
+.s3-tag::before{content:"";width:32px;height:1px;background:var(--or2);}
+.on .s3-tag{animation:fadeIn .4s .15s forwards;}
+.s3-quote{font-family:var(--quote);font-style:italic;font-size:clamp(28px,3.4vw,48px);font-weight:400;color:var(--ink);line-height:1.34;margin-top:32px;opacity:0;letter-spacing:-.005em;}
+.on .s3-quote{animation:fadeUp .9s .4s forwards;}
+.s3-quote em{font-style:italic;font-weight:900;color:var(--or2);}
+.s3-quote strong{font-weight:900;color:var(--or2);font-style:normal;}
+.s3-attr-block{margin-top:42px;display:flex;align-items:center;gap:24px;opacity:0;}
+.on .s3-attr-block{animation:fadeUp .6s 1s forwards;}
+.s3-attr-line{width:80px;height:1.5px;background:linear-gradient(90deg,var(--or2),transparent);}
+.s3-attr-author{font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;color:var(--ink);}
+.s3-attr-meta{font-size:12px;font-weight:300;color:var(--ink3);letter-spacing:.04em;margin-top:4px;}
+.s3-attr-meta strong{font-weight:700;color:var(--or2);}
+
+/* S4 IDÉE — Discipline comme technologie */
+#s4{background:var(--ink);}
+.s4-body{max-width:920px;width:100%;padding:0 88px;}
+.s4-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s4-tag{animation:fadeIn .4s .1s forwards;}
+.s4-h{font-family:var(--serif);font-size:clamp(36px,4.8vw,66px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.12;margin-top:18px;letter-spacing:-.015em;opacity:0;}
+.on .s4-h{animation:fadeUp .85s .28s forwards;}
+.s4-h em{font-style:italic;font-weight:900;color:var(--or2);}
+.s4-rule{width:0;height:1.5px;background:linear-gradient(90deg,var(--or2),transparent);margin:32px 0;}
+.on .s4-rule{animation:lineGrow .6s .8s forwards;}
+.s4-text{font-size:19px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.78;opacity:0;}
+.on .s4-text{animation:fadeUp .65s .92s forwards;}
+.s4-text strong{color:var(--or2);font-weight:700;}
+/* Pattern dédié .callout-cons : conséquence analytique légère (label mono + phrase serif italic courte) */
+.s4-callout{margin-top:26px;padding-top:18px;border-top:1px solid rgba(154,123,46,.32);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;background:none;border-left:none;border-right:none;border-bottom:none;}
+.s4-callout.revealed{opacity:1;transform:translateY(0);}
+.s4-callout::before{content:"Effet";flex-shrink:0;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);padding:6px 11px;border:1px solid rgba(212,176,90,.4);background:rgba(196,162,74,.06);}
+.s4-callout-text{flex:1;min-width:320px;font-family:var(--callout);font-style:italic;font-size:17px;color:rgba(255,255,255,.92);line-height:1.55;}
+.s4-callout-text strong{color:var(--or2);font-weight:700;font-style:normal;}
+.s4-hint{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(212,176,90,.55);text-transform:uppercase;display:flex;align-items:center;gap:10px;transition:opacity .35s;}
+.s4-hint.hidden{opacity:0;}
+.s4-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;}
+
+/* S5 INSTITUTIONS — bâtiment NOI iso 3D + chiffres */
+#s5{background:var(--cr);overflow:hidden;}
+.s5-noi-build-wrap{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center;margin-bottom:28px;opacity:0;max-height:60vh;}
+.on .s5-noi-build-wrap{animation:fadeUp .9s .35s forwards;}
+.s5-noi-build{position:relative;perspective:1500px;perspective-origin:50% 50%;max-height:55vh;}
+.s5-noi-build svg{width:100%;height:auto;max-height:55vh;display:block;filter:drop-shadow(0 28px 45px rgba(196,162,74,.32)) drop-shadow(0 10px 22px rgba(0,0,0,.5));}
+.s5-noi-floor{transition:opacity .5s,transform .5s,filter .5s;}
+.s5-noi-floor:hover{opacity:1;}
+.s5-noi-build.has-active .s5-noi-floor{opacity:.28;filter:saturate(.4);}
+.s5-noi-build.has-active .s5-noi-floor.spotlight{opacity:1;filter:drop-shadow(0 0 18px rgba(212,176,90,.7)) saturate(1.2);transform:translateZ(8px);}
+.s5-noi-floors-list span.active{background:rgba(196,162,74,.16);color:#FFFFFF;border-left-color:var(--or2);}
+.s5-noi-side{stroke:var(--or2);stroke-width:.8;}
+@keyframes s5BuildFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.s5-noi-build svg{animation:s5BuildFloat 7s ease-in-out infinite;}
+.s5-noi-meta{display:flex;flex-direction:column;gap:18px;}
+.s5-noi-meta-tag{font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);font-family:var(--mono);display:flex;align-items:center;gap:12px;}
+.s5-noi-meta-tag::after{content:"";flex:1;height:1px;background:rgba(212,176,90,.3);}
+.s5-noi-meta-h{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.18;letter-spacing:-.015em;}
+.s5-noi-meta-h em{font-style:italic;color:var(--or2);font-weight:900;}
+.s5-noi-meta-d{font-size:14.5px;font-weight:300;color:rgba(255,255,255,.78);line-height:1.65;}
+.s5-noi-meta-d strong{color:var(--or2);font-weight:700;}
+.s5-noi-floors-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-family:var(--mono);font-size:14px;color:rgba(255,255,255,.82);letter-spacing:.04em;}
+.s5-noi-floors-list span{display:flex;gap:14px;cursor:none!important;padding:6px 10px;border-radius:3px;transition:background .3s,color .3s;border-left:2px solid transparent;}
+.s5-noi-floors-list span:hover{background:rgba(196,162,74,.08);color:#FFFFFF;border-left-color:var(--or2);}
+.s5-noi-floors-list b{color:var(--or2);font-weight:700;width:32px;font-family:var(--serif);font-style:italic;font-size:18px;}
+.s5-inner{max-width:1280px;width:100%;padding:24px 64px;perspective:1600px;perspective-origin:50% 50%;display:flex;flex-direction:column;justify-content:center;max-height:100vh;overflow:hidden;}
+.s5-top{margin-bottom:36px;opacity:0;text-align:center;}
+.on .s5-top{animation:fadeUp .5s .1s forwards;}
+.s5-tag{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);font-family:var(--mono);}
+.s5-h{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);font-weight:900;font-style:italic;color:var(--ink);margin-top:12px;line-height:1.1;letter-spacing:-.015em;}
+.s5-h em{font-style:italic;font-weight:900;color:var(--or2);}
+/* Paper Fan 3D · cards en éventail (rotateZ -6° / 0° / +6°) + translateZ progressif */
+.s5-grid{display:flex;justify-content:center;align-items:flex-end;gap:32px;position:relative;perspective:1800px;perspective-origin:50% 60%;padding:20px 0 40px;}
+.s5-stat{width:300px;padding:54px 30px 28px;background:linear-gradient(180deg,#1A1714 0%,#0E0C0A 100%);border:1px solid rgba(196,162,74,.4);position:relative;min-height:360px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;opacity:0;color:#FFFFFF;border-radius:4px;cursor:none!important;transform-style:preserve-3d;transform:translateY(70px) rotateZ(0deg) translateZ(0);box-shadow:0 22px 50px -20px rgba(14,12,10,.45);transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .55s ease-out,border-color .4s,box-shadow .45s,filter .45s;}
+.s5-stat:nth-child(1){--rotZ:-6deg;--shiftZ:0px;}
+.s5-stat:nth-child(2){--rotZ:0deg;--shiftZ:30px;}
+.s5-stat:nth-child(3){--rotZ:6deg;--shiftZ:0px;}
+.s5-stat.revealed{opacity:1;transform:translateY(0) rotateZ(var(--rotZ)) translateZ(var(--shiftZ));border-color:var(--or2);box-shadow:0 36px 80px -30px rgba(14,12,10,.55),0 0 0 1px rgba(196,162,74,.18);}
+.s5-stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--or2),transparent);opacity:0;transition:opacity .35s;}
+.s5-stat.revealed::before{opacity:.85;}
+.s5-stat.revealed:hover{transform:translateY(-10px) rotateZ(0deg) translateZ(140px) scale(1.04);box-shadow:0 50px 110px -30px rgba(14,12,10,.7),0 0 0 2px var(--or2),0 0 50px rgba(196,162,74,.32);z-index:10;border-color:var(--or2);}
+.s5-grid:has(.s5-stat.revealed:hover) .s5-stat.revealed:not(:hover){transform:translateY(0) rotateZ(var(--rotZ)) translateZ(calc(var(--shiftZ) - 60px)) scale(.94);opacity:.55;filter:blur(1.5px);}
+/* Numéro géant filigrane centré en haut · ne touche pas l'eyebrow */
+.s5-stat-step{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-weight:900;font-size:38px;color:var(--or2);letter-spacing:-.02em;line-height:1;pointer-events:none;}
+.s5-stat.revealed .s5-stat-step{color:var(--or2);}
+/* Eyebrow centrée, serif italique chic */
+.s5-stat-label{font-family:var(--serif);font-style:italic;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--or2);text-transform:none;text-align:center;line-height:1.3;max-width:240px;margin-top:6px;}
+.s5-stat-num{font-family:var(--serif);font-style:italic;font-weight:900;color:#FFFFFF;font-size:clamp(26px,3vw,34px);line-height:1.05;letter-spacing:-.02em;text-align:center;margin-top:4px;}
+.s5-stat-num em{color:var(--or2);font-style:italic;}
+.s5-stat-rule{width:42px;height:1.5px;background:var(--or2);margin:6px auto;}
+.s5-stat-desc{margin-top:auto;font-size:14.5px;font-weight:300;color:rgba(255,255,255,.92);line-height:1.65;text-align:center;}
+.s5-stat-desc strong{font-weight:700;color:var(--or2);}
+.s5-stat-desc em{font-style:italic;font-weight:700;color:var(--or2);}
+.s5-hint{margin-top:24px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(154,123,46,.4);display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .3s;}
+.s5-hint.visible{opacity:1;}
+.s5-hint .arr{animation:arrPulse 1.8s ease-in-out infinite;}
+
+/* ── S6 doctrine + S6b Durkheim CSS DÉPLACÉS vers C2_M3_Doctrine.html ── */
+
+/* S7 CONCEPT FLIP — Proto-souveraineté */
+.flip-slide{background:var(--cr);}
+.scene{width:100%;height:100%;perspective:1400px;cursor:none!important;}
+.flipper{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,0,.2,1);}
+.scene.flipped .flipper{transform:rotateX(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.recto{background:var(--cr);transform:translateZ(0px);}
+.recto-body{position:relative;text-align:center;padding:0 60px;}
+.recto-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);margin-bottom:20px;}
+.recto-word{font-family:var(--serif);font-size:clamp(56px,8vw,108px);font-weight:900;font-style:italic;color:var(--ink);line-height:1;}
+.recto-word em{display:block;color:var(--or2);}
+.recto-line{width:52px;height:2px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--or2),transparent);}
+.recto-author{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:20px;}
+.recto-hint{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(154,123,46,.5);display:flex;align-items:center;justify-content:center;gap:8px;}
+.recto-hint span{animation:arrPulse 1.8s ease-in-out infinite;}
+.verso{background:var(--ink);transform:rotateX(180deg) translateZ(2px);}
+.verso-topline{position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--or2) 25%,var(--or3) 75%,transparent);}
+.verso-body{position:relative;text-align:center;padding:0 72px;max-width:880px;}
+.verso-src{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or2);margin-bottom:32px;}
+.verso-def{font-family:var(--serif);font-size:var(--t-mini);font-weight:400;color:#FFFFFF;line-height:1.4;}
+.verso-def strong{font-weight:700;font-style:italic;color:var(--or2)}
+.verso-divider{width:52px;height:1px;margin:28px auto;background:rgba(212,176,90,.3);}
+.verso-ctx{font-size:17px;font-weight:300;color:#FFFFFF;line-height:1.7;max-width:680px;margin:0 auto;}
+.verso-ctx strong{font-weight:700;color:var(--or2);}
+.verso-close{position:absolute;bottom:80px;right:28px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,176,90,.45);padding:8px;}
+
+/* S8 IDÉE — Fruit of Islam (schéma fonction-comparée État/NOI) */
+#s8{background:var(--ink);overflow:hidden;}
+.s8-inner{max-width:1180px;width:100%;padding:0 88px;}
+.s8-top{margin-bottom:44px;opacity:0;}
+.on .s8-top{animation:fadeUp .5s .1s forwards;}
+.s8-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);}
+.s8-h{font-family:var(--serif);font-size:clamp(34px,4.4vw,56px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.12;margin-top:14px;letter-spacing:-.015em;}
+.s8-h em{font-style:italic;font-weight:900;color:var(--or2);}
+.s8-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;}
+.s8-col{padding:36px 36px;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s;}
+.s8-col.on{opacity:1;transform:translateY(0);}
+.s8-col-state{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);}
+.s8-col-noi{background:linear-gradient(180deg,rgba(196,162,74,.12),rgba(196,162,74,.04));border:1px solid rgba(212,176,90,.4);}
+.s8-col-label{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.s8-col-noi .s8-col-label{color:var(--or2);}
+.s8-col-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-.015em;color:rgba(255,255,255,.5);}
+.s8-col-noi .s8-col-h{color:#FFFFFF;}
+.s8-col-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+.s8-col-list li{font-size:15px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.6);padding-left:16px;position:relative;}
+.s8-col-list li::before{content:"·";position:absolute;left:0;color:var(--or2);font-weight:900;font-size:20px;line-height:1;top:-2px;}
+.s8-col-noi .s8-col-list li{color:rgba(255,255,255,.92);}
+.s8-arrow{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:32px;color:var(--or2);padding:0 22px;opacity:0;transition:opacity .6s .4s;}
+.s8-arrow.on{opacity:1;}
+.s8-foot{margin-top:36px;font-family:var(--serif);font-style:italic;font-size:19px;color:#FFFFFF;line-height:1.5;text-align:center;max-width:880px;margin-left:auto;margin-right:auto;opacity:0;transition:opacity .8s 1s;}
+.s8-foot.on{opacity:1;}
+.s8-foot strong{font-weight:900;color:var(--or2);font-style:normal;}
+
+/* S9 SYNTHÈSE */
+#s9{background:var(--ink);}
+.s9-body{max-width:1180px;width:100%;padding:0 80px;}
+.s9-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s9-tag{animation:fadeIn .5s .15s forwards;}
+.s9-h{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.15;margin-top:18px;letter-spacing:-.015em;opacity:0;}
+.on .s9-h{animation:fadeUp .75s .3s forwards;}
+.s9-h .kw-gold{font-style:italic;color:var(--or2);}
+.s9-rule{width:0;height:1px;background:rgba(212,176,90,.3);margin:26px 0;}
+.on .s9-rule{animation:lineGrow .6s .76s forwards;}
+.s9-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.s9-card{padding:26px 26px 22px;background:rgba(196,162,74,.04);border:1px solid rgba(196,162,74,.12);position:relative;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s,border-color .35s,box-shadow .35s,background .35s;cursor:none!important;}
+.s9-card.revealed{opacity:1!important;transform:translateY(0)!important;}
+.s9-card:hover{border-color:var(--or2);box-shadow:0 24px 50px -22px rgba(196,162,74,.45),inset 0 1px 0 rgba(196,162,74,.18);background:linear-gradient(180deg,#241F18 0%,#15110D 100%);transform:translateY(-4px);}
+.s9-card-emoji{font-size:30px;line-height:1;}
+.s9-card-tag{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or2);}
+.s9-card-h{font-family:var(--serif);font-size:20px;font-weight:900;color:#FFFFFF;line-height:1.2;letter-spacing:-.005em;}
+.s9-card-h em{font-style:italic;color:var(--or2);}
+.s9-card-d{font-size:18px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.65;}
+.s9-card-d strong{font-weight:700;color:var(--or2);font-style:italic;}
+.s9-next{margin-top:32px;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,176,90,.5);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;}
+.s9-next.revealed{opacity:1!important;transform:translateY(0)!important;}
+.s9-next .arr{animation:arrPulse 1.8s infinite;}
+.s9-next-label{color:#FFFFFF;}
+.s9-hint{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,176,90,.4);margin-top:24px;display:flex;align-items:center;gap:10px;}
+.s9-hint .h-arr{animation:arrPulse 1.8s infinite;}
+/* ── NAV BUTTONS (prev/next explicites) ── */
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:201;width:54px;height:54px;border-radius:50%;background:rgba(20,18,15,.55);border:1px solid rgba(196,162,74,.35);display:flex;align-items:center;justify-content:center;cursor:none!important;transition:all .28s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.55;}
+.nav-btn:hover{opacity:1;background:rgba(154,123,46,.22);border-color:var(--or2);transform:translateY(-50%) scale(1.08);box-shadow:0 4px 24px -6px rgba(196,162,74,.35);}
+.nav-btn svg{width:20px;height:20px;stroke:var(--or2);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s;}
+.nav-btn:hover svg{stroke:var(--or3);}
+.nav-prev{left:22px;}.nav-next{right:22px;}
+
+/* === v79 DEF VARIANTS BLOCK === */
+
+/* ── v79 DEF · TABLETTE β · s7 (PIVOT Proto-souveraineté) ── */
+/* v83.3 · S7 · Tablette monument NOIRE sur fond CRÈME */
+#s7{background:linear-gradient(180deg,#FBF7EC 0%,var(--cr) 100%)!important;overflow:hidden;perspective:1400px;}
+#s7::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");opacity:.04;pointer-events:none;mix-blend-mode:multiply;z-index:0;}
+#s7 .tablet-monument{position:relative;width:720px;max-width:95%;background:linear-gradient(180deg,#241F18 0%,#15110D 100%);border:1px solid var(--or2);padding:60px 64px 50px;box-shadow:0 50px 110px -28px rgba(40,28,8,.5),0 18px 36px -10px rgba(40,28,8,.32),0 0 0 1px rgba(212,176,90,.2) inset,0 0 100px rgba(196,162,74,.08);transform-style:preserve-3d;transition:all .55s;cursor:pointer!important;text-align:center;z-index:2;}
+#s7 .tablet-monument::before{content:"";position:absolute;inset:18px;border:1px solid rgba(212,176,90,.28);pointer-events:none;}
+#s7 .tablet-photo{position:absolute;left:50%;top:-54px;transform:translateX(-50%);width:108px;height:108px;border-radius:50%;overflow:hidden;background:#1A1714;border:2px solid var(--or2);box-shadow:0 0 0 5px var(--cr),0 0 0 6px rgba(154,123,46,.55),0 0 28px rgba(196,162,74,.4),0 10px 24px rgba(80,60,20,.32);z-index:5;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s;}
+#s7 .tablet-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.05);}
+#s7 .tablet-monument.opened .tablet-photo{transform:translateX(-50%) scale(1.08);box-shadow:0 0 0 5px var(--cr),0 0 0 6px var(--or),0 0 44px rgba(196,162,74,.55),0 14px 32px rgba(80,60,20,.42);}
+#s7 .tablet-tag{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--or2);font-weight:700;margin-top:36px;}
+#s7 .tablet-divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 22px;}
+#s7 .tablet-divider-line{width:48px;height:1px;background:var(--or2);}
+#s7 .tablet-divider-dot{width:6px;height:6px;background:var(--or2);border-radius:50%;box-shadow:0 0 12px rgba(212,176,90,.6);}
+#s7 .tablet-concept{font-family:var(--display,'DM Serif Display',Georgia,serif);font-style:italic;font-weight:400;font-size:clamp(56px,6.5vw,84px);color:var(--or2);line-height:.95;letter-spacing:-.025em;text-shadow:0 2px 24px rgba(212,176,90,.32);}
+#s7 .tablet-concept em{font-style:italic;color:#FFFFFF;text-shadow:0 2px 16px rgba(255,255,255,.18);}
+#s7 .tablet-author{font-family:var(--serif);font-style:italic;font-weight:400;font-size:16px;color:rgba(212,176,90,.85);margin-top:18px;letter-spacing:.02em;}
+#s7 .tablet-author strong{color:#FFFFFF;font-weight:700;font-style:italic;}
+#s7 .tablet-reveal{max-height:0;overflow:hidden;transition:max-height .8s cubic-bezier(.4,0,.2,1);}
+#s7 .tablet-monument.opened{transform:translateY(-6px);box-shadow:0 60px 130px -28px rgba(40,28,8,.6),0 22px 44px -10px rgba(40,28,8,.38),0 0 0 1px var(--or3) inset,0 0 120px rgba(196,162,74,.15);border-color:var(--or2);}
+#s7 .tablet-monument.opened .tablet-reveal{max-height:220px;}
+#s7 .tablet-monument.opened-2 .tablet-reveal{max-height:500px;}
+#s7 .tablet-reveal-inner{padding-top:30px;margin-top:24px;border-top:1px solid rgba(212,176,90,.3);}
+#s7 .tablet-def{font-family:var(--callout,'Source Serif 4',Georgia,serif);font-style:italic;font-weight:400;font-size:20px;color:#FFFFFF;line-height:1.5;letter-spacing:-.005em;text-align:left;opacity:0;transition:opacity .55s;}
+#s7 .tablet-monument.opened .tablet-def{opacity:1;}
+#s7 .tablet-def strong{color:var(--or2);font-weight:700;font-style:italic;}
+#s7 .tablet-ctx{font-size:15px;font-weight:300;color:rgba(255,255,255,.82);margin-top:18px;line-height:1.7;text-align:left;opacity:0;max-height:0;overflow:hidden;transition:opacity .55s,max-height .65s;}
+#s7 .tablet-monument.opened-2 .tablet-ctx{opacity:1;max-height:300px;}
+#s7 .tablet-ctx strong{color:var(--or2);font-weight:700;}
+#s7 .tablet-hint{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:rgba(212,176,90,.55);text-transform:uppercase;font-weight:700;transition:opacity .4s;display:flex;align-items:center;justify-content:center;gap:10px;}
+#s7 .tablet-hint .arr{color:var(--or2);}
+#s7 .tablet-monument .tablet-hint.hint-2{display:none;}
+#s7 .tablet-monument.opened .tablet-hint.hint-1{display:none;}
+#s7 .tablet-monument.opened .tablet-hint.hint-2{display:flex;}
+#s7 .tablet-monument.opened-2 .tablet-hint{opacity:0;}
+
+/* === END v79 DEF === */
+
+/* v79.1 · fix overflow concepts longs */
+.tablet-concept,.bookmark-concept{overflow-wrap:break-word;word-break:normal;hyphens:none;max-width:100%;}
+.tablet-concept{font-size:clamp(44px,5.4vw,72px)!important;line-height:1.02!important;}
+.bookmark-concept{font-size:clamp(36px,4.6vw,60px)!important;line-height:1.05!important;}
+
+/* === v79.2 · C2_M2 refonte S4 S5 S8 S9 === */
+
+/* ── v79.2 · S4 pattern B photo + fond crème + callout dark conservé ── */
+#s4{background:linear-gradient(180deg,#FBF7EC 0%,var(--cr) 100%)!important;overflow:hidden;}
+#s4 .s4-photo{position:absolute;right:0;top:0;bottom:0;width:38%;overflow:hidden;background:#1A1714;z-index:1;}
+#s4 .s4-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.05);opacity:.94;}
+#s4 .s4-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,237,228,1) 0%,rgba(242,237,228,.55) 12%,transparent 32%);z-index:2;pointer-events:none;}
+#s4 .s4-photo::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 28%,var(--or3) 50%,var(--or2) 72%,transparent);z-index:3;}
+#s4 .s4-photo-cap{position:absolute;right:24px;bottom:72px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:rgba(212,176,90,.85);text-transform:uppercase;text-align:right;line-height:1.5;z-index:4;font-weight:700;}
+#s4 .s4-photo-cap strong{display:block;color:#FFFFFF;font-family:var(--serif);font-style:italic;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;margin-bottom:4px;}
+#s4 .s4-body{position:relative!important;z-index:3;max-width:60%!important;padding:0 48px 0 88px!important;margin-left:0!important;margin-right:auto!important;}
+#s4 .s4-tag{color:var(--or2)!important;}
+#s4 .s4-h{color:var(--ink)!important;font-size:clamp(40px,5vw,68px)!important;}
+#s4 .s4-h em{color:var(--or2)!important;}
+#s4 .s4-rule{background:linear-gradient(90deg,var(--or2),transparent)!important;}
+#s4 .s4-text{color:var(--ink3)!important;font-size:20px!important;}
+#s4 .s4-text strong{color:var(--or2)!important;font-style:italic;}
+/* callout-cons override pour fond crème (texte ink, label or) */
+#s4 .s4-callout{border-top-color:rgba(154,123,46,.32);}
+#s4 .s4-callout-text{color:var(--ink3)!important;font-size:16px!important;}
+#s4 .s4-callout-text strong{color:var(--or2)!important;font-style:italic;}
+#s4 .s4-hint{color:var(--or2)!important;}
+
+/* ── v79.2 · S5 cards crème agrandies + reveal text ── */
+/* Override v81 · cards NOIRES sur fond crème (Paper Fan 3D) */
+#s5 .s5-stat{padding:36px 32px 30px!important;background:linear-gradient(180deg,#1F1A14 0%,#0E0C0A 100%)!important;border:1px solid rgba(212,176,90,.4)!important;box-shadow:0 24px 50px -18px rgba(14,12,10,.55),inset 0 1px 0 rgba(196,162,74,.18)!important;color:#FFFFFF!important;min-height:300px;overflow:hidden;position:relative;}
+#s5 .s5-stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or2),transparent);opacity:.6;transition:opacity .4s;z-index:2;}
+#s5 .s5-stat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,12,10,.32));pointer-events:none;opacity:.4;}
+#s5 .s5-stat > *{position:relative;z-index:2;}
+#s5 .s5-stat.revealed:hover{border-color:var(--or2)!important;box-shadow:0 45px 95px -28px rgba(14,12,10,.78),0 0 0 2px var(--or2),0 0 50px rgba(196,162,74,.35),inset 0 1px 0 rgba(196,162,74,.2)!important;}
+#s5 .s5-stat.revealed:hover::before{opacity:1;}
+/* Numéro filigrane centré en haut (override) */
+#s5 .s5-stat-step{color:var(--or2)!important;font-size:38px!important;letter-spacing:-.02em!important;font-weight:900;font-style:italic;font-family:var(--serif);top:14px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;}
+#s5 .s5-stat.revealed .s5-stat-step{color:var(--or2)!important;}
+/* Eyebrow centrée · serif italique · pas de caps */
+#s5 .s5-stat-label{color:var(--or2)!important;font-family:var(--serif)!important;font-style:italic!important;font-size:14px!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:700;margin-top:6px;text-align:center;max-width:240px;line-height:1.3;}
+#s5 .s5-stat-num{color:#FFFFFF!important;font-family:var(--serif);font-weight:900;font-style:italic;font-size:clamp(22px,2.4vw,30px)!important;line-height:1.1;margin-top:12px;letter-spacing:-.01em;}
+#s5 .s5-stat-num em{color:var(--or2)!important;}
+#s5 .s5-stat-rule{height:1.5px!important;background:var(--or2)!important;width:42px;margin:14px 0;}
+#s5 .s5-stat-desc{color:rgba(255,255,255,.92)!important;font-size:15.5px!important;line-height:1.65;font-weight:300;}
+#s5 .s5-stat-desc strong{color:var(--or2)!important;font-weight:700;}
+#s5 .s5-stat-desc em{color:var(--or2)!important;font-style:italic;font-weight:700;}
+/* Encadré reveal · invisible TOTAL au repos (max-height:0 + visibility:hidden) · 4e clic déploie d'un coup */
+#s5 .s5-noi-reveal{margin:0 auto;max-width:980px;cursor:none!important;opacity:0;visibility:hidden;max-height:0;overflow:hidden;pointer-events:none;transform:translateY(20px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),max-height .7s cubic-bezier(.16,1,.3,1),visibility 0s linear .7s,margin-top .5s;}
+#s5 .s5-noi-reveal.ready{opacity:1;visibility:visible;max-height:400px;margin-top:36px;pointer-events:all;transform:translateY(0);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),max-height .7s cubic-bezier(.16,1,.3,1),visibility 0s linear 0s,margin-top .5s;}
+#s5 .s5-noi-reveal-hint{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;transition:opacity .35s;}
+#s5 .s5-noi-reveal-hint .arr{color:var(--or2);animation:arrPulse 1.8s infinite;}
+#s5 .s5-noi-reveal-text{opacity:0;transform:translateY(8px);transition:opacity .55s ease-out .15s,transform .55s ease-out .15s;}
+#s5 .s5-noi-reveal.ready .s5-noi-reveal-text{opacity:1;transform:translateY(0);}
+#s5 .s5-noi-reveal-text{position:relative;font-family:var(--callout,'Source Serif 4',Georgia,serif);font-style:italic;font-size:clamp(18px,1.55vw,22px);color:var(--ink);line-height:1.55;text-align:center;padding:24px 40px 0;max-width:820px;margin:0 auto;border:none;background:none;box-shadow:none;}
+#s5 .s5-noi-reveal-text::before{content:"";display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--or2),transparent);margin:0 auto 22px;}
+#s5 .s5-noi-reveal-text strong{color:var(--or2);font-weight:700;font-style:italic;}
+#s5 .s5-noi-reveal-text em{color:var(--or2);font-style:italic;font-weight:700;}
+
+/* ── v79.2 · S8 Fruit of Islam en crème (s8b), Police d'État reste noire (s8a) ── */
+#s8 #s8b{background:linear-gradient(180deg,#FBF7EC 0%,#EFE5D0 100%)!important;border:1px solid rgba(154,123,46,.34)!important;color:var(--ink)!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.85)!important;overflow:hidden;position:relative;}
+#s8 #s8b::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:multiply;pointer-events:none;}
+#s8 #s8b > *{position:relative;z-index:2;}
+#s8 #s8b .s8-col-label{color:var(--or2)!important;}
+#s8 #s8b .s8-col-h{color:var(--ink)!important;}
+#s8 #s8b .s8-col-h em{color:var(--or2)!important;}
+#s8 #s8b .s8-col-list li{color:var(--ink3)!important;}
+#s8 #s8b .s8-col-list li::before, #s8 #s8b .s8-col-list li::marker{color:var(--or2)!important;}
+
+/* ── Pattern A · numéro halo · cards noires sur fond noir + halo doré ── */
+#s9{background:linear-gradient(180deg,#1F1A14 0%,#0E0C0A 100%)!important;overflow:hidden;}
+#s9::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");opacity:.04;pointer-events:none;mix-blend-mode:multiply;z-index:0;}
+#s9 .s9-body{position:relative;z-index:2;}
+.s9-card{position:relative;background:linear-gradient(180deg,#1F1A14 0%,#0E0C0A 100%);border:1px solid rgba(212,176,90,.28);color:#FFFFFF;padding:30px 26px;text-align:left;opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s cubic-bezier(.34,1.56,.64,1),border-color .4s,box-shadow .45s;cursor:none!important;pointer-events:none;min-height:280px;display:flex;flex-direction:column;overflow:hidden;}
+.s9-card.revealed{pointer-events:auto;opacity:1;transform:translateY(0);border-color:var(--or2);box-shadow:0 24px 60px -22px rgba(0,0,0,.7),0 0 50px rgba(196,162,74,.18);}
+.s9-card.revealed::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or2),transparent);}
+.s9-card-halo{position:absolute;top:-40px;left:-40px;width:200px;height:200px;background:radial-gradient(circle at 30% 30%,rgba(212,176,90,.32) 0%,rgba(212,176,90,.08) 35%,transparent 65%);pointer-events:none;}
+.s9-card-num{position:relative;font-family:var(--serif);font-style:italic;font-weight:900;font-size:62px;color:var(--or2);line-height:1;letter-spacing:-.04em;text-shadow:0 0 24px rgba(212,176,90,.55),0 0 48px rgba(212,176,90,.22);}
+.s9-card-tag{position:relative;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;margin-top:16px;}
+.s9-card-h{position:relative;font-family:var(--serif);font-style:italic;font-weight:700;font-size:23px;color:#FFFFFF;line-height:1.2;letter-spacing:-.01em;margin-top:6px;}
+.s9-card-h em{color:var(--or2);font-style:italic;}
+.s9-card-rule{width:36px;height:1.5px;background:var(--or2);margin:14px 0;}
+.s9-card-d{position:relative;font-family:var(--sans);font-size:15px;color:rgba(255,255,255,.88);line-height:1.65;font-weight:300;}
+.s9-card-d strong{color:var(--or2);font-weight:700;}
+#s9 .s9-tag{color:var(--or2)!important;}
+#s9 .s9-h{color:#FFFFFF!important;}
+#s9 .s9-h .kw-gold{color:var(--or2)!important;}
+#s9 .s9-rule{background:rgba(212,176,90,.3)!important;}
+#s9 .s9-next{color:rgba(212,176,90,.5)!important;}
+#s9 .s9-next .arr{color:var(--or2)!important;}
+#s9 .s9-next-label{color:#FFFFFF!important;font-weight:700;}
+/* === END Pattern A === */
+
+/* === DT03 · Clara Muhammad · reveal portrait effacé === */
+#s5b{background:radial-gradient(ellipse at 50% 50%,#1A1410,#0E0C0A 75%);overflow:hidden;}
+#s5b .dt03-stage{display:grid;grid-template-columns:.85fr 1.4fr;gap:48px;align-items:center;width:100%;max-width:1280px;padding:0 64px;}
+#s5b .dt03-photo{position:relative;height:440px;border-radius:5px;background:linear-gradient(135deg,#1A1410,#0B0907);overflow:hidden;border:2px solid var(--or2);box-shadow:0 24px 60px -22px rgba(0,0,0,.7),inset 0 0 0 1px rgba(212,176,90,.35),0 0 0 1px rgba(212,176,90,.18),0 0 60px rgba(212,176,90,.32);display:flex;align-items:center;justify-content:center;animation:s5bGlow 3.6s ease-in-out infinite;}
+@keyframes s5bGlow{0%,100%{box-shadow:0 24px 60px -22px rgba(0,0,0,.7),inset 0 0 0 1px rgba(212,176,90,.35),0 0 0 1px rgba(212,176,90,.18),0 0 60px rgba(212,176,90,.32);}50%{box-shadow:0 28px 70px -22px rgba(0,0,0,.8),inset 0 0 0 1px rgba(212,176,90,.55),0 0 0 1px rgba(212,176,90,.4),0 0 95px rgba(212,176,90,.6);}}
+#s5b .dt03-photo::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(212,176,90,.14) 0%,transparent 60%);z-index:1;pointer-events:none;}
+#s5b .dt03-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.08);opacity:.95;z-index:2;}
+#s5b .dt03-mono{display:none;}
+#s5b .dt03-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.32em;color:var(--or2);text-transform:uppercase;}
+#s5b .dt03-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(30px,3.8vw,48px);color:#FFFFFF;margin-top:6px;line-height:1.12;letter-spacing:-.012em;}
+#s5b .dt03-h em{font-style:italic;color:var(--or2);}
+#s5b .dt03-items{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+#s5b .dt03-item{display:grid;grid-template-columns:50px 1fr;gap:20px;padding:11px 20px;background:linear-gradient(180deg,#FBF7EC 0%,#EFE5D0 100%);border:1px solid rgba(154,123,46,.32);border-radius:4px;color:var(--ink);transition:transform .4s,border-color .4s,box-shadow .4s,opacity .55s;opacity:0;transform:translateY(20px);box-shadow:0 14px 32px -16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.8);}
+#s5b .dt03-item.revealed{opacity:1;transform:translateY(0);}
+#s5b .dt03-item:hover{transform:translateY(-3px);border-color:var(--or2);box-shadow:0 22px 46px -18px rgba(0,0,0,.55),inset 0 0 0 1px var(--or2);}
+#s5b .dt03-inum{font-family:var(--serif);font-style:italic;font-weight:900;color:var(--or2);font-size:30px;line-height:1;}
+#s5b .dt03-itag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;}
+#s5b .dt03-itext{font-size:17px;color:var(--ink3);line-height:1.65;margin-top:6px;}
+#s5b .dt03-itext strong{color:var(--or2);font-weight:700;}
+#s5b .dt03-final{margin-top:12px;padding:14px 24px;background:linear-gradient(135deg,#FBF7EC 0%,#EAE0CB 100%);border:1px solid rgba(154,123,46,.42);border-left:3px solid var(--or2);border-radius:4px;color:var(--ink);display:flex;align-items:center;gap:22px;opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s;box-shadow:0 18px 40px -18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8);}
+#s5b .dt03-final.revealed{opacity:1;transform:translateY(0);}
+#s5b .dt03-fnum{font-family:var(--serif);font-style:italic;font-weight:900;font-size:46px;color:var(--or2);line-height:1;letter-spacing:-.025em;flex-shrink:0;}
+#s5b .dt03-fnum small{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--or2);letter-spacing:.14em;margin-left:4px;vertical-align:top;}
+#s5b .dt03-ftext{font-size:17px;font-style:italic;font-weight:400;line-height:1.6;color:var(--ink3);max-width:380px;}
+#s5b .dt03-ftext strong{color:var(--or2);font-style:italic;font-weight:700;}
+#s5b .dt03-hint{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(212,176,90,.55);font-weight:700;display:flex;align-items:center;gap:10px;transition:opacity .4s;}
+#s5b .dt03-hint.hidden{opacity:0;}
+/* === END DT03 === */
+</style>
+<style id="lar-components">
+/* ═══════════════════════════════════════════════════════════
+   LAR-COMPONENTS · Système encadrés unifié cross-cours
+   (injecté · documentation: cours/intro/encadres-audit.html)
+═══════════════════════════════════════════════════════════ */
+
+/* .lar-callout-cons — Conséquence analytique légère
+   Usage: <div class="lar-callout-cons" data-label="Effet">
+            <span class="lar-callout-cons-text">…</span>
+          </div>
+   Labels: Conséquence (défaut) · Effet · Levier · Tension · Limite · Pont · Source · Méthode */
+.lar-callout-cons{margin-top:22px;padding-top:18px;border-top:1px solid rgba(154,123,46,.45);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+.lar-callout-cons::before{content:"Conséquence";flex-shrink:0;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);padding:6px 11px;border:1px solid rgba(212,176,90,.55);background:rgba(196,162,74,.08);}
+.lar-callout-cons[data-label="Effet"]::before{content:"Effet";}
+.lar-callout-cons[data-label="Levier"]::before{content:"Levier";}
+.lar-callout-cons[data-label="Tension"]::before{content:"Tension";}
+.lar-callout-cons[data-label="Limite"]::before{content:"Limite";}
+.lar-callout-cons[data-label="Pont"]::before{content:"Pont";}
+.lar-callout-cons[data-label="Source"]::before{content:"Source";}
+.lar-callout-cons[data-label="Méthode"]::before{content:"Méthode";}
+.lar-callout-cons[data-label="Bilan"]::before{content:"Bilan";}
+.lar-callout-cons[data-label="Stratégie"]::before{content:"Stratégie";}
+.lar-callout-cons[data-label="Coût"]::before{content:"Coût";}
+.lar-callout-cons-text{flex:1;min-width:280px;font-family:var(--callout,'Source Serif 4',Georgia,serif);font-style:italic;font-size:17px;color:var(--ink,#0E0C0A);line-height:1.55;}
+.on-dark .lar-callout-cons-text,[data-tone="dark"] .lar-callout-cons-text{color:rgba(255,255,255,.92);}
+.lar-callout-cons-text strong{color:var(--or2,#C4A24A);font-weight:700;font-style:normal;}
+.lar-callout-cons-text em{color:var(--or2,#C4A24A);font-style:italic;font-weight:700;}
+
+/* .lar-quote-attr — Citation attribuée premium
+   Variante .no-paper = sobre barre verticale or (académique)
+   Usage:
+     <div class="lar-quote-attr [no-paper]">
+       <div class="lar-quote-attr-mark">Verbatim · …</div>
+       <p class="lar-quote-attr-text">« … »</p>
+       <div class="lar-quote-attr-attr">Auteur · <strong>Source · Année</strong></div>
+     </div>
+*/
+.lar-quote-attr{position:relative;background:linear-gradient(180deg,#F4ECD8 0%,#E8DEC4 100%);padding:30px 30px 24px;box-shadow:0 22px 50px -18px rgba(0,0,0,.55),0 4px 14px -2px rgba(0,0,0,.3);border-radius:2px;}
+.lar-quote-attr::after{content:"\00AB";font-family:var(--quote,'DM Serif Display',Georgia,serif);font-style:italic;font-weight:700;font-size:100px;line-height:.5;color:var(--or,#9A7B2E);opacity:.16;position:absolute;top:26px;left:12px;pointer-events:none;}
+.lar-quote-attr.no-paper{background:transparent;box-shadow:none;padding:16px 0 16px 28px;border-radius:0;}
+.lar-quote-attr.no-paper::after{display:none;}
+.lar-quote-attr.no-paper::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2.5px;background:var(--or2,#C4A24A);border-radius:2px;}
+.lar-quote-attr-mark{position:relative;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--or,#9A7B2E);text-transform:uppercase;z-index:2;}
+.lar-quote-attr-text{position:relative;font-family:var(--quote,'DM Serif Display',Georgia,serif);font-style:italic;font-size:17px;color:#1A1410;line-height:1.5;margin-top:10px;z-index:2;}
+.lar-quote-attr.no-paper .lar-quote-attr-text{color:var(--ink,#0E0C0A);}
+.on-dark .lar-quote-attr.no-paper .lar-quote-attr-text,[data-tone="dark"] .lar-quote-attr.no-paper .lar-quote-attr-text{color:#FFFFFF;}
+.lar-quote-attr-text strong{color:var(--or,#9A7B2E);font-weight:700;font-style:normal;}
+.lar-quote-attr-text em{color:var(--or,#9A7B2E);font-style:italic;}
+.lar-quote-attr-attr{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(154,123,46,.45);font-family:var(--mono,'JetBrains Mono',monospace);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--or,#9A7B2E);text-transform:uppercase;z-index:2;}
+.lar-quote-attr-attr strong{color:var(--ink,#0E0C0A);}
+.on-dark .lar-quote-attr.no-paper .lar-quote-attr-attr strong,[data-tone="dark"] .lar-quote-attr.no-paper .lar-quote-attr-attr strong{color:var(--or3,#D4B05A);}
+
+/* .lar-source-note — Note bibliographique discrète
+   Usage: <div class="lar-source-note">Auteur · <em>Titre</em> · Année</div>
+   Le label « Source · » est automatique. Pour un autre label utiliser :
+     data-prefix="Archives" ou data-prefix="Méthode" */
+.lar-source-note{margin-top:14px;padding-top:14px;border-top:1px solid rgba(154,123,46,.35);font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;letter-spacing:.2em;color:var(--or,#9A7B2E);text-transform:uppercase;font-weight:700;line-height:1.6;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.lar-source-note::before{content:"Source";flex-shrink:0;color:rgba(154,123,46,.6);}
+.lar-source-note[data-prefix="Archives"]::before{content:"Archives";}
+.lar-source-note[data-prefix="Méthode"]::before{content:"Méthode";}
+.lar-source-note[data-prefix="Référence"]::before{content:"Référence";}
+.lar-source-note[data-prefix="Bibliographie"]::before{content:"Bibliographie";}
+.on-dark .lar-source-note,[data-tone="dark"] .lar-source-note{color:rgba(212,176,90,.85);}
+.on-dark .lar-source-note::before,[data-tone="dark"] .lar-source-note::before{color:rgba(212,176,90,.5);}
+.lar-source-note em{font-style:italic;text-transform:none;letter-spacing:.05em;font-family:var(--serif,'Playfair Display',Georgia,serif);font-weight:400;color:inherit;}
+.lar-source-note strong{color:var(--or2,#C4A24A);font-weight:700;}
+/* === END LAR-COMPONENTS === */
+</style>
+
+</head>
+<body>
+<div id="cur"></div>
+<div id="prog"></div>
+<div id="counter">01<sup>/ 01</sup></div>
+<div id="wm"><span id="wm-brand">L'Autre Récit</span><span id="wm-sep">·</span><span id="wm-loc">Cours 2 · Module 2</span></div>
+<div id="dots"></div>
+<button class="nav-btn nav-prev" id="navPrev" aria-label="Précédente"><svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg></button>
+<button class="nav-btn nav-next" id="navNext" aria-label="Suivante"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+<div id="deck">
+
+<!-- S1 -->
+<div class="slide on" id="s1">
+  <div class="s1-grain"></div>
+  <div class="s1-wm">02</div>
+  <div class="s1-rv"></div>
+  <div class="s1-badge"><span class="s1-badge-num">C2 · M2</span><span class="s1-badge-div"></span><span class="s1-badge-txt">La machine contre-société</span></div>
+  <div class="s1-body">
+    <div class="s1-eyebrow">Cours 2 · Module 2</div>
+    <h1 class="s1-h">Discipline, institutions,<em>proto-souveraineté.</em></h1>
+    <div class="s1-rule"><div class="s1-rule-line"></div><div class="s1-rule-dot"></div></div>
+    <p class="s1-sub">L'<strong>architecture</strong>, avant la doctrine. Comment la <strong>NOI</strong> <strong>construit</strong>, brique par brique, un <strong>appareil de gouvernement</strong> de la vie communautaire à l'intérieur d'un <strong>État américain hostile</strong>.</p>
+    <div class="s1-meta">
+      <div class="s1-m"><label>Période</label><span>1934 → 1975</span></div>
+      <div class="s1-m"><label>Concept clé</label><span>Proto-souveraineté</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 QUESTION -->
+<div class="slide" id="s2">
+  <div class="s2-body">
+    <div class="s2-tag">Question centrale</div>
+    <div class="s2-q">Comment une organisation transforme une <em>espérance</em> en <em>architecture</em>&nbsp;?</div>
+    <div class="s2-divider"><div class="s2-divider-line"></div><div class="s2-divider-text">Quatre piliers</div><div class="s2-divider-line"></div></div>
+    <p class="s2-rep">Discipline, institutions, économie, protection. Brique par brique, la <strong>NOI</strong> construit un <strong>dispositif de gouvernement</strong> communautaire qui assure ce que l'État refuse aux Noirs des villes du Nord.</p>
+  </div>
+</div>
+
+<!-- S3 PATTERN H · Photo Eric Lincoln + citation magazine -->
+<div class="slide" id="s3">
+  <div class="s3-photo">
+    <img src="assets/figures/lincoln.jpg" alt="C. Eric Lincoln · sociologue · 1961" onerror="this.style.display='none'">
+    <div class="s3-photo-cap">Beacon Press · 1961<strong>C. Eric Lincoln</strong>The Black Muslims in America</div>
+  </div>
+  <div class="s3-text">
+    <div class="s3-grain"></div>
+    <div class="s3-body">
+      <div class="s3-tag">Référence fondatrice · Sociologie politique</div>
+      <div class="s3-mark">«</div>
+      <div class="s3-quote">La <strong>NOI</strong> est un <em>dispositif de gouvernement</em> de la <strong>vie communautaire</strong>, bien <strong>au-delà</strong> du mouvement de protestation enveloppé dans un manteau religieux.</div>
+      <div class="s3-attr-block">
+        <div class="s3-attr-line"></div>
+        <div>
+          <div class="s3-attr-author">C. Eric Lincoln</div>
+          <div class="s3-attr-meta"><strong>The Black Muslims in America</strong> · Beacon Press · 1961</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 IDÉE — Discipline comme tech politique -->
+<div class="slide" id="s4">
+  <div class="s4-photo">
+    <img src="assets/scenes/systemenoi.jpg" alt="Système NOI · discipline et ordre" onerror="this.style.display='none'">
+    <div class="s4-photo-cap"><strong>Discipline NOI</strong>Système, ordre, ponctualité<br>l'inversion du stigmate</div>
+  </div>
+  <div class="s4-body">
+    <div class="s4-tag">Pilier 01 · La discipline</div>
+    <div class="s4-h">Une <em>technologie politique</em> qui inverse le stigmate.</div>
+    <div class="s4-rule"></div>
+    <div class="s4-text">Si le <strong>système</strong> vous définit comme <strong>désordre</strong>, <strong>devenez l'ordre incarné</strong>. <strong>Costume, ponctualité, contrôle de soi</strong> : une <strong>scène inversée</strong>, et surtout une <strong>capacité de coordination</strong> rare.</div>
+    <div class="s4-callout" id="s4callout"><span class="s4-callout-text">L'organisation produit une <strong>capacité d'action collective</strong> rare dans le minoritaire. C'est cela qui rend la NOI politiquement intéressante.</span></div>
+    <div class="s4-hint" id="s4hint"></div>
+  </div>
+</div>
+
+<!-- S5 INSTITUTIONS — bâtiment iso 3D + chiffres "Do for Self" -->
+<div class="slide" id="s5">
+  <div class="s5-inner">
+    <div class="s5-top">
+      <div class="s5-tag">Pilier 02 · Les institutions · "Do for Self"</div>
+      <div class="s5-h">Construire des <em>circuits propres</em> : économie, école, presse.</div>
+    </div>
+    <div class="s5-grid">
+      <div class="s5-stat" id="st0">
+        <div class="s5-stat-step">🎓</div>
+        <div class="s5-stat-label">Écoles · à partir de 1932</div>
+        <div class="s5-stat-num">Sister Clara<br><em>Muhammad Schools</em></div>
+        <div class="s5-stat-rule"></div>
+        <div class="s5-stat-desc">Réseau d'écoles autonomes. Matières classiques, <strong>histoire africaine</strong>, langue arabe. Un <em>contre-récit institutionnalisé</em>, fondé par <strong>Clara Muhammad</strong>.</div>
+      </div>
+      <div class="s5-stat" id="st1">
+        <div class="s5-stat-step">📰</div>
+        <div class="s5-stat-label">Presse · 600 000 exemplaires à l'apogée</div>
+        <div class="s5-stat-num"><em>Muhammad</em><br>Speaks</div>
+        <div class="s5-stat-rule"></div>
+        <div class="s5-stat-desc">Le journal de la NOI, l'un des plus lus de la <strong>presse noire</strong> des années 60. <em>Outil massif</em> de cadrage idéologique et de cohésion.</div>
+      </div>
+      <div class="s5-stat" id="st2">
+        <div class="s5-stat-step">🏪</div>
+        <div class="s5-stat-label">Économie · plusieurs États</div>
+        <div class="s5-stat-num">Boulangeries<br>Fermes <em>· Restaurants</em></div>
+        <div class="s5-stat-rule"></div>
+        <div class="s5-stat-desc">Retenir dans la communauté <strong>la valeur économique</strong> qu'elle produit, plutôt que la voir partir vers des circuits qui n'en redistribuent rien.</div>
+      </div>
+    </div>
+    <div class="s5-noi-reveal" id="s5reveal">
+      <div class="s5-noi-reveal-text">La <strong>singularité</strong> de la NOI : une <em>densité institutionnelle</em> qui couvre l'<strong>ensemble du quotidien</strong> de ses membres.</div>
+    </div>
+    <div class="s5-hint" id="rh5"></div>
+  </div>
+</div>
+
+<!-- S5b · DT03 · Clara Muhammad · l'architecte invisible -->
+<div class="slide" id="s5b">
+  <div class="dt03-stage">
+    <div class="dt03-photo">
+      <img src="assets/figures/clara.jpg" alt="Clara Muhammad" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <div class="dt03-tag">L'architecte invisible · Sister Clara Muhammad</div>
+      <h2 class="dt03-h">Quand Elijah était en prison, <em>Clara</em> a tenu la <em>Nation of Islam</em>.</h2>
+      <div class="dt03-items" id="dt03Items">
+        <article class="dt03-item">
+          <div class="dt03-inum">01</div>
+          <div>
+            <div class="dt03-itag">1942-1946 · Pendant l'incarcération</div>
+            <div class="dt03-itext">Elijah Muhammad emprisonné (refus de la conscription). Clara <strong>dirige l'organisation</strong> dans la clandestinité, maintient le lien avec les mosquées, gère les finances.</div>
+          </div>
+        </article>
+        <article class="dt03-item">
+          <div class="dt03-inum">02</div>
+          <div>
+            <div class="dt03-itag">1950s · L'école</div>
+            <div class="dt03-itext">Fonde le <strong>réseau Sister Clara Muhammad Schools</strong> : éducation islamique + curriculum académique. Au pic des années 70 : plus de <strong>40 écoles</strong> à travers les USA.</div>
+          </div>
+        </article>
+        <article class="dt03-item">
+          <div class="dt03-inum">03</div>
+          <div>
+            <div class="dt03-itag">1960s-70s · L'administration</div>
+            <div class="dt03-itext">Continue de tenir l'<strong>infrastructure quotidienne</strong> de la NOI pendant que Malcolm devient la voix nationale. Effacée du récit officiel.</div>
+          </div>
+        </article>
+      </div>
+      <div class="dt03-final">
+        <div class="dt03-fnum">40<small>+ écoles</small></div>
+        <div class="dt03-ftext">Le réseau <strong>Sister Clara Muhammad Schools</strong> : un système éducatif entier, à l'échelle des États-Unis — l'œuvre d'une femme, restée <strong>invisible</strong>.</div>
+      </div>
+      <div class="dt03-hint">Cliquer pour révéler chaque jalon</div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 doctrine + S6b Durkheim DÉPLACÉS vers C2_M3_Doctrine.html (S2 + S3) -->
+
+<div class="slide" id="s7">
+  <div class="tablet-monument" onclick="event.stopPropagation();const c=this.classList;if(!c.contains('opened')){c.add('opened');}else if(!c.contains('opened-2')){c.add('opened-2');}">
+    <div class="tablet-photo"><img src="assets/figures/elijahmuhammad.jpg" alt="Elijah Muhammad · NOI" onerror="this.style.display='none'"></div>
+    <div class="tablet-tag">Concept clé · NOI · Proto-souveraineté</div>
+    <div class="tablet-divider"><div class="tablet-divider-line"></div><div class="tablet-divider-dot"></div><div class="tablet-divider-line"></div></div>
+    <h3 class="tablet-concept">Proto-<em>souveraineté</em></h3>
+    <div class="tablet-author"><strong>Sociologie politique du minoritaire</strong> · NOI · 1934 →</div>
+    <div class="tablet-reveal">
+      <div class="tablet-reveal-inner">
+        <p class="tablet-def">Assumer les <strong>fonctions de gouvernement</strong> (former, encadrer, protéger, distribuer) <strong>sans territoire</strong> ni <strong>souveraineté juridique</strong>.</p>
+        <p class="tablet-ctx">Ressource politique puissante&nbsp;: produit de l'autonomie concrète. Configuration risquée aussi&nbsp;: elle <strong>concentre l'autorité</strong> et rend le désaccord interne très coûteux.</p>
+      </div>
+    </div>
+    <div class="tablet-hint hint-1">Cliquer pour définir<span class="arr">◇</span></div>
+    <div class="tablet-hint hint-2">Cliquer pour l'exemple<span class="arr">◇</span></div>
+  </div>
+</div>
+
+<!-- S8 FRUIT OF ISLAM — schéma comparatif État/NOI -->
+<div class="slide" id="s8">
+  <div class="lar-photo-frame" style="position:absolute;left:0;top:0;bottom:0;width:32%;overflow:hidden;background:#1A1714;z-index:1;">
+    <img src="assets/scenes/foi.jpg" alt="Fruit of Islam · garde NOI" onerror="this.onerror=null;this.src='assets/scenes/fruitofislam.jpg';this.onerror=function(){this.style.display='none';}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1);opacity:.92;">
+    <div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,12,10,1) 0%,transparent 18%);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;right:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 28%,var(--or3) 50%,var(--or2) 72%,transparent);z-index:3;"></div>
+    <div style="position:absolute;left:24px;top:24px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(212,176,90,.78);text-transform:uppercase;line-height:1.4;z-index:3;">Fruit of Islam<br>NOI · sécurité communautaire</div>
+  </div>
+  <div class="s8-inner" style="position:relative;z-index:3;max-width:62%!important;padding-left:48px!important;margin-right:64px!important;margin-left:auto!important;">
+    <div class="s8-top">
+      <div class="s8-tag">Pilier 04 · La protection</div>
+      <div class="s8-h">La <em>Fruit of Islam</em> fait ce que l'État ne fait pas.</div>
+    </div>
+    <div class="s8-compare">
+      <div class="s8-col s8-col-state" id="s8a">
+        <div class="s8-col-label">Police d'État</div>
+        <div class="s8-col-h">Surveiller<br>la communauté.</div>
+        <ul class="s8-col-list">
+          <li>Présence policière concentrée</li>
+          <li>Interactions hostiles</li>
+          <li>Citoyenneté conditionnelle</li>
+          <li>Protection externe absente</li>
+        </ul>
+      </div>
+      <div class="s8-arrow">↔</div>
+      <div class="s8-col s8-col-noi" id="s8b">
+        <div class="s8-col-label">Fruit of Islam</div>
+        <div class="s8-col-h">Protéger<br>la communauté.</div>
+        <ul class="s8-col-list">
+          <li>Sécurité des mosquées et commerces</li>
+          <li>Réunions encadrées</li>
+          <li>Gestion des conflits internes</li>
+          <li>Protection de proximité quotidienne</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s8-foot" id="s8c">Pour beaucoup de membres, ce qui les attire, c'est <strong>la sécurité concrète, au quotidien</strong>. Ce que l'État refuse d'assurer. La doctrine vient ensuite.</div>
+  </div>
+</div>
+
+<!-- S9 SYNTHÈSE -->
+<div class="slide" id="s9">
+  <div class="s9-body">
+    <div class="s9-tag">Synthèse · Module 2</div>
+    <div class="s9-h">La NOI fabrique un <span class="kw-gold">État dans l'État</span> par superposition de couches institutionnelles.</div>
+    <div class="s9-rule"></div>
+    <div class="s9-grid">
+      <div class="s9-card" id="sc1">
+        <div class="s9-card-halo"></div>
+        <div class="s9-card-num">01</div>
+        <div class="s9-card-tag">Pilier 01 · Discipline</div>
+        <h3 class="s9-card-h">Une <em>technologie politique</em></h3>
+        <p class="s9-card-d">La discipline fabrique <strong>de la coordination</strong> et <strong>inverse le stigmate</strong>. Bien au-delà de la rigueur religieuse qu'on lui prête.</p>
+      </div>
+      <div class="s9-card" id="sc2">
+        <div class="s9-card-halo"></div>
+        <div class="s9-card-num">02</div>
+        <div class="s9-card-tag">Pilier 02 · Institutions</div>
+        <h3 class="s9-card-h">«&nbsp;<em>Compter sur soi</em>&nbsp;» <em style="opacity:.75;font-size:.7em;">(Do for Self)</em></h3>
+        <p class="s9-card-d">Écoles <strong>Clara Muhammad</strong>, journal <strong>Muhammad Speaks</strong>, économie propre. Retenir la valeur dans la communauté.</p>
+      </div>
+      <div class="s9-card" id="sc3">
+        <div class="s9-card-halo"></div>
+        <div class="s9-card-num">03</div>
+        <div class="s9-card-tag">Pilier 03 · Proto-souveraineté</div>
+        <h3 class="s9-card-h">Gouverner <em>sans territoire</em></h3>
+        <p class="s9-card-d">Exercer des fonctions de gouvernement <strong>sans territoire ni souveraineté juridique</strong> : ressource puissante, configuration risquée.</p>
+      </div>
+    </div>
+    <div class="s9-hint" id="s9hint"></div>
+    <div class="s9-next" id="s9next"><span>Module suivant</span><span class="arr">→</span><span class="s9-next-label">La doctrine comme arme politique&nbsp;: fonction sociale vs contenu</span></div>
+  </div>
+</div>
+
+</div>
+<script>
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+const slides=Array.from(document.querySelectorAll('.slide'));
+const N=slides.length;let ci=0;
+const dotsEl=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.addEventListener('click',e=>{e.stopPropagation();goSlide(i);});d.addEventListener('mouseenter',()=>cur.classList.add('big'));d.addEventListener('mouseleave',()=>cur.classList.remove('big'));dotsEl.appendChild(d);});
+function updateChrome(){document.getElementById('counter').innerHTML=String(ci+1).padStart(2,'0')+'<sup>/ '+String(N).padStart(2,'0')+'</sup>';document.getElementById('prog').style.width=((ci+1)/N*100)+'%';dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===ci));}
+
+let s5step=0;const ST_IDS=['st0','st1','st2'];
+function resetS5(){s5step=0;ST_IDS.forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='none';el.classList.remove('revealed');void el.offsetWidth;el.style.transition='';}});document.getElementById('rh5').classList.add('visible');const rv=document.getElementById('s5reveal');if(rv){rv.classList.remove('ready');rv.classList.remove('opened');}}
+function revealS5(){
+  if(s5step<ST_IDS.length){
+    /* Étape 1-3 : révèle les 3 cards une par une · hint reste visible */
+    document.getElementById(ST_IDS[s5step]).classList.add('revealed');
+    s5step++;
+    return true;
+  }
+  if(s5step===ST_IDS.length){
+    /* Étape 4 : révèle l'encadré synthèse en ENTIER + cache le hint */
+    const rv=document.getElementById('s5reveal');
+    if(rv)rv.classList.add('ready');
+    document.getElementById('rh5').classList.remove('visible');
+    s5step++;
+    return true;
+  }
+  /* Étape 5+ : handleNext (slide suivante) */
+  return false;
+}
+
+const FLIP_SLIDES=[];const flipIds={};
+function resetFlip(idx){if(flipIds[idx])document.getElementById(flipIds[idx]).classList.remove('flipped');}
+document.getElementById('vc7')?.addEventListener('click',e=>{e.stopPropagation();document.getElementById('sc7')?.classList.remove('flipped');});
+
+/* S8 Fruit of Islam — reveal progressif : Police d'État affichée d'abord, CLIC → Fruit of Islam (+flèche), CLIC → conclusion */
+let s8step=0;const S8_IDS=['s8b','s8c'];
+function resetS8(){
+  s8step=0;
+  ['s8a','s8b','s8c'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='none';el.classList.remove('on');void el.offsetWidth;el.style.transition='';}});
+  const arr=document.querySelector('#s8 .s8-arrow');if(arr){arr.style.transition='none';arr.classList.remove('on');void arr.offsetWidth;arr.style.transition='';}
+  setTimeout(()=>document.getElementById('s8a').classList.add('on'),250);
+}
+function revealS8(){
+  if(s8step>=S8_IDS.length)return false;
+  const id=S8_IDS[s8step];
+  document.getElementById(id).classList.add('on');
+  if(id==='s8b'){const arr=document.querySelector('#s8 .s8-arrow');if(arr)arr.classList.add('on');}
+  s8step++;
+  return true;
+}
+
+let s9step=0;const S9_IDS=['sc1','sc2','sc3','s9next'];
+function resetS9(){s9step=0;['sc1','sc2','sc3'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='none';el.classList.remove('revealed');void el.offsetWidth;el.style.transition='';}});(()=>{const _e_s9next=document.getElementById('s9next');if(_e_s9next){_e_s9next.style.transition='none';_e_s9next.classList.remove('revealed');void _e_s9next.offsetWidth;_e_s9next.style.transition='';}})();document.getElementById('s9hint').style.opacity='1';}
+function revealS9(){if(s9step<S9_IDS.length){document.getElementById(S9_IDS[s9step]).classList.add('revealed');s9step++;if(s9step===1)document.getElementById('s9hint').style.opacity='0';return true;}return false;}
+document.querySelectorAll('.s9-card').forEach(c=>{c.addEventListener('mouseenter',()=>cur.classList.add('big'));c.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+
+/* S4 callout reveal at click */
+function resetS4(){const c=document.getElementById('s4callout');if(c){c.style.transition='none';c.classList.remove('revealed');void c.offsetWidth;c.style.transition='';}const h=document.getElementById('s4hint');if(h)h.classList.remove('hidden');}
+function revealS4(){const c=document.getElementById('s4callout');if(!c||c.classList.contains('revealed'))return false;c.classList.add('revealed');const h=document.getElementById('s4hint');if(h)h.classList.add('hidden');return true;}
+
+/* S5b · DT03 Clara Muhammad — reveal séquentiel */
+let s5bStep=0;
+function resetS5b(){
+  s5bStep=0;
+  document.querySelectorAll('#s5b .dt03-item').forEach(it=>{it.style.transition='none';it.classList.remove('revealed');void it.offsetWidth;it.style.transition='';});
+  const f=document.querySelector('#s5b .dt03-final');if(f)f.classList.remove('revealed');
+  const h=document.querySelector('#s5b .dt03-hint');if(h)h.classList.remove('hidden');
+}
+function revealS5b(){
+  const items=document.querySelectorAll('#s5b .dt03-item');
+  const final=document.querySelector('#s5b .dt03-final');
+  if(s5bStep<items.length){
+    items[s5bStep].classList.add('revealed');
+    s5bStep++;
+    if(s5bStep===items.length){
+      if(final)final.classList.add('revealed');
+      const h=document.querySelector('#s5b .dt03-hint');if(h)h.classList.add('hidden');
+    }
+    return true;
+  }
+  return false;
+}
+/* S6 doctrine/Durkheim déplacés vers C2_M3 · index s5b=5 s7=6 s8=7 s9=8 */
+function goSlide(n){const target=Math.max(0,Math.min(n,N-1));if(target===ci)return;slides[ci].classList.remove('on');ci=target;slides[ci].classList.add('on');if(ci===3)resetS4();if(ci===4)resetS5();if(ci===5)resetS5b();if(FLIP_SLIDES.includes(ci))resetFlip(ci);if(ci===7){resetS8();}if(ci===8)resetS9();updateChrome();}
+function handleNext(){if(FLIP_SLIDES.includes(ci)){const sc=document.getElementById(flipIds[ci]);if(sc&&!sc.classList.contains('flipped')){sc.classList.add('flipped');return;}}if(ci===3){if(revealS4())return;}if(ci===4){if(!revealS5())goSlide(ci+1);return;}if(ci===5){if(!revealS5b())goSlide(ci+1);return;}if(ci===7){if(!revealS8())goSlide(ci+1);return;}if(ci===8){if(!revealS9())goSlide(ci+1);return;}goSlide(ci+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();handleNext();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();goSlide(ci-1);}
+  else if(e.key==='Home'){e.preventDefault();goSlide(0);}
+  else if(e.key==='End'){e.preventDefault();goSlide(N-1);}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
+});
+document.getElementById('navPrev').addEventListener('click',e=>{e.stopPropagation();goSlide(ci-1);});
+document.getElementById('navNext').addEventListener('click',e=>{e.stopPropagation();handleNext();});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('.dot')||e.target.closest('.verso-close')||e.target.closest('.nav-btn')||e.target.closest('.s5-noi-floors-list'))return;handleNext();});
+document.getElementById('sc7')?.addEventListener('mouseenter',()=>cur.classList.add('big'));
+document.getElementById('sc7')?.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+/* S5 NOI building — clic légende → étage en lumière */
+(function(){
+  const list=document.getElementById('s5floorsList');
+  const build=document.querySelector('.s5-noi-build');
+  if(!list||!build)return;
+  const floors=build.querySelectorAll('.s5-noi-floor');
+  list.querySelectorAll('span').forEach(span=>{
+    span.addEventListener('click',e=>{
+      e.stopPropagation();
+      const target=span.dataset.floor;
+      const wasActive=span.classList.contains('active');
+      list.querySelectorAll('span').forEach(s=>s.classList.remove('active'));
+      floors.forEach(f=>f.classList.remove('spotlight'));
+      if(wasActive||!target){build.classList.remove('has-active');return;}
+      span.classList.add('active');
+      build.classList.add('has-active');
+      floors.forEach(f=>{if(f.dataset.floor===target)f.classList.add('spotlight');});
+    });
+    span.addEventListener('mouseenter',()=>cur.classList.add('big'));
+    span.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  });
+})();
+updateChrome();
+</script>
+</body>
+</html>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C5 · M7 — Ten-Point Program · anatomie d'un programme révolutionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=League+Spartan:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* === TOKENS TYPO CANONIQUES === */
+:root{
+  --t-cover:clamp(48px,6.8vw,94px);
+  --t-question:clamp(38px,4.8vw,64px);
+  --t-section:clamp(30px,3.8vw,48px);
+  --t-mini:clamp(22px,2.8vw,34px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--cr:#F2EDE4;--cr2:#EAE3D8;--cr3:#D4C9B8;--or:#9A7B2E;--or2:#C4A24A;--or3:#D4B05A;--ink:#0E0C0A;--ink2:#1A1714;--ink3:#3D3730;--serif:'Playfair Display',Georgia,serif;--sans:'League Spartan',sans-serif;--mono:'JetBrains Mono',monospace;--quote:'DM Serif Display',Georgia,serif;--callout:'Source Serif 4',Georgia,serif;}
+html,body{width:100%;height:100%;background:var(--ink);overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;}
+*{cursor:none!important;}
+#cur{position:fixed;z-index:9999;width:8px;height:8px;background:var(--or2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .18s,height .18s;mix-blend-mode:difference;}
+#cur.big{width:38px;height:38px;background:rgba(196,162,74,.25);border:1.5px solid var(--or2);mix-blend-mode:normal;}
+
+/* Chrome bas · Variant B Minimal */
+#prog{position:fixed;bottom:0;left:36px;height:2px;z-index:200;background:linear-gradient(90deg,var(--or2),var(--or3));transition:width .6s cubic-bezier(.22,1,.36,1);border-radius:1px;}
+#prog::after{content:"";position:fixed;bottom:0;left:36px;right:36px;height:1px;background:rgba(212,176,90,.16);z-index:199;}
+#wm{position:fixed;bottom:24px;left:36px;z-index:200;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(212,176,90,.5);}
+#wm strong{color:var(--or2);font-weight:700;}
+#wm #wm-brand{font:inherit;color:inherit;letter-spacing:inherit;}
+#wm #wm-sep{margin:0 6px;color:rgba(212,176,90,.28);font:inherit;letter-spacing:inherit;}
+#wm #wm-loc{font:inherit;color:var(--or2);font-weight:700;letter-spacing:inherit;}
+#counter{position:fixed;bottom:14px;right:36px;z-index:200;font-family:var(--serif);font-style:italic;font-weight:900;font-size:30px;color:var(--or2);line-height:1;letter-spacing:-.02em;}
+#counter sup{font-family:var(--mono);font-size:10px;font-weight:700;color:rgba(212,176,90,.45);letter-spacing:.2em;font-style:normal;margin-left:6px;vertical-align:top;line-height:1.2;}
+#dots,.dot,.dot.on{display:none!important;}
+
+#deck{width:100vw;height:100vh;position:relative;}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .04s;}
+.slide.on{opacity:1;pointer-events:all;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:60px}}
+@keyframes lineGrowW{from{width:0}to{width:380px}}
+@keyframes arrPulse{0%,100%{transform:translateX(4px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+@keyframes numRise{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes paperFloat{0%,100%{transform:translateZ(0) rotate(-1.5deg);}50%{transform:translateZ(4px) rotate(-1.2deg);}}
+
+.kw-or{font-weight:700;font-style:italic;color:var(--or2);}
+.kw-gold{font-weight:900;font-style:italic;color:var(--or2);}
+
+/* ════════════════════════════════════════════════════
+   S1 · COUVERTURE — typographie monumentale
+═══════════════════════════════════════════════════ */
+#s1{background:radial-gradient(ellipse at 50% 40%,#1F1814 0%,#0A0808 75%);overflow:hidden;}
+#s1::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");}
+.s1-stage{text-align:center;position:relative;z-index:2;padding:0 80px;max-width:1400px;}
+.s1-eb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.s1-eb::before,.s1-eb::after{content:"";width:40px;height:1px;background:var(--or2);opacity:.55;}
+.on .s1-eb{animation:fadeIn .55s .15s forwards;}
+.s1-h{font-family:var(--serif);font-weight:900;font-style:italic;font-size:clamp(72px,11vw,164px);line-height:.94;color:var(--cr);margin-top:24px;letter-spacing:-.025em;opacity:0;}
+.on .s1-h{animation:fadeUp 1s .35s forwards;}
+.s1-h .ballot{color:var(--or2);font-style:italic;}
+.s1-h .bullet{color:var(--cr);font-style:italic;}
+.s1-h .or-word{font-family:var(--quote);font-style:italic;font-weight:500;color:rgba(212,176,90,.7);margin:0 .25em;letter-spacing:0;font-size:.85em;vertical-align:.04em;}
+.s1-rule{display:flex;align-items:center;justify-content:center;gap:18px;margin:36px auto 28px;opacity:0;}
+.on .s1-rule{animation:fadeIn .6s 1.15s forwards;}
+.s1-rule-line{width:0;height:1px;background:var(--or2);animation:lineGrowW .8s 1.2s forwards;}
+.s1-rule-dot{width:5px;height:5px;border-radius:50%;background:var(--or2);box-shadow:0 0 16px rgba(196,162,74,.5);}
+.s1-sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,2vw,28px);color:rgba(242,237,228,.85);max-width:760px;margin:0 auto;line-height:1.45;opacity:0;}
+.on .s1-sub{animation:fadeUp .75s 1.35s forwards;}
+.s1-meta{margin-top:48px;display:flex;justify-content:center;gap:0;opacity:0;}
+.on .s1-meta{animation:fadeUp .65s 1.6s forwards;}
+.s1-m{padding:0 36px;border-right:1px solid rgba(212,176,90,.22);}
+.s1-m:last-child{border-right:none;}
+.s1-m label{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;}
+.s1-m span{display:block;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--cr);margin-top:6px;letter-spacing:-.005em;}
+.s1-m span strong{color:var(--or2);font-weight:900;}
+
+/* ════════════════════════════════════════════════════
+   S2 · LE DÉCOR — Cleveland 1964
+═══════════════════════════════════════════════════ */
+#s2{background:var(--ink);overflow:hidden;}
+.s2-frame{position:relative;width:100%;height:100%;display:grid;grid-template-columns:1fr 38%;align-items:center;}
+.s2-left{padding:0 80px 0 112px;max-width:62%;justify-self:start;}
+.s2-eb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s2-eb{animation:fadeIn .5s .2s forwards;}
+.s2-h{font-family:var(--serif);font-size:clamp(38px,4.8vw,64px);font-weight:900;font-style:italic;color:var(--cr);line-height:1.04;letter-spacing:-.02em;margin-top:18px;opacity:0;}
+.on .s2-h{animation:fadeUp .85s .35s forwards;}
+.s2-h em{font-style:italic;font-weight:900;color:var(--or2);}
+.s2-rule{width:48px;height:1.5px;background:var(--or2);margin:28px 0;opacity:0;}
+.on .s2-rule{animation:lineGrow .6s .9s forwards;}
+.s2-body{font-size:18px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.65;max-width:560px;opacity:0;}
+.on .s2-body{animation:fadeUp .7s 1.1s forwards;}
+.s2-body strong{font-weight:700;color:var(--or2);}
+.s2-body em{font-style:italic;color:var(--or2);font-weight:700;}
+.s2-body+.s2-body{margin-top:16px;}
+/* v86o · enrichissement S2 · question pivot + mots-clés or */
+.s2-pivot{margin-top:30px;padding:18px 22px;background:linear-gradient(180deg,rgba(31,26,20,.5),rgba(11,9,7,.3));border-left:3px solid var(--or2);border-radius:0 4px 4px 0;font-family:var(--quote);font-style:italic;font-size:19px;color:#fff;line-height:1.45;max-width:560px;opacity:0;}
+.on .s2-pivot{animation:fadeUp .7s 1.3s forwards;}
+.s2-pivot strong{color:var(--or2);font-weight:700;font-style:italic;}
+.s2-keys{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;opacity:0;}
+.on .s2-keys{animation:fadeIn .6s 1.6s forwards;}
+.s2-key{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);padding:6px 12px;border:1px solid rgba(212,176,90,.42);border-radius:3px;background:rgba(212,176,90,.06);}
+.s2-key::before{content:"→";color:var(--or2);margin-right:8px;}
+.s2-key strong{color:#fff;font-weight:700;}
+.s2-right{position:relative;height:100%;overflow:hidden;background:#1A1714;}
+.s2-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.06);opacity:0;}
+.on .s2-right img{animation:fadeIn 1.5s .25s forwards;opacity:.92;}
+.s2-right::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(14,12,10,.55) 14%,transparent 32%);z-index:2;pointer-events:none;}
+.s2-right::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--or2) 28%,var(--or3) 50%,var(--or2) 72%,transparent);z-index:3;}
+.s2-cap{position:absolute;right:24px;bottom:72px;z-index:4;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(212,176,90,.78);text-transform:uppercase;text-align:right;line-height:1.5;font-weight:700;}
+
+/* ════════════════════════════════════════════════════
+   S3 · LE DOCUMENT — vrai document 3D · perspective forte
+═══════════════════════════════════════════════════ */
+#s3{background:radial-gradient(ellipse at 50% 50%,#1A1612 0%,#0A0808 80%);overflow:hidden;perspective:2400px;perspective-origin:50% 50%;}
+.s3-stage{position:relative;z-index:2;width:100%;max-width:1380px;padding:0 80px;display:grid;grid-template-columns:.85fr 1fr;gap:88px;align-items:center;transform-style:preserve-3d;}
+.s3-left{position:relative;}
+.s3-eb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.s3-eb::before{content:"";width:36px;height:1px;background:var(--or2);opacity:.55;}
+.on .s3-eb{animation:fadeIn .5s .15s forwards;}
+.s3-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(38px,4.8vw,62px);color:var(--cr);line-height:1.05;letter-spacing:-.02em;margin-top:18px;opacity:0;}
+.on .s3-h{animation:fadeUp .8s .3s forwards;}
+.s3-h .kw{color:var(--or2);}
+.s3-d{margin-top:28px;font-size:19px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.7;max-width:480px;opacity:0;}
+.on .s3-d{animation:fadeUp .65s .7s forwards;}
+.s3-d strong{font-weight:700;color:var(--or2);}
+.s3-d em{font-style:italic;color:var(--or2);font-weight:700;}
+/* DOCUMENT 3D — papier crème en perspective forte */
+.s3-doc{position:relative;background:linear-gradient(160deg,#F4ECD8 0%,#E8DEC4 100%);padding:54px 56px 42px;border-radius:2px;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(6deg) translateZ(0);transition:transform .85s cubic-bezier(.22,1,.36,1),box-shadow .55s;opacity:0;box-shadow:0 60px 120px -28px rgba(0,0,0,.95),0 28px 50px -16px rgba(0,0,0,.7),0 0 0 1px rgba(154,123,46,.2) inset;cursor:pointer!important;will-change:transform;}
+.s3-doc::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.0' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");opacity:.10;pointer-events:none;mix-blend-mode:multiply;border-radius:2px;}
+.s3-doc::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--or) 25%,var(--or2) 50%,var(--or) 75%,transparent);}
+.on .s3-doc{animation:s3DocIn 1.1s .55s cubic-bezier(.22,1,.36,1) forwards;}
+@keyframes s3DocIn{from{opacity:0;transform:rotateY(-30deg) rotateX(12deg) translateZ(-60px);}to{opacity:1;transform:rotateY(-12deg) rotateX(6deg) translateZ(0);}}
+.s3-doc:hover{transform:rotateY(-6deg) rotateX(3deg) translateZ(40px);box-shadow:0 80px 160px -28px rgba(0,0,0,1),0 36px 70px -16px rgba(0,0,0,.85),0 0 0 1px rgba(154,123,46,.35) inset;}
+/* DT05 · Highlight progressif sur 3 zones-clés du document Ten-Point (clic) */
+.s3-doc-zone{position:relative;transition:background .55s,box-shadow .55s,padding .35s;border-radius:3px;}
+.s3-doc-zone.hi{background:rgba(212,176,90,.18);box-shadow:0 0 0 6px rgba(212,176,90,.18),0 0 22px rgba(212,176,90,.32);padding:4px 8px;}
+.s3-doc-zone.hi::after{content:"";position:absolute;inset:-2px;border-radius:4px;border:1.5px dashed var(--or2);opacity:.55;animation:s3ZonePulse 1.4s ease-in-out infinite;pointer-events:none;}
+@keyframes s3ZonePulse{0%,100%{opacity:.4;transform:scale(1);}50%{opacity:.85;transform:scale(1.025);}}
+.s3-doc-caption{margin-top:18px;padding:16px 20px;background:linear-gradient(180deg,rgba(31,26,20,.92),rgba(11,9,7,.96));border-left:3px solid var(--or2);border-radius:0 4px 4px 0;font-family:var(--sans);font-weight:300;font-size:15px;color:rgba(255,255,255,.92);line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .55s,transform .55s cubic-bezier(.34,1.56,.64,1);max-width:480px;}
+.s3-doc-caption.show{opacity:1;transform:translateY(0);}
+.s3-doc-caption .cap-tag{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--or2);text-transform:uppercase;margin-bottom:6px;}
+.s3-doc-caption strong{color:var(--or2);font-weight:700;}
+.s3-doc-caption em{color:var(--or2);font-style:italic;font-weight:600;}
+.s3-doc-hint{margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or2);border:1px solid rgba(196,162,74,.32);border-radius:32px;background:rgba(196,162,74,.06);transition:opacity .4s;}
+.s3-doc-hint.hidden{opacity:0;}
+.s3-doc-hint .arr{animation:arrPulse 1.6s ease-in-out infinite;color:var(--or2);}
+.s3-doc-stamp{position:absolute;top:24px;right:28px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;padding:6px 12px;border:1.5px solid var(--or2);border-radius:2px;background:rgba(154,123,46,.06);transform:rotate(3deg);}
+.s3-doc-stamp::before{content:"●";color:var(--or2);margin-right:6px;}
+.s3-doc-tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;}
+.s3-doc-title{font-family:var(--serif);font-style:italic;font-weight:900;font-size:42px;color:#1A1410;line-height:1;margin-top:12px;letter-spacing:-.01em;}
+.s3-doc-title .b{color:var(--or2);}
+.s3-doc-rule{width:48px;height:2px;background:var(--or2);margin:24px 0;}
+.s3-doc-meta{display:grid;grid-template-columns:150px 1fr;gap:14px 22px;}
+.s3-doc-meta dt{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;align-self:start;padding-top:4px;line-height:1.4;}
+.s3-doc-meta dd{font-family:var(--serif);font-style:italic;font-size:18px;color:#1A1410;line-height:1.5;}
+.s3-doc-meta dd strong{color:var(--or2);font-weight:900;font-style:italic;}
+.s3-doc-foot{margin-top:28px;padding-top:18px;border-top:1.5px solid rgba(154,123,46,.32);font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:rgba(90,67,32,.85);text-transform:uppercase;font-weight:700;line-height:1.6;}
+
+/* ════════════════════════════════════════════════════
+   S4 · QUESTION CENTRALE
+═══════════════════════════════════════════════════ */
+#s4{background:var(--ink);}
+.s4-body{max-width:1000px;width:100%;padding:0 96px;}
+.s4-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s4-tag{animation:fadeIn .5s .15s forwards;}
+.s4-tag::before,.s4-tag::after{content:'—';margin:0 12px;opacity:.4;}
+.s4-q{font-family:var(--serif);font-size:var(--t-question);font-weight:900;color:var(--cr);line-height:1.16;margin-top:44px;opacity:0;}
+.on .s4-q{animation:fadeUp .9s .35s forwards;}
+.s4-q em{font-style:italic;color:var(--or2);}
+.s4-divider{display:flex;align-items:center;gap:16px;margin:36px 0;opacity:0;}
+.on .s4-divider{animation:fadeIn .7s .85s forwards;}
+.s4-divider-line{width:48px;height:1px;background:rgba(212,176,90,.35);}
+.s4-divider-text{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);}
+.s4-rep{font-size:19px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.75;max-width:820px;opacity:0;}
+.on .s4-rep{animation:fadeUp .65s 1.0s forwards;}
+.s4-rep strong{font-weight:700;font-style:italic;color:var(--or2);}
+
+/* ════════════════════════════════════════════════════
+   S5 · INDEX DES SIX MOUVEMENTS
+═══════════════════════════════════════════════════ */
+#s5{background:radial-gradient(ellipse at 50% 50%,#1A1612 0%,#0A0808 80%);overflow:hidden;}
+.s5-stage{position:relative;z-index:2;width:100%;max-width:1300px;padding:0 72px;}
+.s5-top{text-align:center;margin-bottom:48px;}
+.s5-eb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.s5-eb::before,.s5-eb::after{content:"";width:40px;height:1px;background:var(--or2);opacity:.55;}
+.on .s5-eb{animation:fadeIn .55s .15s forwards;}
+.s5-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(36px,5vw,62px);color:var(--cr);line-height:1.06;letter-spacing:-.02em;margin-top:18px;opacity:0;}
+.on .s5-h{animation:fadeUp .85s .35s forwards;}
+.s5-h .kw{color:var(--or2);}
+.s5-sub{margin-top:14px;font-family:var(--sans);font-weight:300;font-size:18px;color:rgba(255,255,255,.85);max-width:680px;margin-left:auto;margin-right:auto;line-height:1.6;opacity:0;}
+.on .s5-sub{animation:fadeUp .65s .7s forwards;}
+.s5-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1800px;transform-style:preserve-3d;}
+.s5-op{position:relative;padding:22px 22px 20px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005));border:1px solid rgba(212,176,90,.22);border-radius:5px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(20px) rotateX(6deg);transition:transform .6s cubic-bezier(.34,1.56,.64,1),border-color .35s,box-shadow .4s,background .4s;cursor:pointer!important;}
+.s5-op:hover{transform:translateY(-5px) translateZ(20px);border-color:var(--or2);box-shadow:0 28px 50px -18px rgba(0,0,0,.78),0 0 0 1px rgba(196,162,74,.32);background:linear-gradient(180deg,rgba(232,199,122,.06),rgba(255,255,255,.01));}
+.on .s5-op{animation:fadeUp .65s forwards;}
+.on .s5-op:nth-child(1){animation-delay:.95s;}
+.on .s5-op:nth-child(2){animation-delay:1.05s;}
+.on .s5-op:nth-child(3){animation-delay:1.15s;}
+.on .s5-op:nth-child(4){animation-delay:1.25s;}
+.on .s5-op:nth-child(5){animation-delay:1.35s;}
+.on .s5-op:nth-child(6){animation-delay:1.45s;}
+.s5-op::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or3),transparent);opacity:.5;}
+.s5-op-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:32px;color:var(--or2);line-height:1;letter-spacing:-.02em;}
+.s5-op-num em{font-style:normal;font-weight:700;color:var(--or2);font-size:.6em;margin-left:4px;vertical-align:6px;}
+.s5-op-tag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;}
+.s5-op-h{font-family:var(--serif);font-style:italic;font-weight:700;font-size:18px;color:var(--cr);line-height:1.2;letter-spacing:-.005em;}
+.s5-op-h em{color:var(--or2);font-style:italic;font-weight:900;}
+
+/* ════════════════════════════════════════════════════
+   OP01 — OP06 · FICHE D'OPÉRATION
+═══════════════════════════════════════════════════ */
+.op-slide{background:radial-gradient(ellipse at 30% 20%,#1F1814 0%,#0A0808 70%);overflow:hidden;}
+.op-slide::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,rgba(212,176,90,.03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(212,176,90,.03) 0 1px,transparent 1px 80px);opacity:.4;}
+.op-stage{position:relative;z-index:2;width:100%;max-width:1320px;padding:0 72px;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;}
+.op-left{position:relative;}
+.op-classif{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.32em;color:var(--or2);text-transform:uppercase;padding:5px 12px;border:1px solid rgba(212,176,90,.4);border-radius:2px;display:inline-block;opacity:0;}
+.on .op-classif{animation:fadeIn .5s .15s forwards;}
+.op-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(120px,16vw,200px);line-height:.85;color:var(--or2);letter-spacing:-.04em;margin:18px 0 8px;opacity:0;text-shadow:0 4px 32px rgba(212,176,90,.25);}
+.on .op-num{animation:numRise .9s .25s cubic-bezier(.34,1.56,.64,1) forwards;}
+.op-num sup{font-family:var(--mono);font-size:.13em;font-weight:700;color:rgba(212,176,90,.5);letter-spacing:.22em;font-style:normal;vertical-align:.9em;margin-left:10px;}
+.op-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(34px,4.6vw,52px);color:var(--cr);line-height:1.05;letter-spacing:-.02em;opacity:0;}
+.on .op-h{animation:fadeUp .85s .45s forwards;}
+.op-h em{color:var(--or2);font-style:italic;}
+.op-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+.op-rule{width:42px;height:1.5px;background:var(--or2);margin:24px 0 20px;opacity:0;}
+.on .op-rule{animation:lineGrow .6s .9s forwards;}
+.op-effect{display:grid;grid-template-columns:130px 1fr;gap:20px 28px;}
+.op-effect dt{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;padding-top:6px;opacity:0;transform:translateX(-12px);transition:opacity .55s,transform .55s;}
+.op-effect dt.is-revealed{opacity:1;transform:translateX(0);}
+.op-effect dd{font-family:var(--sans);font-weight:300;font-size:18px;color:rgba(255,255,255,.95);line-height:1.65;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;}
+.op-effect dd.is-revealed{opacity:1;transform:translateY(0);}
+.op-effect dd strong{font-weight:700;font-style:normal;color:var(--or2);}
+.op-right{position:relative;perspective:1200px;perspective-origin:50% 50%;}
+/* Verbatim quote card · paper aesthetic + tilt 3D mouse-follow */
+.op-quote-card{position:relative;background:linear-gradient(180deg,#F4ECD8 0%,#E8DEC4 100%);padding:46px 42px 38px;box-shadow:0 36px 80px -22px rgba(0,0,0,.85),0 6px 20px -4px rgba(0,0,0,.5);transform:rotate(-1.5deg);border-radius:1px;opacity:0;transform-style:preserve-3d;will-change:transform;cursor:pointer!important;transition:box-shadow .35s;}
+.op-quote-card:hover{box-shadow:0 50px 100px -22px rgba(0,0,0,.95),0 12px 30px -4px rgba(0,0,0,.6),0 0 0 1px rgba(154,123,46,.25);}
+.op-quote-card .op-quote-shine{position:absolute;inset:0;background:radial-gradient(circle at var(--shx,50%) var(--shy,50%),rgba(255,255,255,.35) 0%,transparent 45%);opacity:0;pointer-events:none;transition:opacity .3s;mix-blend-mode:overlay;border-radius:1px;}
+.op-quote-card:hover .op-quote-shine{opacity:1;}
+.on .op-quote-card{animation:fadeUp .85s .65s forwards,paperFloat 7s ease-in-out infinite 2s;}
+.op-quote-card::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");opacity:.08;pointer-events:none;mix-blend-mode:multiply;}
+.op-quote-card::after{content:"«";font-family:var(--quote);font-style:italic;font-weight:700;font-size:140px;line-height:.5;color:var(--or2);opacity:.18;position:absolute;top:32px;left:18px;pointer-events:none;}
+.op-quote-mark{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;}
+.op-quote-mark::before{content:"●";color:var(--or2);margin-right:8px;animation:fadeIn 1.2s ease-in-out infinite alternate;}
+.op-quote-text{font-family:var(--quote);font-style:italic;font-weight:500;font-size:clamp(20px,2vw,26px);color:#1A1410;line-height:1.45;margin-top:18px;letter-spacing:-.005em;}
+.op-quote-text strong{font-weight:700;color:var(--or2);font-style:italic;}
+.op-quote-en{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(154,123,46,.32);font-family:var(--quote);font-style:italic;font-weight:400;font-size:15px;color:rgba(26,20,16,.7);line-height:1.5;}
+.op-quote-en::before{content:"EN · verbatim";font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;margin-right:10px;padding:2px 8px;border:1px solid rgba(154,123,46,.4);border-radius:2px;font-style:normal;vertical-align:2px;}
+.op-quote-en strong{font-weight:700;color:var(--or2);font-style:italic;}
+.op-quote-attr{margin-top:18px;padding-top:14px;border-top:1px solid rgba(154,123,46,.4);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--or2);text-transform:uppercase;line-height:1.5;}
+.op-quote-attr strong{color:#5A4320;font-weight:700;}
+/* Diagram strip below quote — agrandi et plus présent */
+.op-diagram{margin-top:28px;padding:22px 28px;background:linear-gradient(135deg,rgba(212,176,90,.10) 0%,rgba(212,176,90,.04) 100%);border:1px solid rgba(212,176,90,.28);border-left:3px solid var(--or2);border-radius:0 4px 4px 0;opacity:0;display:flex;flex-direction:column;gap:12px;}
+.on .op-diagram{animation:fadeUp .55s 1.3s forwards;}
+.op-diag-l{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--or2);text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.op-diag-l::before{content:"";width:24px;height:1px;background:var(--or2);}
+.op-diag-flow{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--cr);flex-wrap:wrap;line-height:1.3;}
+.op-diag-from{color:rgba(255,255,255,.55);font-weight:400;}
+.op-diag-arr{color:var(--or2);font-weight:900;font-style:normal;font-size:28px;line-height:1;}
+.op-diag-to{color:var(--or2);font-weight:900;font-style:italic;font-size:22px;}
+/* Variation papier par op pour rompre la monotonie · v86p ten-point
+   Rotation distincte + couleur d'accent thématique par op pour casser la monotonie
+   (2e fois que le lecteur voit ce pattern op-slide × 6 après C4_M7) */
+#s6 .op-quote-card{transform:rotate(-2deg);background:linear-gradient(180deg,#F4ECD8 0%,#E8DEC4 100%);}
+#s7 .op-quote-card{transform:rotate(1.4deg);background:linear-gradient(180deg,#F4ECD8 0%,#E6D9BD 100%);}
+#s8 .op-quote-card{transform:rotate(-1.0deg);background:linear-gradient(180deg,#F5EED9 0%,#E8DDC0 100%);}
+#s9 .op-quote-card{transform:rotate(1.8deg);background:linear-gradient(180deg,#F2EAD3 0%,#E6DBB9 100%);border:1px solid rgba(192,60,60,.32);}
+#s10 .op-quote-card{transform:rotate(-1.7deg);background:linear-gradient(180deg,#F5ECD4 0%,#E5D7B5 100%);}
+#s11 .op-quote-card{transform:rotate(2.2deg);background:linear-gradient(180deg,#F0E6CC 0%,#DBCFA9 100%);border:1px solid rgba(154,123,46,.4);}
+/* Couleur d'accent par op (or pour freedom, rouge pour police/refus, chaud pour éducation/réparation) */
+#s6 .op-num{color:var(--or2);text-shadow:0 4px 32px rgba(212,176,90,.28);}
+#s6 .op-h em,#s6 .op-classif{color:var(--or2);}
+#s7 .op-num{color:#D49B5C;text-shadow:0 4px 32px rgba(212,155,92,.22);}
+#s7 .op-h em{color:#D49B5C;}
+#s10 .op-num{color:#B79656;text-shadow:0 4px 32px rgba(183,150,86,.22);}
+#s10 .op-h em{color:#B79656;}
+#s11 .op-num{color:var(--or2);text-shadow:0 4px 32px rgba(196,162,74,.28);}
+/* OP04 refus carcéral · accent rouge (police brutality) */
+#s9 .op-num{color:#C84545!important;text-shadow:0 4px 32px rgba(200,69,69,.32)!important;}
+#s9 .op-h em{color:#C84545!important;}
+#s9 .op-rule{background:#C84545!important;}
+#s9 .op-effect dd strong{color:#C84545!important;}
+#s9 .op-quote-text strong{color:#C84545!important;}
+/* OP03 éducation décolonisée · accent chaud (déjà sur fond crème) */
+#s8 .op-num{color:#B07A2E;text-shadow:0 4px 32px rgba(176,122,46,.24);}
+/* OP icon — pictogramme distinct par op dans le bandeau classification */
+.op-classif{display:inline-flex;align-items:center;gap:10px;}
+.op-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--or2);flex-shrink:0;}
+.op-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ════════════════════════════════════════════════════
+   DT06 · COMPOSANT cite-toggle (badge EN/FR)
+═══════════════════════════════════════════════════ */
+.cite-wrap{position:relative;}
+.cite-toggle{position:absolute;top:10px;right:10px;z-index:5;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2);background:rgba(154,123,46,.08);padding:4px 9px;border:1px solid var(--or2);border-radius:3px;cursor:pointer!important;user-select:none;transition:background .25s,color .25s,transform .2s;}
+.cite-toggle:hover{background:var(--or2);color:#F4ECD8;transform:translateY(-1px);}
+.cite-toggle[data-lang="EN"]{color:#F4ECD8;background:var(--or2);}
+.cite-fr,.cite-en{transition:opacity .35s ease-in-out;}
+.cite-en{display:none;}
+.cite-wrap[data-lang="EN"] .cite-fr{display:none;}
+.cite-wrap[data-lang="EN"] .cite-en{display:block;animation:fadeIn .35s ease-in-out forwards;}
+/* Variante dark (S12) */
+.cite-toggle.dark{color:var(--or2);background:rgba(212,176,90,.06);border-color:rgba(212,176,90,.5);}
+.cite-toggle.dark:hover{background:var(--or2);color:var(--ink);}
+.cite-toggle.dark[data-lang="EN"]{background:var(--or2);color:var(--ink);}
+
+/* ════════════════════════════════════════════════════
+   S12 · DEUX ACTES — Ten Points 1966 ↔ M4BL 2016 (reveal au clic · DT07)
+═══════════════════════════════════════════════════ */
+#s12{background:var(--ink);overflow:hidden;}
+#s12::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(196,162,74,.05),transparent 70%);}
+.s12-frame{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;}
+.s12-act1{flex:1;display:flex;align-items:center;justify-content:center;padding:80px 80px 40px;position:relative;background:var(--ink);transition:flex .7s cubic-bezier(.22,1,.36,1);}
+.s12-act1-inner{max-width:1180px;width:100%;}
+.s12-tag2{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.s12-tag2::before{content:"";width:38px;height:1px;background:var(--or2);}
+.s12-tag2 strong{color:var(--or2);font-weight:700;}
+.on .s12-tag2{animation:fadeIn .55s .15s forwards;}
+.s12-act1 .cite-wrap{margin-top:26px;opacity:0;}
+.on .s12-act1 .cite-wrap{animation:fadeUp .8s .4s forwards;}
+.s12-q1{font-family:var(--quote);font-style:italic;font-weight:400;font-size:clamp(26px,3vw,42px);color:var(--cr);line-height:1.25;letter-spacing:-.012em;max-width:1100px;}
+.s12-q1::before{content:"«";font-family:var(--serif);font-style:italic;font-weight:900;font-size:60px;color:var(--or2);line-height:.5;margin-right:8px;vertical-align:-.04em;}
+.s12-q1::after{content:"»";font-family:var(--serif);font-style:italic;font-weight:900;font-size:60px;color:var(--or2);line-height:.5;margin-left:6px;vertical-align:-.04em;}
+.s12-q1 strong{font-weight:700;color:var(--or2);font-style:italic;}
+.s12-q1-en{font-family:var(--quote);font-style:italic;font-weight:400;font-size:clamp(20px,2.2vw,28px);color:rgba(242,237,228,.78);line-height:1.35;letter-spacing:-.005em;max-width:1100px;}
+.s12-q1-en strong{color:var(--or2);font-weight:700;font-style:italic;}
+.s12-hint{margin-top:30px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:12px;transition:opacity .35s;}
+.s12-hint::after{content:"→";font-family:var(--serif);font-style:italic;font-size:20px;color:var(--or2);margin-left:4px;animation:arrPulse 1.4s ease-in-out infinite;}
+.on .s12-hint{animation:fadeIn .55s 1.2s forwards;}
+.s12-frame.act2-on .s12-hint{opacity:0!important;pointer-events:none;}
+/* Acte 2 — bandeau crème en bas, masqué d'office, révélé au clic */
+.s12-act2{height:0;overflow:hidden;background:linear-gradient(180deg,#F4ECD8 0%,#E5D7B5 100%);transition:height .75s cubic-bezier(.22,1,.36,1);position:relative;}
+.s12-frame.act2-on .s12-act2{height:46%;}
+.s12-frame.act2-on .s12-act1{flex:0 0 54%;padding-bottom:30px;}
+.s12-act2::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.s12-act2-inner{max-width:1180px;width:100%;margin:0 auto;padding:36px 80px 30px;display:flex;flex-direction:column;gap:14px;height:100%;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .55s .25s,transform .55s .25s;}
+.s12-frame.act2-on .s12-act2-inner{opacity:1;transform:translateY(0);}
+.s12-act2-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);display:inline-flex;align-items:center;gap:12px;}
+.s12-act2-tag::before{content:"";width:32px;height:1px;background:var(--or2);}
+.s12-act2-tag strong{color:#5A4320;}
+.s12-q2{font-family:var(--quote);font-style:italic;font-weight:400;font-size:clamp(22px,2.4vw,32px);color:#1A1410;line-height:1.3;letter-spacing:-.01em;position:relative;}
+.s12-q2 strong{font-weight:700;color:var(--or2);font-style:italic;}
+.s12-q2-en{font-family:var(--quote);font-style:italic;font-weight:400;font-size:clamp(17px,1.8vw,21px);color:rgba(26,20,16,.7);line-height:1.4;}
+.s12-q2-en strong{color:var(--or2);font-weight:700;font-style:italic;}
+.s12-sign{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;margin-top:4px;}
+.s12-sign::before{content:"";width:28px;height:1px;background:var(--or2);}
+.s12-sign strong{color:#5A4320;}
+/* Legacy S12 styles préservés pour rétro-compat (non utilisés mais conservés) */
+.s12-stage{position:relative;z-index:2;width:100%;max-width:1280px;padding:0 72px;}
+.s12-top{text-align:center;margin-bottom:42px;}
+.s12-eb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.s12-eb::before,.s12-eb::after{content:"";width:40px;height:1px;background:var(--or2);opacity:.55;}
+.on .s12-eb{animation:fadeIn .55s .15s forwards;}
+.s12-h{font-family:var(--serif);font-weight:900;font-style:italic;font-size:clamp(34px,4.4vw,54px);color:var(--cr);line-height:1.08;letter-spacing:-.02em;margin-top:18px;opacity:0;}
+.on .s12-h{animation:fadeUp .85s .35s forwards;}
+.s12-h em{font-style:italic;color:var(--or2);}
+.s12-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+.s12-time{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;align-items:stretch;max-width:1100px;margin:0 auto;}
+.s12-side{position:relative;padding:34px 32px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(212,176,90,.28);border-radius:6px;text-align:left;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(24px);transition:transform .55s,box-shadow .4s,border-color .4s;}
+.on .s12-side.l{animation:fadeUp .85s .55s forwards;}
+.on .s12-side.r{animation:fadeUp .85s .75s forwards;}
+.s12-side:hover{border-color:var(--or2);box-shadow:0 30px 60px -22px rgba(0,0,0,.8),0 0 0 1px rgba(196,162,74,.3);transform:translateY(-4px);}
+.s12-side::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or3) 50%,transparent);opacity:.6;}
+.s12-side-date{font-family:var(--serif);font-style:italic;font-weight:900;font-size:42px;color:var(--or2);line-height:1;letter-spacing:-.02em;}
+.s12-side-date em{font-style:normal;font-weight:400;color:rgba(212,176,90,.55);font-size:.5em;letter-spacing:.04em;}
+.s12-side-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--or2);text-transform:uppercase;}
+.s12-side-h{font-family:var(--serif);font-style:italic;font-weight:900;font-size:24px;color:var(--cr);line-height:1.15;letter-spacing:-.01em;}
+.s12-side-q{font-family:var(--quote);font-style:italic;font-weight:500;font-size:16px;color:rgba(255,255,255,.92);line-height:1.55;padding:12px 14px;background:rgba(196,162,74,.06);border-left:2px solid var(--or2);border-radius:0 3px 3px 0;}
+.s12-side-q strong{font-weight:700;color:var(--or2);font-style:italic;}
+.s12-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;}
+.on .s12-arrow{animation:fadeIn .7s 1s forwards;}
+.s12-arrow-l{width:1px;flex:1;background:linear-gradient(180deg,transparent,var(--or2) 50%,transparent);min-height:24px;}
+.s12-arrow-m{font-family:var(--serif);font-style:italic;font-weight:900;font-size:18px;color:var(--or2);padding:14px 0;text-align:center;line-height:1.1;}
+.s12-arrow-m em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(212,176,90,.55);text-transform:uppercase;margin-top:6px;}
+.s12-foot{margin-top:36px;text-align:center;font-family:var(--sans);font-weight:300;font-size:18px;color:rgba(255,255,255,.95);max-width:780px;margin-left:auto;margin-right:auto;line-height:1.65;opacity:0;}
+.on .s12-foot{animation:fadeUp .65s 1.15s forwards;}
+.s12-foot strong{font-weight:700;color:var(--or2);font-style:normal;}
+
+/* ════════════════════════════════════════════════════
+   S13 · SYNTHÈSE
+═══════════════════════════════════════════════════ */
+#s13{background:var(--ink);}
+.s13-body{max-width:1180px;width:100%;padding:0 80px;}
+.s13-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);opacity:0;}
+.on .s13-tag{animation:fadeIn .5s .15s forwards;}
+.s13-h{font-family:var(--serif);font-size:clamp(30px,3.8vw,48px);font-weight:900;font-style:italic;letter-spacing:-.015em;color:var(--cr);line-height:1.15;margin-top:20px;opacity:0;}
+.on .s13-h{animation:fadeUp .75s .3s forwards;}
+.s13-h em{font-style:italic;color:var(--or2);}
+.s13-h strong{color:var(--or2);font-weight:900;}
+.s13-rule{width:0;height:1px;background:rgba(212,176,90,.3);margin:28px 0;}
+.on .s13-rule{animation:lineGrow .6s .76s forwards;}
+.s13-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.s13-card{padding:30px 28px 26px;background:rgba(196,162,74,.04);border:1px solid rgba(196,162,74,.16);border-radius:4px;position:relative;display:flex;flex-direction:column;gap:13px;opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s,border-color .35s,box-shadow .35s,background .35s;cursor:pointer!important;}
+.s13-card.revealed{opacity:1!important;transform:translateY(0)!important;}
+.s13-card:hover{border-color:var(--or2);box-shadow:0 28px 54px -22px rgba(196,162,74,.48),inset 0 1px 0 rgba(196,162,74,.18);background:linear-gradient(180deg,#241F18 0%,#15110D 100%);transform:translateY(-4px);}
+.s13-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);opacity:.6;}
+.s13-card-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or2);}
+.s13-card-h{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--cr);line-height:1.18;letter-spacing:-.005em;}
+.s13-card-h em{font-style:italic;color:var(--or2);}
+.s13-card-d{font-size:18px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.65;}
+.s13-card-d strong{font-weight:700;color:var(--or2);font-style:italic;}
+
+/* ════════════════════════════════════════════════════
+   PIVOT FIN DE COURS — préservé
+═══════════════════════════════════════════════════ */
+#sPivot{background:radial-gradient(ellipse at 50% 30%,#1A1714 0%,#0A0808 70%);overflow:hidden;perspective:1800px;}
+#sPivot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(196,162,74,.07),transparent 60%);}
+.pv-stage{width:100%;max-width:1280px;padding:0 56px;position:relative;z-index:2;text-align:center;}
+.pv-eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--or2);opacity:0;display:inline-flex;align-items:center;gap:14px;}
+.pv-eyebrow::before,.pv-eyebrow::after{content:"";width:40px;height:1px;background:var(--or2);opacity:.55;}
+.on .pv-eyebrow{animation:fadeIn .55s .15s forwards;}
+.pv-h{font-family:var(--serif);font-size:clamp(32px,4.4vw,58px);font-weight:900;font-style:italic;color:#FFFFFF;line-height:1.08;letter-spacing:-.02em;margin-top:18px;opacity:0;}
+.on .pv-h{animation:fadeUp .85s .35s forwards;}
+.pv-h em{color:var(--or2);font-style:italic;}
+.pv-h strong{color:var(--or2);font-weight:900;font-style:normal;}
+.pv-rule{width:0;height:1px;background:rgba(212,176,90,.5);margin:30px auto 36px;opacity:0;}
+.on .pv-rule{animation:lineGrow .6s .9s forwards;}
+.pv-dual{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;align-items:stretch;max-width:1100px;margin:0 auto;perspective:1800px;transform-style:preserve-3d;}
+.pv-card{position:relative;padding:38px 32px 30px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(212,176,90,.28);border-radius:6px;text-align:left;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(28px) rotateX(8deg);transition:transform .8s cubic-bezier(.34,1.56,.64,1),box-shadow .55s,border-color .35s;transform-style:preserve-3d;will-change:transform;}
+.on .pv-card.pv-left{animation:pvCardIn .85s .55s cubic-bezier(.34,1.56,.64,1) forwards;}
+.on .pv-card.pv-right{animation:pvCardIn .85s .75s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes pvCardIn{from{opacity:0;transform:translateY(28px) rotateX(8deg);}to{opacity:1;transform:translateY(0) rotateX(0);}}
+.pv-card:hover{transform:translateY(-8px) translateZ(40px);border-color:var(--or2);box-shadow:0 40px 80px -22px rgba(0,0,0,.85),0 0 0 1px rgba(196,162,74,.35);}
+.pv-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);}
+.pv-card-photo{width:100%;height:180px;overflow:hidden;border-radius:4px;background:var(--ink2);position:relative;}
+.pv-card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.05);opacity:.88;}
+.pv-card-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,12,10,.4));pointer-events:none;}
+.pv-card-meta{display:flex;flex-direction:column;gap:6px;}
+.pv-card-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or2);}
+.pv-card-name{font-family:var(--serif);font-style:italic;font-weight:900;font-size:32px;line-height:1;color:#FFFFFF;letter-spacing:-.015em;}
+.pv-card-rule{width:36px;height:1.5px;background:var(--or2);}
+.pv-card-thesis{font-size:15.5px;font-weight:300;color:rgba(255,255,255,.95);line-height:1.6;}
+.pv-card-thesis strong{font-weight:700;color:var(--or2);}
+.pv-card-thesis em{color:var(--or2);font-style:italic;font-weight:700;}
+.pv-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;}
+.on .pv-arrow{animation:fadeIn .7s 1s forwards;}
+.pv-arrow-line{width:1px;flex:1;background:linear-gradient(180deg,transparent,var(--or2) 50%,transparent);min-height:20px;}
+.pv-arrow-mid{font-family:var(--serif);font-style:italic;font-weight:900;font-size:24px;color:var(--or2);padding:14px 0;}
+.pv-foot{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:18px;color:rgba(255,255,255,.95);max-width:680px;margin-left:auto;margin-right:auto;line-height:1.5;opacity:0;}
+.on .pv-foot{animation:fadeUp .55s 1.05s forwards;}
+.pv-foot strong{color:var(--or2);font-weight:700;font-style:normal;}
+.pv-pass{margin-top:42px;display:inline-flex;align-items:center;gap:24px;padding:18px 28px;background:rgba(196,162,74,.06);border:1px solid var(--or2);border-radius:5px;opacity:0;cursor:pointer!important;transition:all .35s;}
+.on .pv-pass{animation:fadeUp .65s 1.3s forwards;}
+.pv-pass:hover{background:rgba(196,162,74,.12);box-shadow:0 14px 32px -10px rgba(196,162,74,.35);transform:translateY(-3px);}
+.pv-pass-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:48px;color:var(--or2);line-height:1;letter-spacing:-.03em;}
+.pv-pass-divider{width:1px;height:42px;background:var(--or2);opacity:.5;}
+.pv-pass-meta{text-align:left;display:flex;flex-direction:column;gap:4px;}
+.pv-pass-tag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);}
+.pv-pass-title{font-family:var(--serif);font-style:italic;font-weight:700;font-size:18px;color:#FFFFFF;line-height:1.15;}
+.pv-pass-arr{font-family:var(--serif);font-style:italic;font-weight:900;font-size:24px;color:var(--or2);animation:arrPulse 1.8s ease-in-out infinite;}
+
+/* NAV BUTTONS */
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:201;width:54px;height:54px;border-radius:50%;background:rgba(20,18,15,.55);border:1px solid rgba(196,162,74,.35);display:flex;align-items:center;justify-content:center;cursor:pointer!important;transition:all .28s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(10px);opacity:.55;}
+.nav-btn:hover{opacity:1;background:rgba(154,123,46,.22);border-color:var(--or2);transform:translateY(-50%) scale(1.08);box-shadow:0 4px 24px -6px rgba(196,162,74,.35);}
+.nav-btn svg{width:20px;height:20px;stroke:var(--or2);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.nav-prev{left:22px;}.nav-next{right:22px;}
+
+/* ════════════════════════════════════════════════════
+   CREAM RHYTHM · Doc Vivant alternance ink ↔ crème
+   S2 décor · S5 index · S8+S9 OP03+04 doctrine · S12 écho
+═══════════════════════════════════════════════════ */
+/* S2 LE DÉCOR — crème */
+#s2{background:var(--cr);overflow:hidden;}
+#s2 .s2-grain,#s2::before{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");content:"";}
+#s2 .s2-eb{color:var(--or2);}
+#s2 .s2-h{color:var(--ink);}
+#s2 .s2-h em{color:var(--or2);}
+#s2 .s2-rule{background:var(--or2);}
+#s2 .s2-body{color:var(--ink3);}
+#s2 .s2-body strong{color:var(--or2);}
+#s2 .s2-body em{color:var(--or2);}
+/* Photo column reste avec gradient crème */
+#s2 .s2-right::before{background:linear-gradient(90deg,var(--cr) 0%,rgba(242,237,228,.55) 14%,transparent 32%);}
+
+/* S5 INDEX 6 MOUVEMENTS — crème */
+#s5{background:var(--cr);overflow:hidden;}
+#s5::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");}
+#s5 .s5-eb{color:var(--or2);}
+#s5 .s5-eb::before,#s5 .s5-eb::after{background:var(--or2);}
+#s5 .s5-h{color:var(--ink);}
+#s5 .s5-h .kw{color:var(--or2);}
+#s5 .s5-sub{color:var(--ink3);}
+#s5 .s5-op{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,250,240,.5));border:1px solid rgba(154,123,46,.28);box-shadow:0 14px 30px -18px rgba(46,30,8,.32);}
+#s5 .s5-op:hover{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,250,240,.6));border-color:var(--or2);box-shadow:0 28px 50px -18px rgba(46,30,8,.42);}
+#s5 .s5-op::before{background:linear-gradient(90deg,transparent,var(--or2) 30%,var(--or3) 50%,var(--or2) 70%,transparent);opacity:.7;}
+#s5 .s5-op-num{color:var(--or2);}
+#s5 .s5-op-num em{color:rgba(154,123,46,.5);}
+#s5 .s5-op-tag{color:var(--or2);}
+#s5 .s5-op-h{color:var(--ink);}
+#s5 .s5-op-h em{color:var(--or2);}
+
+/* S8 + S9 · OP03 + OP04 doctrine — crème */
+#s8.op-slide,#s9.op-slide{background:radial-gradient(ellipse at 30% 20%,#F5EFE0 0%,var(--cr) 70%);}
+#s8.op-slide::before,#s9.op-slide::before{background-image:repeating-linear-gradient(90deg,rgba(154,123,46,.04) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(154,123,46,.04) 0 1px,transparent 1px 80px);opacity:.5;}
+#s8 .op-classif,#s9 .op-classif{color:var(--or2);border-color:rgba(154,123,46,.4);background:rgba(154,123,46,.06);}
+#s8 .op-icon,#s9 .op-icon{color:var(--or2);}
+#s8 .op-num,#s9 .op-num{color:var(--or2);text-shadow:0 4px 24px rgba(212,176,90,.2);}
+#s8 .op-num sup,#s9 .op-num sup{color:rgba(154,123,46,.5);}
+#s8 .op-h,#s9 .op-h{color:var(--ink);}
+#s8 .op-h em,#s9 .op-h em{color:var(--or2);}
+#s8 .op-h strong,#s9 .op-h strong{color:var(--or2);}
+#s8 .op-rule,#s9 .op-rule{background:var(--or2);}
+#s8 .op-effect dt,#s9 .op-effect dt{color:var(--or2);}
+#s8 .op-effect dd,#s9 .op-effect dd{color:var(--ink3);}
+#s8 .op-effect dd strong,#s9 .op-effect dd strong{color:var(--or2);}
+/* Quote card noir/doré sur cream slide (override texte sépia → cream/gold) */
+#s8 .op-quote-card,#s9 .op-quote-card{background:linear-gradient(180deg,#1F1814 0%,#0A0805 100%)!important;border:1px solid var(--or2);box-shadow:0 36px 80px -22px rgba(0,0,0,.85),0 6px 20px -4px rgba(0,0,0,.5);}
+#s8 .op-quote-card:hover,#s9 .op-quote-card:hover{box-shadow:0 50px 100px -22px rgba(0,0,0,.95),0 12px 30px -4px rgba(0,0,0,.6),0 0 0 1px rgba(196,162,74,.4);}
+#s8 .op-quote-card::after,#s9 .op-quote-card::after{color:var(--or2);opacity:.22;}
+#s8 .op-quote-mark,#s9 .op-quote-mark{color:var(--or2);}
+#s8 .op-quote-mark::before,#s9 .op-quote-mark::before{color:#D44A4A;}
+#s8 .op-quote-text,#s9 .op-quote-text{color:var(--cr);}
+#s8 .op-quote-text strong,#s9 .op-quote-text strong{color:var(--or2);}
+#s8 .op-quote-en,#s9 .op-quote-en{color:rgba(242,237,228,.7);border-top-color:rgba(212,176,90,.3);}
+#s8 .op-quote-en::before,#s9 .op-quote-en::before{color:var(--or2);border-color:rgba(212,176,90,.4);}
+#s8 .op-quote-en strong,#s9 .op-quote-en strong{color:var(--or2);}
+#s8 .op-quote-attr,#s9 .op-quote-attr{color:var(--or2);border-top-color:rgba(212,176,90,.3);}
+#s8 .op-quote-attr strong,#s9 .op-quote-attr strong{color:#FFFFFF;}
+/* Diagram cream variant */
+#s8 .op-diagram,#s9 .op-diagram{background:linear-gradient(135deg,rgba(154,123,46,.12),rgba(154,123,46,.04));border:1px solid rgba(154,123,46,.32);border-left:3px solid var(--or2);}
+#s8 .op-diag-l,#s9 .op-diag-l{color:var(--or2);}
+#s8 .op-diag-l::before,#s9 .op-diag-l::before{background:var(--or2);}
+#s8 .op-diag-flow,#s9 .op-diag-flow{color:var(--ink);}
+#s8 .op-diag-from,#s9 .op-diag-from{color:rgba(61,55,48,.6);}
+#s8 .op-diag-arr,#s9 .op-diag-arr{color:var(--or2);}
+#s8 .op-diag-to,#s9 .op-diag-to{color:var(--or2);}
+
+/* S12 L'ÉCHO — DT07 deux-actes · override : on retire le fond crème global,
+   l'acte 1 reste ink (lu d'office), l'acte 2 (crème) est révélé au clic.
+   La règle override précédente (cream rhythm) est neutralisée ici. */
+#s12{background:var(--ink);overflow:hidden;}
+#s12::before-old{content:none;}
+#s12 .s12-eb{color:var(--or2);}
+#s12 .s12-eb::before,#s12 .s12-eb::after{background:var(--or2);}
+#s12 .s12-h{color:var(--ink);}
+#s12 .s12-h em{color:var(--or2);}
+#s12 .s12-h strong{color:var(--or2);}
+#s12 .s12-side{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,250,240,.5));border:1px solid rgba(154,123,46,.3);box-shadow:0 18px 36px -18px rgba(46,30,8,.35);}
+#s12 .s12-side:hover{border-color:var(--or2);box-shadow:0 30px 60px -22px rgba(46,30,8,.5),0 0 0 1px rgba(154,123,46,.3);}
+#s12 .s12-side::before{background:linear-gradient(90deg,transparent,var(--or2) 50%,transparent);opacity:.7;}
+#s12 .s12-side-date{color:var(--or2);}
+#s12 .s12-side-date em{color:rgba(154,123,46,.55);}
+#s12 .s12-side-tag{color:var(--or2);}
+#s12 .s12-side-h{color:var(--ink);}
+#s12 .s12-side-q{background:rgba(154,123,46,.06);color:var(--ink3);border-left-color:var(--or2);}
+#s12 .s12-side-q strong{color:var(--or2);}
+#s12 .s12-arrow-l{background:linear-gradient(180deg,transparent,var(--or2) 50%,transparent);}
+#s12 .s12-arrow-m{color:var(--or2);}
+#s12 .s12-arrow-m em{color:rgba(154,123,46,.6);}
+#s12 .s12-foot{color:var(--ink3);}
+#s12 .s12-foot strong{color:var(--or2);}
+
+/* === v79.4 · M7 docs vivants · règle systématique === */
+
+/* 1 · S4 Question d'analyse · fond crème + ink */
+#s4{background:linear-gradient(180deg,#FBF7EC 0%,var(--cr) 100%)!important;overflow:hidden;}
+#s4::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");opacity:.04;pointer-events:none;mix-blend-mode:multiply;z-index:0;}
+#s4 .s4-body{position:relative;z-index:2;}
+#s4 .s4-tag{color:var(--or2)!important;}
+#s4 .s4-tag::before, #s4 .s4-tag::after{color:rgba(154,123,46,.35)!important;}
+#s4 .s4-q{color:var(--ink)!important;}
+#s4 .s4-q em{color:var(--or2)!important;}
+#s4 .s4-divider-line{background:rgba(154,123,46,.4)!important;}
+#s4 .s4-divider-text{color:var(--or2)!important;}
+#s4 .s4-rep{color:var(--ink3)!important;}
+#s4 .s4-rep strong{color:var(--or2)!important;font-style:italic;}
+
+/* 2 · op-diagram (encadré bas slides ops) · fond crème pour casser noir-sur-noir */
+.op-diagram{background:linear-gradient(180deg,#FBF7EC 0%,#EFE5D0 100%)!important;border:1px solid rgba(154,123,46,.34)!important;border-left:3px solid var(--or2)!important;color:var(--ink)!important;box-shadow:0 14px 32px -12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.85)!important;}
+.op-diagram .op-diag-l{color:var(--or2)!important;}
+.op-diagram .op-diag-flow{color:var(--ink3)!important;}
+.op-diagram .op-diag-from{color:var(--ink3)!important;}
+.op-diagram .op-diag-arr{color:var(--or2)!important;}
+.op-diagram .op-diag-to{color:var(--or2)!important;font-weight:700;font-style:italic;}
+.op-diagram strong{color:var(--or2)!important;}
+.op-diagram em{color:var(--or2)!important;}
+
+/* Pattern D-doc · fond crème + cards noires · watermark numéro outline · signature doc vivant */
+#s13{background:linear-gradient(180deg,#FBF7EC 0%,#F2EDE4 100%)!important;}
+#s13::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");opacity:.04;pointer-events:none;mix-blend-mode:multiply;}
+.s13-body,.s13-stage{position:relative;z-index:2;}
+.s13-tag{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--or2);}
+.s13-h{font-family:var(--serif);font-size:clamp(30px,3.8vw,48px);font-weight:900;font-style:italic;color:var(--ink);margin-top:14px;line-height:1.1;letter-spacing:-.015em;}
+.s13-h em{font-style:italic;color:var(--or2);}
+.s13-h strong{font-weight:900;color:var(--or2);}
+.s13-rule{width:60px;height:2px;background:var(--or2);margin:24px auto;}
+.s13-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.s13-card{position:relative;background:linear-gradient(180deg,#1F1A14 0%,#0E0C0A 100%);border:1px solid rgba(212,176,90,.42);color:#FFFFFF;padding:32px 26px 28px;text-align:left;opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s cubic-bezier(.34,1.56,.64,1),border-color .4s,box-shadow .45s;cursor:pointer!important;pointer-events:none;min-height:280px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 50px -16px rgba(60,40,15,.4),0 8px 18px -6px rgba(60,40,15,.25);}
+.s13-card.revealed{pointer-events:auto;opacity:1;transform:translateY(0);border-color:var(--or2);box-shadow:0 36px 90px -22px rgba(60,40,15,.6),0 0 60px rgba(196,162,74,.35);}
+.s13-card.revealed::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or2),transparent);z-index:3;}
+.s13-card-wm{position:absolute;bottom:-22px;right:-10px;font-family:var(--serif);font-style:italic;font-weight:900;font-size:170px;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(212,176,90,.25);pointer-events:none;letter-spacing:-.03em;transition:-webkit-text-stroke .5s;}
+.s13-card.revealed .s13-card-wm{-webkit-text-stroke:1.5px rgba(232,199,122,.55);}
+.s13-card-eb{position:relative;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);z-index:2;margin-bottom:4px;}
+.s13-card-tag{position:relative;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.24em;color:var(--or2);text-transform:uppercase;z-index:2;}
+.s13-card-h{position:relative;font-family:var(--serif);font-style:italic;font-weight:700;font-size:23px;color:#FFFFFF;line-height:1.2;letter-spacing:-.01em;margin-top:8px;z-index:2;}
+.s13-card-h em{color:var(--or2);font-style:italic;}
+.s13-card-rule{width:36px;height:1.5px;background:var(--or2);margin:14px 0;position:relative;z-index:2;}
+.s13-card-d{position:relative;font-family:var(--sans);font-size:17px;color:rgba(255,255,255,.92);line-height:1.7;font-weight:300;z-index:2;}
+.s13-card-d strong{color:var(--or2);font-weight:700;}
+#s13 .s13-next{color:var(--or2)!important;}
+#s13 .s13-next .arr{color:var(--or2)!important;}
+#s13 .s13-next-label{color:var(--ink)!important;font-weight:700;}
+
+/* === END v79.4 === */
+</style>
+<style id="lar-components">
+/* ═══════════════════════════════════════════════════════════
+   LAR-COMPONENTS · Système encadrés unifié cross-cours
+   (injecté · documentation: cours/intro/encadres-audit.html)
+═══════════════════════════════════════════════════════════ */
+
+/* .lar-callout-cons — Conséquence analytique légère
+   Usage: <div class="lar-callout-cons" data-label="Effet">
+            <span class="lar-callout-cons-text">…</span>
+          </div>
+   Labels: Conséquence (défaut) · Effet · Levier · Tension · Limite · Pont · Source · Méthode */
+.lar-callout-cons{margin-top:22px;padding-top:18px;border-top:1px solid rgba(154,123,46,.45);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+.lar-callout-cons::before{content:"Conséquence";flex-shrink:0;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);padding:6px 11px;border:1px solid rgba(212,176,90,.55);background:rgba(196,162,74,.08);}
+.lar-callout-cons[data-label="Effet"]::before{content:"Effet";}
+.lar-callout-cons[data-label="Levier"]::before{content:"Levier";}
+.lar-callout-cons[data-label="Tension"]::before{content:"Tension";}
+.lar-callout-cons[data-label="Limite"]::before{content:"Limite";}
+.lar-callout-cons[data-label="Pont"]::before{content:"Pont";}
+.lar-callout-cons[data-label="Source"]::before{content:"Source";}
+.lar-callout-cons[data-label="Méthode"]::before{content:"Méthode";}
+.lar-callout-cons[data-label="Bilan"]::before{content:"Bilan";}
+.lar-callout-cons[data-label="Stratégie"]::before{content:"Stratégie";}
+.lar-callout-cons[data-label="Coût"]::before{content:"Coût";}
+.lar-callout-cons-text{flex:1;min-width:280px;font-family:var(--callout,'Source Serif 4',Georgia,serif);font-style:italic;font-size:17px;color:var(--ink,#0E0C0A);line-height:1.55;}
+.on-dark .lar-callout-cons-text,[data-tone="dark"] .lar-callout-cons-text{color:rgba(255,255,255,.92);}
+.lar-callout-cons-text strong{color:var(--or2,#C4A24A);font-weight:700;font-style:normal;}
+.lar-callout-cons-text em{color:var(--or2,#C4A24A);font-style:italic;font-weight:700;}
+
+/* .lar-quote-attr — Citation attribuée premium
+   Variante .no-paper = sobre barre verticale or (académique)
+   Usage:
+     <div class="lar-quote-attr [no-paper]">
+       <div class="lar-quote-attr-mark">Verbatim · …</div>
+       <p class="lar-quote-attr-text">« … »</p>
+       <div class="lar-quote-attr-attr">Auteur · <strong>Source · Année</strong></div>
+     </div>
+*/
+.lar-quote-attr{position:relative;background:linear-gradient(180deg,#F4ECD8 0%,#E8DEC4 100%);padding:30px 30px 24px;box-shadow:0 22px 50px -18px rgba(0,0,0,.55),0 4px 14px -2px rgba(0,0,0,.3);border-radius:2px;}
+.lar-quote-attr::after{content:"\00AB";font-family:var(--quote,'DM Serif Display',Georgia,serif);font-style:italic;font-weight:700;font-size:100px;line-height:.5;color:var(--or,#9A7B2E);opacity:.16;position:absolute;top:26px;left:12px;pointer-events:none;}
+.lar-quote-attr.no-paper{background:transparent;box-shadow:none;padding:16px 0 16px 28px;border-radius:0;}
+.lar-quote-attr.no-paper::after{display:none;}
+.lar-quote-attr.no-paper::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2.5px;background:var(--or2,#C4A24A);border-radius:2px;}
+.lar-quote-attr-mark{position:relative;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--or,#9A7B2E);text-transform:uppercase;z-index:2;}
+.lar-quote-attr-text{position:relative;font-family:var(--quote,'DM Serif Display',Georgia,serif);font-style:italic;font-size:17px;color:#1A1410;line-height:1.5;margin-top:10px;z-index:2;}
+.lar-quote-attr.no-paper .lar-quote-attr-text{color:var(--ink,#0E0C0A);}
+.on-dark .lar-quote-attr.no-paper .lar-quote-attr-text,[data-tone="dark"] .lar-quote-attr.no-paper .lar-quote-attr-text{color:#FFFFFF;}
+.lar-quote-attr-text strong{color:var(--or,#9A7B2E);font-weight:700;font-style:normal;}
+.lar-quote-attr-text em{color:var(--or,#9A7B2E);font-style:italic;}
+.lar-quote-attr-attr{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(154,123,46,.45);font-family:var(--mono,'JetBrains Mono',monospace);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--or,#9A7B2E);text-transform:uppercase;z-index:2;}
+.lar-quote-attr-attr strong{color:var(--ink,#0E0C0A);}
+.on-dark .lar-quote-attr.no-paper .lar-quote-attr-attr strong,[data-tone="dark"] .lar-quote-attr.no-paper .lar-quote-attr-attr strong{color:var(--or3,#D4B05A);}
+
+/* .lar-source-note — Note bibliographique discrète
+   Usage: <div class="lar-source-note">Auteur · <em>Titre</em> · Année</div>
+   Le label « Source · » est automatique. Pour un autre label utiliser :
+     data-prefix="Archives" ou data-prefix="Méthode" */
+.lar-source-note{margin-top:14px;padding-top:14px;border-top:1px solid rgba(154,123,46,.35);font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;letter-spacing:.2em;color:var(--or,#9A7B2E);text-transform:uppercase;font-weight:700;line-height:1.6;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.lar-source-note::before{content:"Source";flex-shrink:0;color:rgba(154,123,46,.6);}
+.lar-source-note[data-prefix="Archives"]::before{content:"Archives";}
+.lar-source-note[data-prefix="Méthode"]::before{content:"Méthode";}
+.lar-source-note[data-prefix="Référence"]::before{content:"Référence";}
+.lar-source-note[data-prefix="Bibliographie"]::before{content:"Bibliographie";}
+.on-dark .lar-source-note,[data-tone="dark"] .lar-source-note{color:rgba(212,176,90,.85);}
+.on-dark .lar-source-note::before,[data-tone="dark"] .lar-source-note::before{color:rgba(212,176,90,.5);}
+.lar-source-note em{font-style:italic;text-transform:none;letter-spacing:.05em;font-family:var(--serif,'Playfair Display',Georgia,serif);font-weight:400;color:inherit;}
+.lar-source-note strong{color:var(--or2,#C4A24A);font-weight:700;}
+/* === END LAR-COMPONENTS === */
+</style>
+
+</head>
+<body>
+<div id="cur"></div>
+<div id="prog"></div>
+<div id="counter">01<sup>/ 01</sup></div>
+<div id="wm"><span id="wm-brand">L'Autre Récit</span><span id="wm-sep">·</span><span id="wm-loc">Cours 5 · Module 7</span></div>
+<div id="dots"></div>
+<button class="nav-btn nav-prev" id="navPrev" aria-label="Précédente"><svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg></button>
+<button class="nav-btn nav-next" id="navNext" aria-label="Suivante"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+<div id="deck">
+
+<!-- ════ S1 COUVERTURE ════ -->
+<div class="slide on" id="s1">
+  <div class="s1-stage">
+    <div class="s1-eb">Document vivant · Cours 5 · Module 7</div>
+    <h1 class="s1-h"><span class="ballot">Ten</span><span class="or-word">·</span><span class="bullet">Point Program</span><span style="color:var(--or2)">.</span></h1>
+    <div class="s1-rule"><div class="s1-rule-line"></div><div class="s1-rule-dot"></div><div class="s1-rule-line"></div></div>
+    <p class="s1-sub">Anatomie d'un <em>programme révolutionnaire</em> en <em>six exigences politiques</em>.</p>
+    <div class="s1-meta">
+      <div class="s1-m"><label>Date</label><span><strong>15 oct.</strong> 1966</span></div>
+      <div class="s1-m"><label>Lieu</label><span>Oakland · <strong>Californie</strong></span></div>
+      <div class="s1-m"><label>Auteurs</label><span>Newton & Seale · <strong>BPP</strong></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S2 LE DÉCOR ════ -->
+<div class="slide" id="s2">
+  <div class="s2-frame">
+    <div class="s2-left">
+      <div class="s2-eb">Oakland · octobre 1966 · deux jours d'écriture</div>
+      <h2 class="s2-h">Un <em>programme</em> politique structuré · pas un manifeste.</h2>
+      <div class="s2-rule"></div>
+      <p class="s2-body">Newton et Seale rédigent en <strong>deux jours</strong> dans le bureau de l'Anti-Poverty Center.</p>
+      <p class="s2-body">Structure : <strong>10 demandes</strong> + 10 <em>explications</em>. Modèle inspiré de la <strong>Déclaration d'Indépendance</strong> américaine.</p>
+      <div class="s2-pivot">Pourquoi ce texte de <strong>deux pages</strong> est-il <strong>encore lu</strong> 60 ans plus tard, alors que tant de manifestes des années 60 ont disparu&nbsp;?</div>
+      <div class="s2-keys">
+        <span class="s2-key">Le <strong>document</strong></span>
+        <span class="s2-key">«&nbsp;<strong>What We Want / What We Believe</strong>&nbsp;»</span>
+        <span class="s2-key">10 <strong>demandes</strong> · 10 <strong>doctrines</strong></span>
+      </div>
+    </div>
+    <div class="s2-right">
+      <img src="assets/scenes/panthers.jpg" alt="" onerror="this.style.display='none';">
+      <div class="s2-cap">Black Panther Party · Oakland · 1966</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S3 LE DOCUMENT · DT05 highlight progressif au clic ════ -->
+<div class="slide" id="s3">
+  <div class="s3-stage">
+    <div class="s3-left">
+      <div class="s3-eb">Le document</div>
+      <h2 class="s3-h">Un <span class="kw">programme en deux colonnes</span> · « What We Want / What We Believe ».</h2>
+      <p class="s3-d">Le document fondateur du Black Panther Party. Une <strong>liste numérotée d'exigences politiques</strong>, chacune accompagnée d'une <em>explication doctrinale</em>. Distribué dans les meetings, affiché dans les permanences, vendu dans le journal.</p>
+      <div class="s3-doc-caption" id="s3DocCaption">
+        <span class="cap-tag" id="s3CapTag">Cliquer pour explorer</span>
+        <span id="s3CapBody">Le parchemin présente le programme fondateur. Trois zones-clés vont être révélées au clic.</span>
+      </div>
+      <div class="s3-doc-hint" id="s3DocHint"><span>Cliquer sur le document pour explorer</span><span class="arr">→</span></div>
+    </div>
+    <article class="s3-doc" id="s3Doc">
+      <div class="s3-doc-stamp">Verbatim · Public Record</div>
+      <div class="s3-doc-tag">Document · enregistrement public</div>
+      <div class="s3-doc-title"><span class="s3-doc-zone" id="zoneTitle">« <span class="b">What We Want</span>, <span class="b">What We Believe</span> »</span></div>
+      <div class="s3-doc-rule"></div>
+      <dl class="s3-doc-meta">
+        <dt>Date / Lieu</dt><dd><span class="s3-doc-zone" id="zoneDate"><strong>Octobre 1966</strong> · Oakland · siège du BPP</span></dd>
+        <dt>Auteurs</dt><dd><span class="s3-doc-zone" id="zoneAuthors">Huey P. <strong>Newton</strong> (24 ans) + Bobby <strong>Seale</strong> (29 ans)</span></dd>
+        <dt>Format</dt><dd><strong>10 demandes</strong> + 10 explications</dd>
+        <dt>Référence</dt><dd>Déclaration d'Indépendance US</dd>
+        <dt>Diffusion</dt><dd><strong>The Black Panther</strong> newspaper</dd>
+      </dl>
+      <div class="lar-source-note" data-tone="dark">The Black Panther newspaper · vol. 1, n° 1 · <strong>1967</strong></div>
+    </article>
+  </div>
+</div>
+
+<!-- ════ S4 QUESTION CENTRALE ════ -->
+<div class="slide" id="s4">
+  <div class="s4-body">
+    <div class="s4-tag">Question d'analyse</div>
+    <div class="s4-q">Comment <em>dix demandes simples</em> peuvent-elles fabriquer une <em>doctrine politique complète</em> que l'État américain mobilise tout son appareil pour neutraliser&nbsp;?</div>
+    <div class="s4-divider"><div class="s4-divider-line"></div><div class="s4-divider-text">l'hypothèse</div><div class="s4-divider-line"></div></div>
+    <p class="s4-rep">Lire les Ten Points comme une <strong>grammaire de revendications</strong> structurée. Six opérations politiques qui transforment dix demandes apparemment modestes en <strong>programme révolutionnaire</strong> incompatible avec l'État libéral.</p>
+  </div>
+</div>
+
+<!-- ════ S5 INDEX DES SIX MOUVEMENTS ════ -->
+<div class="slide" id="s5">
+  <div class="s5-stage">
+    <div class="s5-top">
+      <div class="s5-eb">Carte d'opérations</div>
+      <h2 class="s5-h">Six <span class="kw">opérations</span> pour articuler un programme révolutionnaire.</h2>
+      <p class="s5-sub">Chaque mouvement combine <em>plusieurs points</em> en exigence politique cohérente. Le résultat dépasse la somme des parties.</p>
+    </div>
+    <div class="s5-grid">
+      <article class="s5-op"><div class="s5-op-num">01<em>/06</em></div><div class="s5-op-tag">Autodétermination</div><h3 class="s5-op-h">Liberté + <em>pouvoir communautaire</em>.</h3></article>
+      <article class="s5-op"><div class="s5-op-num">02<em>/06</em></div><div class="s5-op-tag">Réparations</div><h3 class="s5-op-h"><em>Logement</em> et <em>emplois</em> garantis.</h3></article>
+      <article class="s5-op"><div class="s5-op-num">03<em>/06</em></div><div class="s5-op-tag">Éducation décolonisée</div><h3 class="s5-op-h">Récit <em>de notre histoire</em>.</h3></article>
+      <article class="s5-op"><div class="s5-op-num">04<em>/06</em></div><div class="s5-op-tag">Refus carcéral</div><h3 class="s5-op-h">Démolir <em>police, prison, justice</em>.</h3></article>
+      <article class="s5-op"><div class="s5-op-num">05<em>/06</em></div><div class="s5-op-tag">Refus militaire</div><h3 class="s5-op-h">Vietnam <em>n'est pas notre guerre</em>.</h3></article>
+      <article class="s5-op"><div class="s5-op-num">06<em>/06</em></div><div class="s5-op-tag">Plébiscite ONU</div><h3 class="s5-op-h"><em>Land, bread, housing</em> · vote ONU.</h3></article>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S6 · OP 01 ════ -->
+<div class="slide op-slide" id="s6">
+  <div class="op-stage">
+    <div class="op-left">
+      <div class="op-classif"><span class="op-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="8"/></svg></span>Opération 01 · Autodétermination</div>
+      <div class="op-num">01<sup>/ 06</sup></div>
+      <h2 class="op-h">Liberté + <em>pouvoir communautaire</em>.</h2>
+      <div class="op-rule"></div>
+      <dl class="op-effect">
+        <dt>Geste</dt><dd>Énoncer en <strong>premier point</strong> non un droit individuel mais un <em>pouvoir collectif</em>&nbsp;: contrôler « le destin de notre communauté noire ».</dd>
+        <dt>Effet</dt><dd>La revendication n'est plus la <strong>protection</strong> par l'État mais l'<em>autonomie politique</em> communautaire. Modèle qui infuse mutual aid, BLM, abolitionnisme contemporain.</dd>
+      </dl>
+    </div>
+    <div class="op-right">
+      <div class="op-quote-card cite-wrap" data-lang="FR">
+        <div class="cite-toggle" data-lang="FR">EN</div>
+        <span class="op-quote-shine"></span>
+        <div class="op-quote-mark">Verbatim · extrait</div>
+        <p class="op-quote-text cite-fr">« <strong>Point 1.</strong> Nous voulons la liberté. Nous voulons le <strong>pouvoir de déterminer le destin de notre communauté noire</strong>. »</p>
+        <p class="op-quote-text cite-en"><strong>Point 1.</strong> We want freedom. We want <strong>power to determine the destiny of our Black Community</strong>.</p>
+        <div class="op-quote-attr">Newton & Seale · <strong>oct. 1966</strong></div>
+      </div>
+      <div class="op-diagram">
+        <div class="op-diag-l">Déplacement</div>
+        <div class="op-diag-flow"><span class="op-diag-from">droits civiques individuels</span><span class="op-diag-arr">→</span><span class="op-diag-to">autodétermination collective</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S7 · OP 02 ════ -->
+<div class="slide op-slide" id="s7">
+  <div class="op-stage">
+    <div class="op-left">
+      <div class="op-classif"><span class="op-icon"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11"/><polyline points="3 10 12 3 21 10"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span>Opération 02 · Réparations</div>
+      <div class="op-num">02<sup>/ 06</sup></div>
+      <h2 class="op-h"><em>Logement</em> et <em>emplois</em> garantis.</h2>
+      <div class="op-rule"></div>
+      <dl class="op-effect">
+        <dt>Geste</dt><dd>Inscrire <strong>logement digne et plein emploi</strong> au rang d'<strong>exigences politiques</strong>, qui obligent l'État, au-delà du registre économique.</dd>
+        <dt>Effet</dt><dd>L'État libéral est mis face à ses <strong>contradictions internes</strong>. Promet l'égalité sans garantir les moyens. Les Survival Programs (clinics, breakfast) <em>matérialisent</em> ces points.</dd>
+      </dl>
+    </div>
+    <div class="op-right">
+      <div class="op-quote-card">
+        <span class="op-quote-shine"></span>
+        <div class="op-quote-mark">Verbatim · extrait</div>
+        <p class="op-quote-text">« <strong>Point 4.</strong> Nous voulons un <strong>logement décent</strong>, adapté aux abris d'êtres humains. <strong>Point 2.</strong> Nous voulons le <em>plein emploi</em> pour notre peuple. »</p>
+        <p class="op-quote-en"><strong>Point 4.</strong> We want decent housing, fit for shelter of human beings. <strong>Point 2.</strong> We want full employment for our people.</p>
+        <div class="op-quote-attr">Newton & Seale · <strong>15 oct. 1966</strong></div>
+      </div>
+      <div class="op-diagram">
+        <div class="op-diag-l">Déplacement</div>
+        <div class="op-diag-flow"><span class="op-diag-from">objectifs économiques</span><span class="op-diag-arr">→</span><span class="op-diag-to">exigences politiques contraignantes</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S8 · OP 03 ════ -->
+<div class="slide op-slide" id="s8">
+  <div class="op-stage">
+    <div class="op-left">
+      <div class="op-classif"><span class="op-icon"><svg viewBox="0 0 24 24"><path d="M3 8 L12 4 L21 8 L12 12 Z"/><line x1="12" y1="12" x2="12" y2="18"/><line x1="6" y1="10" x2="6" y2="16"/><line x1="18" y1="10" x2="18" y2="16"/></svg></span>Opération 03 · Éducation décolonisée</div>
+      <div class="op-num">03<sup>/ 06</sup></div>
+      <h2 class="op-h">Récit <em>de notre histoire</em>.</h2>
+      <div class="op-rule"></div>
+      <dl class="op-effect">
+        <dt>Geste</dt><dd>Exiger une <strong>éducation qui révèle le rôle réel</strong> des Noirs dans la société américaine . L'éducation officielle, elle, les efface.</dd>
+        <dt>Effet</dt><dd>Le curriculum noir devient une revendication politique nationale. Influencera l'<strong>Black Studies movement</strong> universitaire dès 1968. Le manuel scolaire devient terrain de lutte.</dd>
+      </dl>
+    </div>
+    <div class="op-right">
+      <div class="op-quote-card">
+        <span class="op-quote-shine"></span>
+        <div class="op-quote-mark">Verbatim · extrait</div>
+        <p class="op-quote-text">« <strong>Point 5.</strong> Nous voulons une éducation qui nous apprenne notre <strong>vraie histoire</strong> et notre rôle dans la société présente. »</p>
+        <p class="op-quote-en"><strong>Point 5.</strong> We want education that exposes the true nature of this <strong>decadent American society</strong>. We want education that teaches us our true history.</p>
+        <div class="op-quote-attr">Newton & Seale · <strong>15 oct. 1966</strong></div>
+      </div>
+      <div class="op-diagram">
+        <div class="op-diag-l">Déplacement</div>
+        <div class="op-diag-flow"><span class="op-diag-from">curriculum colonial</span><span class="op-diag-arr">→</span><span class="op-diag-to">récit autonome de soi</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S9 · OP 04 ════ -->
+<div class="slide op-slide" id="s9">
+  <div class="op-stage">
+    <div class="op-left">
+      <div class="op-classif"><span class="op-icon"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14"/><line x1="8" y1="6" x2="8" y2="20"/><line x1="12" y1="6" x2="12" y2="20"/><line x1="16" y1="6" x2="16" y2="20"/></svg></span>Opération 04 · Refus carcéral</div>
+      <div class="op-num">04<sup>/ 06</sup></div>
+      <h2 class="op-h">Démolir <em>police, prison, justice</em>.</h2>
+      <div class="op-rule"></div>
+      <dl class="op-effect">
+        <dt>Geste</dt><dd>Nommer la <strong>brutalité policière</strong>, la prison massive et les jurys non-représentatifs comme <em>système d'oppression intégré</em>.</dd>
+        <dt>Effet</dt><dd>Le complexe carcéral devient un objet politique. <strong>Davis et BLM</strong> en feront leur axe central cinquante ans plus tard. La revendication de <em>jury par les pairs</em> reste insatisfaite.</dd>
+      </dl>
+    </div>
+    <div class="op-right">
+      <div class="op-quote-card cite-wrap" data-lang="FR">
+        <div class="cite-toggle" data-lang="FR">EN</div>
+        <span class="op-quote-shine"></span>
+        <div class="op-quote-mark">Verbatim · extrait</div>
+        <p class="op-quote-text cite-fr">« <strong>Point 7.</strong> Nous voulons une fin <em>immédiate</em> à la <strong>brutalité policière et au meurtre de Noirs</strong>. »</p>
+        <p class="op-quote-text cite-en"><strong>Point 7.</strong> We want an immediate end to <strong>POLICE BRUTALITY and MURDER of black people</strong>.</p>
+        <div class="op-quote-attr">Newton & Seale · Ten-Point Program · <strong>oct. 1966</strong></div>
+      </div>
+      <div class="op-diagram">
+        <div class="op-diag-l">Déplacement</div>
+        <div class="op-diag-flow"><span class="op-diag-from">police « neutre »</span><span class="op-diag-arr">→</span><span class="op-diag-to">système carcéral identifié</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S10 · OP 05 ════ -->
+<div class="slide op-slide" id="s10">
+  <div class="op-stage">
+    <div class="op-left">
+      <div class="op-classif"><span class="op-icon"><svg viewBox="0 0 24 24"><polygon points="12 3 14 9 21 9 16 14 18 21 12 17 6 21 8 14 3 9 10 9"/></svg></span>Opération 05 · Refus militaire</div>
+      <div class="op-num">05<sup>/ 06</sup></div>
+      <h2 class="op-h">Vietnam <em>n'est pas notre guerre</em>.</h2>
+      <div class="op-rule"></div>
+      <dl class="op-effect">
+        <dt>Geste</dt><dd>Exiger l'<strong>exemption du service militaire</strong> pour les hommes noirs. Refus du contrat « citoyen-soldat » que l'État américain n'honore pas en retour.</dd>
+        <dt>Effet</dt><dd>Articulation explicite avec le <strong>mouvement anti-Vietnam</strong>. King fera le même geste à Riverside (1967). Le BPP devient pont entre <em>civil rights</em> et <em>anti-imperialism</em>.</dd>
+      </dl>
+    </div>
+    <div class="op-right">
+      <div class="op-quote-card">
+        <span class="op-quote-shine"></span>
+        <div class="op-quote-mark">Verbatim · extrait</div>
+        <p class="op-quote-text">« <strong>Point 6.</strong> Nous voulons que tous les hommes noirs soient <strong>exemptés du service militaire</strong>. Les Noirs ne doivent pas être forcés de se battre dans l'armée pour défendre un gouvernement raciste qui <em>ne nous protège pas</em>. »</p>
+        <p class="op-quote-en"><strong>Point 6.</strong> We want all Black men to be exempt from <strong>military service</strong>. Black people should not be forced to fight in the military to defend a racist government that <em>does not protect us</em>.</p>
+        <div class="op-quote-attr">Newton & Seale · <strong>15 oct. 1966</strong></div>
+      </div>
+      <div class="op-diagram">
+        <div class="op-diag-l">Déplacement</div>
+        <div class="op-diag-flow"><span class="op-diag-from">contrat citoyen-soldat</span><span class="op-diag-arr">→</span><span class="op-diag-to">désengagement impérial</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S11 · OP 06 ════ -->
+<div class="slide op-slide" id="s11">
+  <div class="op-stage">
+    <div class="op-left">
+      <div class="op-classif"><span class="op-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="4"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></span>Opération 06 · Plébiscite ONU</div>
+      <div class="op-num">06<sup>/ 06</sup></div>
+      <h2 class="op-h"><em>Land, bread, housing</em> · vote ONU.</h2>
+      <div class="op-rule"></div>
+      <dl class="op-effect">
+        <dt>Geste</dt><dd>Conclure par un <strong>plébiscite supervisé par les Nations Unies</strong> permettant aux Noirs américains de déterminer leur statut national.</dd>
+        <dt>Effet</dt><dd>Reprend littéralement la <strong>stratégie Malcolm 1964</strong> (« Take it to the UN »). Internationalise la question noire, ce qui la rend insoluble dans le seul cadre américain.</dd>
+      </dl>
+    </div>
+    <div class="op-right">
+      <div class="op-quote-card">
+        <span class="op-quote-shine"></span>
+        <div class="op-quote-mark">Verbatim · extrait</div>
+        <p class="op-quote-text">« <strong>Point 10.</strong> Nous voulons <strong>terre, pain, logement, éducation, vêtement, justice et paix</strong>. […] Nous voulons un <em>plébiscite supervisé par l'ONU</em> auquel ne participeront que les sujets coloniaux noirs. »</p>
+        <p class="op-quote-en"><strong>Point 10.</strong> We want <strong>land, bread, housing, education, clothing, justice and peace</strong>. […] We want a <em>United Nations–supervised plebiscite</em> in which only Black colonial subjects will participate.</p>
+        <div class="op-quote-attr">Newton & Seale · <strong>15 oct. 1966</strong></div>
+      </div>
+      <div class="op-diagram">
+        <div class="op-diag-l">Déplacement</div>
+        <div class="op-diag-flow"><span class="op-diag-from">demande adressée à Washington</span><span class="op-diag-arr">→</span><span class="op-diag-to">plébiscite international ONU</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S12 · DEUX ACTES — Ten Points 1966 (acte 1) ↔ M4BL 2016 (acte 2 au clic · DT07) ════ -->
+<div class="slide" id="s12">
+  <div class="s12-frame" id="s12frame">
+    <!-- ACTE 1 · Ten-Point Program 1966 (visible d'office) -->
+    <div class="s12-act1">
+      <div class="s12-act1-inner">
+        <div class="s12-tag2"><strong>Octobre 1966</strong> · Oakland · Ten-Point Program · Point 7 · Newton & Seale</div>
+        <div class="cite-wrap" data-lang="FR" style="margin-top:26px;">
+          <div class="cite-toggle dark" data-lang="FR">EN</div>
+          <p class="s12-q1 cite-fr">Nous voulons une fin <strong>immédiate à la brutalité policière et au meurtre de Noirs</strong>. Nous voulons la liberté pour tous les Noirs détenus dans les prisons fédérales, étatiques et locales.</p>
+          <p class="s12-q1-en cite-en">We want an immediate end to <strong>POLICE BRUTALITY and MURDER of black people</strong>. We want freedom for all black men held in federal, state, county and city prisons.</p>
+        </div>
+        <div class="s12-hint" id="s12hint">Cliquer pour révéler la réponse · 50 ans plus tard</div>
+      </div>
+    </div>
+    <!-- ACTE 2 · Movement for Black Lives 2016 (révélé au clic) -->
+    <div class="s12-act2">
+      <div class="s12-act2-inner">
+        <div class="s12-act2-tag">Acte 2 · <strong>50 ans plus tard · même grammaire</strong></div>
+        <div class="cite-wrap" data-lang="FR" style="position:relative;">
+          <div class="cite-toggle" data-lang="FR" style="top:-4px;right:0;">EN</div>
+          <p class="s12-q2 cite-fr">Fin de la <strong>guerre menée contre les personnes noires</strong>. Désinvestissement dans la police et le système carcéral · investissement dans l'éducation, la santé, le logement de nos communautés.</p>
+          <p class="s12-q2-en cite-en">An <strong>end to the war on Black people</strong>. Divestment from the police, prisons, surveillance · investment in the education, health and safety of Black people.</p>
+        </div>
+        <div class="s12-sign">— <strong>A Vision for Black Lives</strong> · Movement for Black Lives · <strong>août 2016</strong> · plateforme</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ S13 SYNTHÈSE ════ -->
+<div class="slide" id="s13">
+  <div class="s13-body">
+    <div class="s13-tag">Synthèse · Module 7</div>
+    <h2 class="s13-h">Derrière le <strong>slogan</strong>, une <em>doctrine politique</em> charpentée.</h2>
+    <div class="s13-rule"></div>
+    <div class="s13-grid">
+      <article class="s13-card" id="sc1">
+        <div class="s13-card-wm">01</div>
+        <div class="s13-card-eb">Doc vivant</div>
+        <div class="s13-card-tag">Le geste</div>
+        <h3 class="s13-card-h">Six opérations <em>combinées</em></h3>
+        <p class="s13-card-d">Autodétermination · réparations · éducation décolonisée · refus carcéral · refus militaire · plébiscite ONU. Dix demandes structurées en <strong>doctrine intégrée</strong>.</p>
+      </article>
+      <article class="s13-card" id="sc2">
+        <div class="s13-card-wm">02</div>
+        <div class="s13-card-eb">Doc vivant</div>
+        <div class="s13-card-tag">L'effet</div>
+        <h3 class="s13-card-h">Un programme <em>incompatible</em> avec l'État libéral</h3>
+        <p class="s13-card-d">Pas dix exigences modérées, mais un <strong>changement de pacte</strong>. L'État américain mobilisera COINTELPRO, infiltration, assassinat ciblé. La répression valide la lecture.</p>
+      </article>
+      <article class="s13-card" id="sc3">
+        <div class="s13-card-wm">03</div>
+        <div class="s13-card-eb">Doc vivant</div>
+        <div class="s13-card-tag">L'archive</div>
+        <h3 class="s13-card-h">Une <em>grammaire</em> intacte</h3>
+        <p class="s13-card-d">Davis, mutual aid, BLM, abolitionnisme&nbsp;: tous puisent dans cette liste. <strong>Cinquante ans</strong> pour que les Ten Points redeviennent dicibles dans le débat public américain.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PIVOT FIN DE COURS · vers cours suivant ════ -->
+<div class="slide" id="sPivot">
+  <div class="pv-stage">
+    <div class="pv-eyebrow">Fin du Cours 5 · pivot vers la Conclusion</div>
+    <h2 class="pv-h">Les Panthers ont <em>démontré</em> qu'une autre norme est possible. L'État ne l'a <strong>pas toléré</strong>.</h2>
+    <div class="pv-rule"></div>
+    <div class="pv-dual">
+      <article class="pv-card pv-left">
+        <div class="pv-card-photo"><img src="assets/figures/hampton2.jpg" alt="Black Power" onerror="this.style.display='none';"></div>
+        <div class="pv-card-meta">
+          <div class="pv-card-tag">Cours 5 · achevé</div>
+          <div class="pv-card-name">Black Power</div>
+        </div>
+        <div class="pv-card-rule"></div>
+        <div class="pv-card-thesis">Mise sur la <strong>démonstration</strong> : exercer concrètement ce que l'État refuse d'organiser. <em>Plafond</em>&nbsp;: la machine COINTELPRO, les fractures internes du parti.</div>
+      </article>
+      <div class="pv-arrow">
+        <div class="pv-arrow-line"></div>
+        <div class="pv-arrow-mid">vs</div>
+        <div class="pv-arrow-line"></div>
+      </div>
+      <article class="pv-card pv-right">
+        <div class="pv-card-photo"><img src="assets/scenes/BLM_protest.jpg" alt="Conclusion" onerror="this.style.display='none';"></div>
+        <div class="pv-card-meta">
+          <div class="pv-card-tag">Synthèse · à venir</div>
+          <div class="pv-card-name">Conclusion</div>
+        </div>
+        <div class="pv-card-rule"></div>
+        <div class="pv-card-thesis">Reprendre les <strong>cinq tensions</strong> installées dans toute la formation. Comprendre 2020 comme <em>objet-test</em>. Tirer une grammaire utilisable aujourd'hui.</div>
+      </article>
+    </div>
+    <p class="pv-foot">Cinq cours, cinq <strong>paris stratégiques</strong>. Cinq <strong>tensions</strong> installées. Reste à en faire un outil.</p>
+    <div class="pv-pass">
+      <div class="pv-pass-num">C</div>
+      <div class="pv-pass-divider"></div>
+      <div class="pv-pass-meta">
+        <div class="pv-pass-tag">Synthèse</div>
+        <div class="pv-pass-title">Conclusion · les cinq tensions</div>
+      </div>
+      <div class="pv-pass-arr">→</div>
+    </div>
+  </div>
+</div>
+<script>
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+const slides=Array.from(document.querySelectorAll('.slide'));
+const N=slides.length;let ci=0;
+const dotsEl=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.addEventListener('click',e=>{e.stopPropagation();goSlide(i);});d.addEventListener('mouseenter',()=>cur.classList.add('big'));d.addEventListener('mouseleave',()=>cur.classList.remove('big'));dotsEl.appendChild(d);});
+function updateChrome(){document.getElementById('counter').innerHTML=String(ci+1).padStart(2,'0')+'<sup>/ '+String(N).padStart(2,'0')+'</sup>';document.getElementById('prog').style.width=((ci+1)/N*100)+'%';dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===ci));}
+
+/* S13 synthèse · révélation au clic */
+let s13step=0;const S13_IDS=['sc1','sc2','sc3'];
+function resetS13(){s13step=0;S13_IDS.forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='none';el.classList.remove('revealed');void el.offsetWidth;el.style.transition='';}});}
+function revealS13(){if(s13step<S13_IDS.length){document.getElementById(S13_IDS[s13step]).classList.add('revealed');s13step++;return true;}return false;}
+
+/* OP slides · Geste puis Effet au clic */
+function resetOp(slide){if(!slide||!slide.classList.contains('op-slide'))return;slide.querySelectorAll('.op-effect dt,.op-effect dd').forEach(el=>{el.style.transition='none';el.classList.remove('is-revealed');void el.offsetWidth;el.style.transition='';});}
+function revealOp(){const s=slides[ci];if(!s.classList.contains('op-slide'))return false;const dts=s.querySelectorAll('.op-effect dt');const dds=s.querySelectorAll('.op-effect dd');let step=0;for(let i=0;i<dts.length;i++){if(dts[i].classList.contains('is-revealed'))step=i+1;}if(step>=dts.length)return false;dts[step].classList.add('is-revealed');if(dds[step])dds[step].classList.add('is-revealed');return true;}
+
+/* DT07 · S12 deux actes — Acte 1 d'office, Acte 2 au clic */
+function resetS12(){const f=document.getElementById('s12frame');if(f)f.classList.remove('act2-on');}
+function revealS12(){const f=document.getElementById('s12frame');if(!f)return false;if(f.classList.contains('act2-on'))return false;f.classList.add('act2-on');return true;}
+
+/* DT05 · S3 parchemin · highlight progressif 3 zones-clés (v86p Ten-Point) */
+const S3_ZONES=[
+  {id:'zoneTitle',tag:'Le titre · « What We Want, What We Believe »',body:'L\'intitulé du <strong>programme fondateur du Black Panther Party</strong>. Deux colonnes : à gauche les <em>dix demandes politiques</em>, à droite les <em>dix explications doctrinales</em>. Modèle inspiré de la Déclaration d\'Indépendance US.'},
+  {id:'zoneDate',tag:'La date / le lieu · oct. 1966 · Oakland',body:'Document rédigé en <strong>quelques jours</strong> dans le bureau de l\'Anti-Poverty Center, siège naissant du BPP. La police d\'Oakland tabasse des Noirs <em>chaque semaine</em> — l\'urgence n\'est pas théorique.'},
+  {id:'zoneAuthors',tag:'Les auteurs · Newton & Seale',body:'Huey P. <strong>Newton</strong> (24 ans, théoricien · étudiant en droit à Merritt College) et Bobby <strong>Seale</strong> (30 ans, organisateur · ancien Air Force). <em>« The revolution has always been in the hands of the young »</em> — Newton. Génération qui n\'attend ni MLK ni l\'OAAU.'}
+];
+let s3zStep=0;
+function resetS3Zones(){s3zStep=0;S3_ZONES.forEach(z=>{const el=document.getElementById(z.id);if(el)el.classList.remove('hi');});const c=document.getElementById('s3DocCaption');if(c)c.classList.remove('show');const h=document.getElementById('s3DocHint');if(h)h.classList.remove('hidden');}
+function revealS3Zones(){if(s3zStep<S3_ZONES.length){S3_ZONES.forEach(z=>{const el=document.getElementById(z.id);if(el)el.classList.remove('hi');});const z=S3_ZONES[s3zStep];const el=document.getElementById(z.id);if(el)el.classList.add('hi');const cap=document.getElementById('s3DocCaption');const tag=document.getElementById('s3CapTag');const body=document.getElementById('s3CapBody');if(tag)tag.textContent=z.tag;if(body)body.innerHTML=z.body;if(cap)cap.classList.add('show');s3zStep++;if(s3zStep===S3_ZONES.length){const h=document.getElementById('s3DocHint');if(h)h.classList.add('hidden');}return true;}return false;}
+const s3DocEl=document.getElementById('s3Doc');if(s3DocEl)s3DocEl.addEventListener('click',ev=>{ev.stopPropagation();revealS3Zones();});
+
+function goSlide(n){const target=Math.max(0,Math.min(n,N-1));if(target===ci)return;slides[ci].classList.remove('on');ci=target;slides[ci].classList.add('on');if(slides[ci].id==='s3')resetS3Zones();if(slides[ci].id==='s13')resetS13();if(slides[ci].id==='s12')resetS12();resetOp(slides[ci]);updateChrome();}
+function handleNext(){if(slides[ci].id==='s3'){if(revealS3Zones())return;goSlide(ci+1);return;}if(slides[ci].id==='s13'){if(!revealS13())goSlide(ci+1);return;}if(slides[ci].id==='s12'){if(revealS12())return;goSlide(ci+1);return;}if(slides[ci].classList.contains('op-slide')){if(revealOp())return;}goSlide(ci+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();handleNext();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();goSlide(ci-1);}
+  else if(e.key==='Home'){e.preventDefault();goSlide(0);}
+  else if(e.key==='End'){e.preventDefault();goSlide(N-1);}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
+});
+document.getElementById('navPrev').addEventListener('click',e=>{e.stopPropagation();goSlide(ci-1);});
+document.getElementById('navNext').addEventListener('click',e=>{e.stopPropagation();handleNext();});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('.dot')||e.target.closest('.nav-btn'))return;const r=document.getElementById('deck').getBoundingClientRect();const x=e.clientX-r.left;if(x<r.width*0.30){goSlide(ci-1);}else{handleNext();}});
+
+document.querySelectorAll('.s13-card,.s5-op,.pv-card').forEach(c=>{c.addEventListener('mouseenter',()=>cur.classList.add('big'));c.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+
+/* DT06 · Cite-toggle · bascule EN/FR sur les .cite-wrap (S6, S9, S12) */
+document.querySelectorAll('.cite-toggle').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const wrap=btn.closest('.cite-wrap');if(!wrap)return;
+    const next=wrap.dataset.lang==='EN'?'FR':'EN';
+    wrap.dataset.lang=next;btn.dataset.lang=next;btn.textContent=next==='EN'?'FR':'EN';
+  });
+  btn.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  btn.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+updateChrome();
+/* Tilt 3D mouse-follow sur les quote cards · perspective parent */
+document.querySelectorAll('.op-quote-card').forEach(card=>{
+  const baseRotate=card.style.transform||getComputedStyle(card).transform;
+  // Extract initial rotation degrees from the rotate(Xdeg) in the inline transform
+  let baseDeg=0;const m=card.style.transform&&card.style.transform.match(/rotate\(([-\d.]+)deg\)/);
+  // We'll read computed rotation from CSS via matrix; instead use a data attr to store baseDeg
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/r.width;
+    const dy=(e.clientY-r.top-r.height/2)/r.height;
+    card.style.transform=`perspective(900px) rotateY(${dx*10}deg) rotateX(${-dy*8}deg) translateZ(20px)`;
+    card.style.transition='transform .12s linear,box-shadow .35s';
+    card.style.setProperty('--shx',`${(dx+.5)*100}%`);
+    card.style.setProperty('--shy',`${(dy+.5)*100}%`);
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';/* fallback to CSS-defined rotation per #sN */
+    card.style.transition='transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .35s';
+  });
+  card.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  card.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+</script>
+</body>
+</html>
