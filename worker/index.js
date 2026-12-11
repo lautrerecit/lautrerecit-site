@@ -7,8 +7,8 @@
 //
 // Réglages à poser dans Cloudflare (Workers → lautrerecit → Settings →
 // « Runtime variables and secrets », PAS dans Builds), en type « Secret » :
-//   ALGERIE_CODE      le code d'accès Algérie (ex. algerieform)
-//   NATIONALISME_CODE le code d'accès nationalisme noir (ex. noirform)
+//   ALGERIE_CODE      le code d'accès Algérie
+//   NATIONALISME_CODE le code d'accès nationalisme noir
 //   SESSION_SECRET    une longue chaîne aléatoire qui signe les cookies.
 //                     La changer déconnecte tout le monde d'un coup.
 // Liaison R2 (dans wrangler.jsonc) : VIDEOS → bucket algerie-videos.
