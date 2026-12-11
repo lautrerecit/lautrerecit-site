@@ -2,3 +2,7 @@
 # L'ancien chemin de test du bon de commande NNA → le chemin définitif
 /commande-test /commande 301
 /commande-test/ /commande 301
+
+# Guide d'étude : déplacé derrière le verrou de l'espace élève (11 déc. 2026)
+/guide-etudiant.html /nationalisme-noir/guide/ 301
+/guide-etudiant /nationalisme-noir/guide/ 301
