@@ -501,6 +501,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opa
   .cours-pb{background:rgba(196,162,74,.06) !important;color:var(--ink) !important;}
 }
 </style>
+<style>/* contraste · or foncé lisible sur les surfaces crème */
+#glossaire .gloss-h em,#boussole .boussole-q-h em,#glossaire .gloss-meta,#boussole .boussole-q-num,#biblio .biblio-block-h,
+#glossaire .gloss-d strong,#boussole .boussole-q-d strong,#biblio .biblio-list b{color:#7A5E1C!important;text-shadow:none!important}
+#glossaire .gloss-ref{color:#6F6046!important}
+#usage .section-tag,#tensions .section-tag,#cours .section-tag,#auteurs .section-tag,#methode .section-tag,
+#usage .section-h em,#tensions .section-h em,#cours .section-h em,#auteurs .section-h em,#methode .section-h em{color:#7A5E1C!important}
+#usage .section-tag::before,#tensions .section-tag::before,#cours .section-tag::before,#auteurs .section-tag::before,#methode .section-tag::before{background:#7A5E1C!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1514,8 +1522,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opa
       </div>
     </div>
 
-  </div>
-</section
     <div class="biblio-block">
       <div class="biblio-block-h">Cours 3 · Malcolm X</div>
       <div class="biblio-list">
@@ -1559,7 +1565,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opa
         <span>Class Notes: Posing as Politics · Adolph Reed Jr · 2000.</span>
       </div>
     </div>
->
+
+  </div>
+</section>
 
 <!-- ─── MÉTHODE ─── -->
 <section class="section" id="methode">
